@@ -23,6 +23,6 @@ export default function Pie() {
       <Columna titulo={pie.plataforma}><Link to={`${rutas.Inicio}#producto`}>{pie.producto}</Link><span aria-disabled="true">{cabecera.analytics}</span><Link to={`${rutas.Inicio}#faq`}>{pie.faq}</Link></Columna>
       <Columna titulo={pie.contacto}><a href={`mailto:${pie.correo}`} className="wrap-anywhere">{pie.correo}</a><a href="tel:+51933838793">{pie.celular}</a><span>{pie.ubicacion}</span></Columna>
     </div>
-    <div className="mt-[70px] flex flex-wrap justify-between gap-5 border-t border-blanco/12 pt-6 text-xs text-blanco/50"><div className="flex flex-wrap gap-x-3.5 gap-y-2.5"><span>{pie.derechos}</span><span>{pie.privacidad}</span><span>{pie.condiciones}</span></div><span>{pie.lugar}</span></div>
+    <div className="mt-[70px] flex flex-wrap justify-between gap-5 border-t border-blanco/12 pt-6 text-xs text-blanco/50"><div className="flex flex-wrap gap-x-3.5 gap-y-2.5"><span>{pie.derechos}</span><span>{pie.privacidad}</span><span>{pie.condiciones}</span><a href="https://portal.mincoreerp.com.pe" rel="noopener" className="text-lima hover:underline">Ingresar al ERP</a></div><span>{pie.lugar}</span></div>
   </footer>
 }
