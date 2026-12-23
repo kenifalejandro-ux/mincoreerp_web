@@ -1,0 +1,45 @@
+/* src/index.css */
+@import 'tailwindcss';
+
+@theme {
+  --color-lima: #DDF500;
+  --color-oscuro: #0D1719;
+  --color-fondo-claro: #F0F1EE;
+  --color-blanco: #FFFFFF;
+  --font-sans: Manrope, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --spacing-margen: clamp(18px, 3.8vw, 73px);
+  --animate-cintillo: cintillo 40s linear infinite;
+
+  @keyframes cintillo {
+    to { transform: translateX(-50%); }
+  }
+}
+
+@keyframes industria-entrada {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: none; }
+}
+
+@keyframes industria-titulo {
+  from { opacity: 0; translate: 0 40px; clip-path: inset(0 0 100%); }
+  to { opacity: 1; translate: none; clip-path: inset(0); }
+}
+
+/* Esquemas ilustrados de Servicios: flujo punteado, pulso del halo y texto en mono */
+@keyframes il-flujo {
+  to { stroke-dashoffset: -28; }
+}
+
+@keyframes il-pulso {
+  0%, 100% { opacity: .15; }
+  50% { opacity: .7; }
+}
+
+.il-flujo { fill: none; stroke: #ddf500; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 3 11; animation: il-flujo 1.4s linear infinite; }
+.il-pulso { animation: il-pulso 2.4s ease-in-out infinite; }
+.il-mono { font-family: 'DM Mono', monospace; letter-spacing: .06em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .il-flujo, .il-pulso { animation: none; }
+}
