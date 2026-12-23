@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tipos (tsc)
+        run: npx tsc --noEmit
+      - name: Build + prerender de las 27 páginas
+        run: npm run build
+      - name: Verificar páginas generadas
+        run: |
+          test -f dist/index.html && test -f dist/404.html && test -f dist/sitemap.xml && test -f dist/robots.txt && test -f dist/.htaccess
+          n=$(grep -c "<loc>" dist/sitemap.xml)
+          echo "URLs en sitemap: $n"
+          test "$n" -ge 27
+          ! grep -rl "noindex" dist --include=index.html
