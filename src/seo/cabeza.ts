@@ -11,7 +11,7 @@ export function metaDe(ruta: string): Meta {
   const p = paginaDe(ruta)
   const r = norm(ruta)
   const url = SITE_URL + (r === '/' ? '/' : r + '/') // el hosting estático sirve /ruta/ (carpeta con index.html)
-  const org = { '@context': 'https://schema.org', '@type': 'Organization', name: NOMBRE, url: SITE_URL + '/', logo: SITE_URL + '/favicon.png' }
+  const org = { '@context': 'https://schema.org', '@type': 'Organization', name: NOMBRE, url: SITE_URL + '/', logo: SITE_URL + '/logo-512.png' }
   const web = { '@context': 'https://schema.org', '@type': 'WebSite', name: NOMBRE, url: SITE_URL + '/', inLanguage: 'es-PE' }
   const jsonld: object[] = r === '/' ? [org, web] : []
   if (r !== '/' && p.indexar !== false) {
