@@ -1,8 +1,9 @@
 // src/secciones/operaciones/Historia.tsx
-// Recorrido operativo en 4 capítulos: eje central que avanza con el scroll y, en pantallas
+// Recorrido operativo en 4 capítulos: el eje común de la web y, en pantallas
 // de 701 px o más, un tablero fijo a la derecha que cambia según el capítulo en pantalla.
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import { pasos, type Paso } from '../../contenido/OperacionesSecciones'
+import BarraCentral from '../../global/BarraCentral'
 import { IconoOps } from './dibujos'
 import { TableroCombustible, TableroControlTv, TableroUnidades, TableroViajes } from './Tableros'
 
@@ -44,14 +45,10 @@ function Detalles({ detalles }: { detalles: Paso['detalles'] }) {
   )
 }
 
-function Capitulo({ paso, pasado, escritorio, refCapitulo }: { paso: Paso; pasado: boolean; escritorio: boolean; refCapitulo: (el: HTMLElement | null) => void }) {
+function Capitulo({ paso, escritorio, refCapitulo }: { paso: Paso; escritorio: boolean; refCapitulo: (el: HTMLElement | null) => void }) {
   return (
     <section ref={refCapitulo} id={paso.id} aria-labelledby={`${paso.id}-titulo`}
       className="relative scroll-mt-0 border-t border-[#e6eae3] pt-[35px] pr-margen pb-[62px] pl-[51px] last:border-b min-[701px]:min-h-[690px] min-[701px]:p-0 min-[701px]:pt-[76px] min-[701px]:pb-[92px]">
-      <span aria-hidden="true" data-pasado={pasado}
-        className="absolute top-[37px] left-[19px] z-3 grid size-[34px] -translate-x-1/2 place-items-center rounded-full border border-[#a4afa4] bg-[#f7f8f3] font-mono text-[10px] text-[#455147] transition-all duration-250 data-[pasado=true]:border-oscuro data-[pasado=true]:bg-lima data-[pasado=true]:text-oscuro data-[pasado=true]:shadow-[0_0_0_7px_rgb(221_245_0/.16)] min-[701px]:top-[94px] min-[701px]:left-full min-[701px]:size-[39px]">
-        {paso.numero}
-      </span>
       <div className="flex min-w-0 flex-col justify-center min-[701px]:py-[30px] min-[701px]:pr-[clamp(22px,4vw,60px)]">
         <p className="mt-[22px] font-mono text-[15px] leading-[1.7] font-medium tracking-[.13em] text-[#545f57] uppercase">{paso.etiqueta}</p>
         <h3 id={`${paso.id}-titulo`} className="mt-[17px] max-w-[530px] text-[clamp(36px,10vw,49px)] leading-[.99] font-semibold tracking-[-.075em] min-[701px]:mt-[23px] min-[701px]:text-[clamp(34px,4.35vw,58px)]">
@@ -76,18 +73,14 @@ export default function Historia() {
   const escritorio = useMedia('(min-width: 701px)')
   const pista = useRef<HTMLDivElement>(null)
   const capitulos = useRef<(HTMLElement | null)[]>([])
-  const [progreso, setProgreso] = useState(0)
-  const [pasados, setPasados] = useState<boolean[]>(() => pasos.map(() => false))
   const [activo, setActivo] = useState(0)
 
   useEffect(() => {
     const actualizar = () => {
       const caja = pista.current?.getBoundingClientRect()
       if (!caja) return
-      const medio = innerHeight * 0.53, linea = innerHeight * 0.45
-      setProgreso(Math.max(0, Math.min(1, (medio - caja.top) / caja.height)) * 100)
+      const linea = innerHeight * 0.45
       const tops = capitulos.current.map((c) => c?.getBoundingClientRect().top ?? Infinity)
-      setPasados(tops.map((t) => t < medio))
       setActivo(tops.reduce((a, t, i) => (t <= linea ? i : a), 0))
     }
     actualizar()
@@ -99,11 +92,10 @@ export default function Historia() {
   return (
     <div ref={pista} style={{ '--rail': 'clamp(22px,4vw,60px)' } as CSSProperties}
       className="relative isolate overflow-visible bg-white min-[701px]:grid min-[701px]:grid-cols-2 min-[701px]:overflow-clip min-[701px]:px-[calc((100%-min(100%-2*var(--spacing-margen),1320px))/2)]">
-      <div aria-hidden="true" style={{ '--progreso': `${progreso}%` } as CSSProperties}
-        className="pointer-events-none absolute inset-y-0 left-[19px] z-0 w-0.5 -translate-x-1/2 bg-[repeating-linear-gradient(to_bottom,#cad1c8_0_4px,transparent_4px_9px)] after:absolute after:top-0 after:-left-px after:h-(--progreso) after:w-1 after:rounded-[5px] after:bg-oscuro after:transition-[height] after:duration-100 after:ease-linear after:content-[''] min-[701px]:left-1/2" />
+      <BarraCentral recorrido />
       <div className="min-w-0">
         {pasos.map((p, i) => (
-          <Capitulo key={p.id} paso={p} pasado={pasados[i]} escritorio={escritorio} refCapitulo={(el) => { capitulos.current[i] = el }} />
+          <Capitulo key={p.id} paso={p} escritorio={escritorio} refCapitulo={(el) => { capitulos.current[i] = el }} />
         ))}
       </div>
       {escritorio && (
