@@ -18,7 +18,7 @@ export default function ModulosTransporte() {
             <h3 id={`transporte-${modulo.id}`} className="mt-3.5 mb-4 max-w-[16ch] text-[clamp(32px,4vw,57px)] leading-[1.02] font-semibold tracking-[-.061em] text-balance">{modulo.titulo}</h3>
             <p className={`${cuerpo} max-w-[44ch] text-[var(--muted)]`}>{modulo.descripcion}</p>
             <ul className="mt-[22px] border-t border-[var(--linea)]">{modulo.puntos.map(punto => <li key={punto} className="flex items-start gap-2.5 border-b border-[var(--linea)] py-2.5 text-sm leading-normal font-semibold"><Icono tipo="check" clase="mt-px size-[19px] shrink-0 rounded-full bg-lima p-[3px] text-oscuro" />{punto}</li>)}</ul>
-            <p className={`my-5 border-l-2 py-2 pl-3 text-[13px] font-bold ${oscuro ? 'border-lima' : 'border-[#54624b]'}`}><span className="mb-1 block font-mono text-[10px] leading-[1.5] font-medium tracking-[.08em] text-[var(--muted)] uppercase">{etiquetasModulo.decision}</span>{modulo.decision}</p>
+            <p className={`tipo-p-chico my-5 border-l-2 py-2 pl-3 font-bold ${oscuro ? 'border-lima' : 'border-[#54624b]'}`}><span className="mb-1 block font-mono text-[10px] leading-[1.5] font-medium tracking-[.08em] text-[var(--muted)] uppercase">{etiquetasModulo.decision}</span>{modulo.decision}</p>
             <a href="#cierre" className={`${enlace} ${oscuro ? 'text-lima' : ''}`}>{etiquetasModulo.demo}<Icono tipo="diagonal" clase={diagonal} /></a>
           </div>
           <EjemploTransporte modulo={modulo} oscuro={oscuro} />

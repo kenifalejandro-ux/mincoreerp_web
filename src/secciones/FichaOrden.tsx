@@ -11,8 +11,8 @@ export default function FichaOrden({ orden }: { orden: (typeof ordenes)[number] 
         </span>
         <span className="rounded bg-lima px-2 py-1 text-oscuro">{orden.estado}</span>
       </div>
-      <h3 className="mt-3 text-2xl leading-tight font-bold tracking-tight">{orden.titulo}</h3>
-      <p className="mt-1 text-sm text-blanco/78">
+      <h3 className="tipo-h3 mt-3">{orden.titulo}</h3>
+      <p className="tipo-p-chico mt-1 text-blanco/78">
         {orden.equipo} · {orden.mecanico ?? t.sinAsignar}
       </p>
       <div className="mt-5 flex flex-wrap justify-between gap-2 text-xs">

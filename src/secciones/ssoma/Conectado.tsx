@@ -50,16 +50,16 @@ export default function Conectado() {
     <section id="campo-oficina" aria-labelledby="conectado-titulo" className="scroll-mt-24 overflow-hidden bg-[#e9ede5] px-margen py-[clamp(76px,8vw,118px)]">
       <div className="mx-auto max-w-[1320px]">
         <div className="mb-[clamp(36px,4.6vw,64px)] grid items-end gap-4 min-[901px]:grid-cols-[minmax(0,1fr)_minmax(280px,.8fr)] min-[901px]:gap-[clamp(34px,6vw,92px)]">
-          <div><Etiqueta>{c.etiqueta}</Etiqueta><h2 id="conectado-titulo" className="mt-3.5 max-w-[720px] text-[clamp(36px,4.2vw,62px)] leading-[1.02] font-bold tracking-[-.064em] text-balance">{c.titulo} <em className="text-[#535f17] not-italic">{c.acento}</em></h2></div>
-          <p className="max-w-[490px] pb-1 text-[15px] leading-[1.75] text-[#546158]">{c.entrada}</p>
+          <div><Etiqueta>{c.etiqueta}</Etiqueta><h2 id="conectado-titulo" className="tipo-h2 mt-3.5 max-w-[720px] text-balance">{c.titulo} <em className="text-[#535f17] not-italic">{c.acento}</em></h2></div>
+          <p className="tipo-p max-w-[490px] pb-1 text-[#546158]">{c.entrada}</p>
         </div>
         <div className="grid items-center gap-8 min-[1101px]:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)] min-[1101px]:gap-[clamp(36px,6vw,86px)]">
           <div className="grid min-w-0 min-[901px]:grid-cols-3 min-[901px]:gap-[18px] min-[1101px]:block">
             {c.puntos.map(([t, h, p], i) => (
               <article key={t} className={`grid grid-cols-[78px_minmax(0,1fr)] gap-x-2.5 gap-y-1.5 border-t border-[#cbd4c9] py-[17px] min-[621px]:grid-cols-[98px_minmax(0,1fr)] min-[621px]:gap-x-4 min-[901px]:block min-[1101px]:grid min-[1101px]:grid-cols-[98px_minmax(0,1fr)] min-[1101px]:gap-y-[7px] ${i === 2 ? 'min-[1101px]:border-b' : ''}`}>
                 <span className={`${mono} text-[9px] leading-normal tracking-[.06em] text-[#68786a]`}>{t}</span>
-                <h3 className="text-lg leading-tight tracking-[-.035em] text-[#172522] min-[901px]:mt-2 min-[1101px]:col-start-2 min-[1101px]:mt-0">{h}</h3>
-                <p className="col-start-2 text-[13px] leading-[1.65] text-[#5d6a62] min-[901px]:mt-[7px] min-[1101px]:mt-0">{p}</p>
+                <h3 className="tipo-h3 text-[#172522] min-[901px]:mt-2 min-[1101px]:col-start-2 min-[1101px]:mt-0">{h}</h3>
+                <p className="tipo-p-chico col-start-2 text-[#5d6a62] min-[901px]:mt-[7px] min-[1101px]:mt-0">{p}</p>
               </article>
             ))}
             <div className="mt-5 border-l-2 border-[#aab88f] pl-3.5 text-[11px] leading-[1.6] text-[#647067] min-[901px]:col-span-full"><strong className="text-[#27382e]">{c.nota[0]}</strong> {c.nota[1]}</div>

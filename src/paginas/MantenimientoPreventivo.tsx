@@ -26,8 +26,8 @@ function Introduccion() {
         disposicion="dos"
       >
         <div>
-          <p className="text-2xl font-bold tracking-tight">{t.introduccion.entrada}</p>
-          <p className="my-5 text-lg text-[#54605a]">{t.introduccion.notas}</p>
+          <p className="tipo-h3">{t.introduccion.entrada}</p>
+          <p className="tipo-p my-5 text-[#54605a]">{t.introduccion.notas}</p>
           <a href="#como-funciona" className="inline-flex items-center gap-3 border-b font-bold">
             {t.control.accion}
             <Icono tipo="derecha" />
@@ -46,8 +46,8 @@ function Beneficios() {
           {t.beneficios.map((b) => (
             <article className="border-t border-black/15 py-6" key={b.titulo}>
               <p className="font-mono text-xs">{b.etiqueta}</p>
-              <h3 className="my-2 text-2xl font-bold tracking-tight">{b.titulo}</h3>
-              <p className="text-[#54605a]">{b.entrada}</p>
+              <h3 className="tipo-h3 my-2">{b.titulo}</h3>
+              <p className="tipo-p text-[#54605a]">{b.entrada}</p>
             </article>
           ))}
         </div>
@@ -79,7 +79,7 @@ function Plan() {
               <span className="font-mono text-sm">{numero(i)}</span>
               <div>
                 <b>{p.titulo}</b>
-                <p className="text-sm text-[#54605a]">{p.descripcion}</p>
+                <p className="tipo-p-chico text-[#54605a]">{p.descripcion}</p>
               </div>
             </div>
           ))}
@@ -107,8 +107,8 @@ function Niveles() {
               <strong className="text-4xl text-lima">{p.etiqueta}</strong>
               {t.niveles[i]}
             </div>
-            <h3 className="mt-7 mb-3 text-xl font-bold">{p.titulo}</h3>
-            <p className="text-white/70">{p.descripcion}</p>
+            <h3 className="tipo-h3 mt-7 mb-3">{p.titulo}</h3>
+            <p className="tipo-p text-white/70">{p.descripcion}</p>
           </article>
         ))}
       </div>
@@ -127,7 +127,7 @@ function Calculo() {
       bajoTitulo={
         <>
           {t.calculo.estados.map(([nombre, desc], i) => (
-            <p key={nombre} className="mt-4 text-sm">
+            <p key={nombre} className="tipo-p-chico mt-4">
               <i
                 className="mr-2 inline-block size-2 rounded-full"
                 style={{ background: ["#ff9288", "#ffc56e", "#a5c222", "#9eaeb0"][i] }}
@@ -158,7 +158,7 @@ function Programacion() {
               <span className="font-mono">{numero(i)}</span>
               <div>
                 <b>{paso}</b>
-                <p className="mt-1 text-sm text-[#54605a]">{detalle}</p>
+                <p className="tipo-p-chico mt-1 text-[#54605a]">{detalle}</p>
               </div>
             </div>
           ))}
@@ -169,25 +169,25 @@ function Programacion() {
       <div>
         <article className={pantalla}>
           <p className="font-mono text-xs text-[#59635d]">{o.titulo[0]}</p>
-          <h3 className="my-4 flex flex-wrap items-center justify-between gap-3 text-2xl font-bold">
+          <h3 className="tipo-h3 my-4 flex flex-wrap items-center justify-between gap-3">
             {o.titulo[1]}
             <span className="bg-[#e6f2c5] px-2 py-1 text-xs">{o.tipo}</span>
           </h3>
           <div className="grid grid-cols-2 gap-3 border-t border-black/10 pt-4">
             {o.datos.map(([k, v]) => (
-              <p key={k} className="grid gap-2 bg-white p-3 text-xs">
+              <p key={k} className="tipo-p-chico grid gap-2 bg-white p-3">
                 {k}
                 <b>{v}</b>
               </p>
             ))}
           </div>
           {o.tareas.map((x) => (
-            <p key={x} className="mt-3 flex gap-2 bg-white p-3 text-sm">
+            <p key={x} className="tipo-p-chico mt-3 flex gap-2 bg-white p-3">
               <Icono tipo="calidad" clase="size-5 shrink-0 text-[#6d8b00]" />
               {x}
             </p>
           ))}
-          <p className="mt-6 text-xs text-[#59635d]">{o.nota}</p>
+          <p className="tipo-p-chico mt-6 text-[#59635d]">{o.nota}</p>
         </article>
         <p className={nota}>{o.validaciones}</p>
       </div>
@@ -204,13 +204,13 @@ function Repuestos() {
       disposicion="dos"
       bajoTitulo={
         <>
-          <p className="mt-5 text-[#54605a]">{k.detalle}</p>
+          <p className="tipo-p mt-5 text-[#54605a]">{k.detalle}</p>
           <p className={nota}>{k.aviso}</p>
         </>
       }
     >
       <div className="rounded-xl border border-black/15 bg-white p-6">
-        <h3 className="mb-5 flex flex-wrap justify-between gap-2 font-bold">
+        <h3 className="tipo-h3 mb-5 flex flex-wrap justify-between gap-2">
           {k.titulo}
           <small>{k.stock}</small>
         </h3>
@@ -255,7 +255,7 @@ function Reglas() {
               </span>
             </p>
           ))}
-          <p className="mt-5 text-xs text-white/60">{r.pie}</p>
+          <p className="tipo-p-chico mt-5 text-white/60">{r.pie}</p>
         </>
       }
     >
@@ -282,7 +282,7 @@ function Reflexion() {
           {t.reflexion.detalle}
           <b className="mt-4 block">{t.reflexion.decision}</b>
         </div>
-        <p className="mt-4 text-xs">{t.reflexion.nota}</p>
+        <p className="tipo-p-chico mt-4">{t.reflexion.nota}</p>
       </div>
     </Seccion>
   );

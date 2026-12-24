@@ -46,9 +46,9 @@ function Ecosistemas() {
                 <Icono tipo={a.icono} clase="size-11 rounded-md bg-lima p-2.5" />
                 {numero(i)} / 04
               </div>
-              <h3 className="mt-5 text-3xl font-extrabold tracking-tight">{a.nombre}</h3>
+              <h3 className="tipo-h3 mt-5">{a.nombre}</h3>
               <b className="mt-2">{a.titulo}</b>
-              <p className="mt-2 text-sm leading-relaxed text-[#54605a]">{a.entrada}</p>
+              <p className="tipo-p-chico mt-2 text-[#54605a]">{a.entrada}</p>
               <ul className="my-5 space-y-2">
                 {a.puntos.map((x) => (
                   <li key={x} className="flex gap-2 text-sm">
@@ -62,7 +62,7 @@ function Ecosistemas() {
                   {t.registro}
                   <span className="text-lima">{a.codigo}</span>
                 </div>
-                <p className="mt-2 text-sm font-semibold">{a.ejemplo}</p>
+                <p className="tipo-p-chico mt-2 font-semibold">{a.ejemplo}</p>
               </div>
               <a
                 href={a.url}
@@ -116,8 +116,8 @@ function Sectores() {
         </div>
         <div id="sector-recommendations" aria-live="polite" className={ficha}>
           <p className={kicker}>{t.sectores.ruta}</p>
-          <h3 className="mt-3 text-2xl font-extrabold">{actual.name}</h3>
-          <p className="my-3 text-[#54605a]">{actual.desc}</p>
+          <h3 className="tipo-h3 mt-3">{actual.name}</h3>
+          <p className="tipo-p my-3 text-[#54605a]">{actual.desc}</p>
           {actual.order.map((n, i) => (
             <a
               key={n}
@@ -157,7 +157,7 @@ function Flujo() {
               <Icono tipo={a.icono} clase="size-6 shrink-0 text-lima" />
               <div>
                 <b>{a.nombre}</b>
-                <p className="text-sm text-white/80">{t.flujo.pasos[i]}</p>
+                <p className="tipo-p-chico text-white/80">{t.flujo.pasos[i]}</p>
               </div>
             </div>
           ))}
@@ -177,8 +177,8 @@ function Evaluacion() {
             </span>
             <div>
               <p className="font-mono text-sm text-[#61700f] uppercase">{p.etiqueta}</p>
-              <h3 className="my-1 text-xl font-extrabold">{p.titulo}</h3>
-              <p className="text-sm text-[#54605a]">{p.entrada}</p>
+              <h3 className="tipo-h3 my-1">{p.titulo}</h3>
+              <p className="tipo-p-chico text-[#54605a]">{p.entrada}</p>
             </div>
           </li>
         ))}
@@ -199,8 +199,8 @@ function Beneficios() {
           >
             <Icono tipo={iconos[i]} clase="size-6 shrink-0 text-[#637310]" />
             <div>
-              <h3 className="text-lg font-bold">{v.titulo}</h3>
-              <p className="text-sm text-[#54605a]">{v.entrada}</p>
+              <h3 className="tipo-h3">{v.titulo}</h3>
+              <p className="tipo-p-chico text-[#54605a]">{v.entrada}</p>
             </div>
           </article>
         ))}

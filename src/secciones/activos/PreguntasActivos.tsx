@@ -23,7 +23,7 @@ export default function PreguntasActivos({
               {p.pregunta}
               <Icono tipo="mas" clase="size-6 shrink-0 group-open:rotate-45" />
             </summary>
-            <p className="pb-5 text-[#54605a]">{p.respuesta}</p>
+            <p className="tipo-p pb-5 text-[#54605a]">{p.respuesta}</p>
           </details>
         ))}
       </div>

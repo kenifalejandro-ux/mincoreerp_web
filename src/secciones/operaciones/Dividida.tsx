@@ -12,10 +12,10 @@ export function Dividida({ id, etiqueta, titulo, acento, entrada, oscuro, borde,
       <div className="mx-auto grid max-w-[1320px] items-start gap-[clamp(26px,7vw,110px)] min-[701px]:grid-cols-[.85fr_1.15fr]">
         <div>
           <Etiqueta tono={oscuro ? 'oscuro' : 'normal'}>{etiqueta}</Etiqueta>
-          <h2 id={`${id}-titulo`} className="mt-4 max-w-[850px] text-[clamp(37px,11vw,55px)] leading-[.98] font-semibold tracking-[-.07em] min-[701px]:text-[clamp(38px,5.4vw,70px)]">
+          <h2 id={`${id}-titulo`} className="tipo-h2 mt-4 max-w-[850px]">
             {titulo} <em className={`not-italic ${oscuro ? 'text-lima' : 'text-[#7e8b16]'}`}>{acento}</em>
           </h2>
-          <p className={`mt-[19px] max-w-[465px] text-[clamp(14px,1.45vw,17px)] leading-[1.68] ${oscuro ? 'text-[#c2d0c7]' : 'text-[#505e54]'}`}>{entrada}</p>
+          <p className={`tipo-p-chico mt-[19px] max-w-[465px] ${oscuro ? 'text-[#c2d0c7]' : 'text-[#505e54]'}`}>{entrada}</p>
         </div>
         {children}
       </div>

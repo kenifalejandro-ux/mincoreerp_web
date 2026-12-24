@@ -251,7 +251,7 @@ export default function FlotaPreventivo() {
       className="mt-10 grid overflow-hidden rounded-2xl border border-[#394440] bg-[#131917] text-sm lg:grid-cols-[245px_minmax(0,1fr)] [&_button]:cursor-pointer"
     >
       <aside className="bg-[#1a201e] p-4">
-        <h3 className="text-base font-bold">{t.titulo}</h3>
+        <h3 className="tipo-h3">{t.titulo}</h3>
         <p className={nota}>{t.demo}</p>
         <div className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-1">
           {t.vistas.map((v, i) => (

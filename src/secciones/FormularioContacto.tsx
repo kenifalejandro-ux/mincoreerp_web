@@ -23,7 +23,7 @@ export default function FormularioContacto({ textos: t }: { textos: typeof conte
       <EtiquetaCampo texto={t.motivo}><select name="motivo" className={campo}>{t.motivos.map(o => <option key={o}>{o}</option>)}</select></EtiquetaCampo>
       <EtiquetaCampo texto={t.mensaje}><textarea name="mensaje" className={`${campo} min-h-[110px] resize-y`} /></EtiquetaCampo>
       <button type="submit" className="mt-5 inline-flex h-[52px] cursor-pointer items-center rounded-full bg-oscuro px-6 font-semibold text-blanco">{t.enviar}</button>
-      <p className="mt-3.5 text-[13px] text-[#54605a]">{t.nota}</p>
+      <p className="tipo-p-chico mt-3.5 text-[#54605a]">{t.nota}</p>
     </form>
   </div>
 }

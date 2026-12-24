@@ -55,9 +55,9 @@ export default function CarruselModulos() {
       onLostPointerCapture={soltar} onPointerUp={soltar} onPointerCancel={soltar}
       className={`flex min-w-0 gap-4 overflow-x-auto [scrollbar-width:none] ${arrastre ? 'cursor-grabbing select-none' : 'cursor-grab snap-x snap-mandatory'}`}>
       {t.modulos.tarjetas.map(({ titulo, descripcion, detalle, enlace }, i) => <article key={titulo} className="flex min-h-[520px] shrink-0 basis-[85%] snap-start flex-col overflow-hidden bg-oscuro text-blanco min-[621px]:min-h-[560px] min-[621px]:basis-[calc((100%-16px)/2)] min-[1001px]:basis-[calc((100%-48px)/4)]">
-        <h3 className="mx-[clamp(16px,2.5vw,36px)] mt-9 flex items-center gap-3 border-b-2 border-dotted border-blanco/35 pb-[22px] text-[22px] leading-[1.2] font-semibold tracking-[-.01em]"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-lima text-oscuro"><Icono tipo={iconos[i]} clase="size-5" /></span>{titulo}</h3>
-        <p className="mx-[clamp(16px,2.5vw,36px)] mt-[22px] text-sm leading-[1.6] font-medium text-blanco/72">{descripcion}</p>
-        <p className="mx-[clamp(16px,2.5vw,36px)] mt-[18px] mb-5 flex gap-2.5 text-xs leading-normal font-medium"><Icono tipo="calidad" clase="size-5 shrink-0 p-1 text-lima" />{detalle}</p>
+        <h3 className="tipo-h3 mx-[clamp(16px,2.5vw,36px)] mt-9 flex items-center gap-3 border-b-2 border-dotted border-blanco/35 pb-[22px]"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-lima text-oscuro"><Icono tipo={iconos[i]} clase="size-5" /></span>{titulo}</h3>
+        <p className="tipo-p-chico mx-[clamp(16px,2.5vw,36px)] mt-[22px] text-blanco/72">{descripcion}</p>
+        <p className="tipo-p-chico mx-[clamp(16px,2.5vw,36px)] mt-[18px] mb-5 flex gap-2.5"><Icono tipo="calidad" clase="size-5 shrink-0 p-1 text-lima" />{detalle}</p>
         <div className={`relative mt-auto h-[250px] bg-cover ${fotos[i]}`}><Link aria-label={`${t.carrusel.ver} ${titulo}`} to={enlace.url} draggable={false} className="absolute right-4 bottom-4 grid size-12 place-items-center rounded-full bg-blanco text-[15px] font-bold text-oscuro hover:bg-lima">{enlace.texto}</Link></div>
       </article>)}
     </div>

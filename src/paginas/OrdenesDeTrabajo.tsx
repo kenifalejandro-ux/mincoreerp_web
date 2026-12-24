@@ -13,7 +13,7 @@ import PreguntasActivos from "../secciones/activos/PreguntasActivos";
 const papel = "rounded-xl border border-black/15 bg-white p-5 sm:p-8";
 const nota = "mt-5 text-sm leading-relaxed text-[#54605a]";
 const cabecera =
-  "mb-4 flex flex-wrap items-center justify-between gap-2 text-lg font-bold [&_small]:font-mono [&_small]:text-xs [&_small]:font-normal";
+  "mb-4 flex flex-wrap items-center justify-between gap-2 tipo-h3 [&_small]:font-mono [&_small]:text-xs [&_small]:font-normal";
 function Introduccion() {
   return (
     <>
@@ -25,8 +25,8 @@ function Introduccion() {
         disposicion="dos"
       >
         <div>
-          <h3 className="text-2xl font-bold tracking-tight">{t.introduccion.titulo}</h3>
-          <p className="my-5 text-lg text-[#54605a]">{t.introduccion.entrada}</p>
+          <h3 className="tipo-h3">{t.introduccion.titulo}</h3>
+          <p className="tipo-p my-5 text-[#54605a]">{t.introduccion.entrada}</p>
           <a href="#tablero" className="inline-flex items-center gap-3 border-b font-bold">
             {t.control.accion}
             <Icono tipo="derecha" />
@@ -44,8 +44,8 @@ function Pasos({ pasos }: { pasos: string[][] }) {
         <li key={nombre} className="flex gap-4 py-5">
           <span className="font-mono text-sm">{numero(i)}</span>
           <div>
-            <h3 className="text-xl font-bold tracking-tight">{nombre}</h3>
-            <p className="mt-1 text-[#54605a]">{detalle}</p>
+            <h3 className="tipo-h3">{nombre}</h3>
+            <p className="tipo-p mt-1 text-[#54605a]">{detalle}</p>
           </div>
         </li>
       ))}
@@ -113,8 +113,8 @@ function Origen() {
               {f.etiqueta}
               <Icono tipo={iconos[i]} clase="size-7" />
             </div>
-            <h3 className="mt-8 mb-3 text-2xl font-bold tracking-tight">{f.titulo}</h3>
-            <p className="text-white/75">{f.entrada}</p>
+            <h3 className="tipo-h3 mt-8 mb-3">{f.titulo}</h3>
+            <p className="tipo-p text-white/75">{f.entrada}</p>
           </article>
         ))}
       </div>
@@ -145,7 +145,7 @@ function Ciclo() {
             </span>
             <div>
               <b>{k}</b>
-              <p className="text-sm text-[#54605a]">{v}</p>
+              <p className="tipo-p-chico text-[#54605a]">{v}</p>
             </div>
           </div>
         ))}
@@ -216,7 +216,7 @@ function Repuestos() {
             />
             <div>
               <b>{k}</b>
-              <p className="text-[#54605a]">{v}</p>
+              <p className="tipo-p text-[#54605a]">{v}</p>
             </div>
           </div>
         ))}
@@ -255,7 +255,7 @@ function Costos() {
           </div>
           <div>
             {c.partidas.map(([k, v], i) => (
-              <p key={k} className="flex items-center gap-2 border-t border-white/15 py-3 text-sm">
+              <p key={k} className="tipo-p-chico flex items-center gap-2 border-t border-white/15 py-3">
                 <i className="size-2 shrink-0 rounded-full" style={{ background: colores[i] }} />
                 {k}
                 <b className="ml-auto whitespace-nowrap">{v}</b>
@@ -286,7 +286,7 @@ function Permisos() {
       <div>
         <h3 className={cabecera}>{p.roles}</h3>
         <Especificaciones filas={p.lista} />
-        <p className="mt-4 text-sm text-white/70">{p.nota}</p>
+        <p className="tipo-p-chico mt-4 text-white/70">{p.nota}</p>
       </div>
     </Seccion>
   );

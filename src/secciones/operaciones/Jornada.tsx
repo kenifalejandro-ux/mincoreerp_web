@@ -14,8 +14,8 @@ export default function Jornada() {
               <span className="font-mono text-[9px] tracking-[.05em] text-[#546157]">{m.rol}</span>
             </div>
             <div>
-              <h3 className="text-base tracking-[-.035em]">{m.titulo}</h3>
-              <p className="mt-[3px] text-sm leading-[1.58] text-[#526056]">{m.texto}</p>
+              <h3 className="tipo-h3">{m.titulo}</h3>
+              <p className="tipo-p-chico mt-[3px] text-[#526056]">{m.texto}</p>
             </div>
           </li>
         ))}

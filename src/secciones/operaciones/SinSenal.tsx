@@ -43,8 +43,8 @@ export default function SinSenal() {
         <div className="max-[700px]:order-2"><Celular /></div>
         <div className="max-[700px]:order-1">
           <Etiqueta>{s.etiqueta}</Etiqueta>
-          <h2 id="sin-senal-titulo" className="mt-4 max-w-[850px] text-[clamp(37px,11vw,55px)] leading-[.98] font-semibold tracking-[-.07em] min-[701px]:text-[clamp(38px,5.4vw,70px)]">{s.titulo} <em className="text-[#7e8b16] not-italic">{s.acento}</em></h2>
-          <p className="mt-[19px] max-w-[465px] text-[clamp(14px,1.45vw,17px)] leading-[1.68] text-[#505e54]">{s.entrada}</p>
+          <h2 id="sin-senal-titulo" className="tipo-h2 mt-4 max-w-[850px]">{s.titulo} <em className="text-[#7e8b16] not-italic">{s.acento}</em></h2>
+          <p className="tipo-p-chico mt-[19px] max-w-[465px] text-[#505e54]">{s.entrada}</p>
           <ol aria-label="Flujo de sincronización" className="mt-[18px]">
             {s.flujo.map((p, i) => (
               <li key={p} className="flex items-baseline gap-[13px] border-b border-[#cbd5c8] py-2.5 text-sm font-bold">

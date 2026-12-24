@@ -17,10 +17,10 @@ export default function Editorial() {
         <div className="grid items-center gap-[clamp(24px,6vw,92px)] min-[701px]:grid-cols-[1fr_.95fr]">
           <div>
             <Etiqueta>{e.etiqueta}</Etiqueta>
-            <h2 id="sistema-titulo" className="mt-5 text-[clamp(45px,6.2vw,92px)] leading-[.95] font-bold tracking-[-.082em]">
+            <h2 id="sistema-titulo" className="tipo-h2 mt-5">
               {e.titulo} <em className="text-[#616e1a] not-italic">{e.acento}</em>
             </h2>
-            <p className="mt-[19px] max-w-[465px] text-[clamp(14px,1.45vw,17px)] leading-[1.68] text-[#505e54]">{e.entrada}</p>
+            <p className="tipo-p-chico mt-[19px] max-w-[465px] text-[#505e54]">{e.entrada}</p>
             <Link to={`${base}#unidades`} className="mt-6 inline-flex items-center gap-3.5 border-b border-current pb-1.5 text-[13px] font-extrabold hover:text-[#5c6b1a]">
               {e.enlace}<Icono tipo="derecha" clase="size-[15px]" />
             </Link>

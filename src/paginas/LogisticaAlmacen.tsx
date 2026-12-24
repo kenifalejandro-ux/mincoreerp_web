@@ -61,15 +61,15 @@ function Caso({
     <TramoAlmacen id="proposito" datos={c} oscuro={oscuro}>
       <article className={`${marco} p-5 sm:p-7`}>
         <p className={`${mono} text-(--al-acento)`}>{c.ejemplo}</p>
-        <h3 className="my-3 text-2xl font-bold tracking-tight">{c.pregunta}</h3>
-        <p className="mb-4 text-sm text-(--al-muted)">{c.detalle}</p>
+        <h3 className="tipo-h3 my-3">{c.pregunta}</h3>
+        <p className="tipo-p-chico mb-4 text-(--al-muted)">{c.detalle}</p>
         <ol className="border-t border-[var(--al-linea)]">
           {c.pasos.map((s, i) => (
             <li key={s.titulo} className={`${fila} sm:grid-cols-[26px_minmax(0,1fr)_auto]`}>
               <span className={indice}>{numero(i)}</span>
               <div>
                 <h4 className="font-bold">{s.titulo}</h4>
-                <p className="mt-1 text-sm text-(--al-muted)">{s.descripcion}</p>
+                <p className="tipo-p-chico mt-1 text-(--al-muted)">{s.descripcion}</p>
               </div>
               <a
                 className="col-start-2 flex items-center gap-1 self-start justify-self-start rounded border border-[var(--al-linea)] px-2 py-1 text-xs font-bold hover:underline sm:col-start-auto"
@@ -106,7 +106,7 @@ function Principios({ oscuro }: { oscuro: boolean }) {
         {p.reglas.map((r, i) => (
           <li key={r.regla[0]} className={`${fila} lg:grid-cols-[26px_minmax(0,1fr)_auto]`}>
             <span className={indice}>{numero(i)}</span>
-            <p className="text-sm leading-relaxed">
+            <p className="tipo-p-chico">
               <strong>{r.regla[0]}</strong> {r.regla.slice(1).join(" ")}
             </p>
             <div className="col-start-2 lg:col-start-auto">
@@ -126,8 +126,8 @@ function Siguientes({ oscuro }: { oscuro: boolean }) {
         {d.capacidades.map((c) => (
           <article key={c.titulo} className={`${marco} p-4`}>
             <Marca>{c.estado}</Marca>
-            <h3 className="mt-3 font-bold">{c.titulo}</h3>
-            <p className="mt-1 text-sm text-(--al-muted)">{c.descripcion}</p>
+            <h3 className="tipo-h3 mt-3">{c.titulo}</h3>
+            <p className="tipo-p-chico mt-1 text-(--al-muted)">{c.descripcion}</p>
           </article>
         ))}
       </div>
@@ -143,8 +143,8 @@ function Conexiones({ oscuro }: { oscuro: boolean }) {
           <li key={m.titulo} className={fila}>
             <span className={indice}>{numero(i)}</span>
             <div>
-              <h3 className="font-bold">{m.titulo}</h3>
-              <p className="my-1 text-sm text-(--al-muted)">{m.descripcion}</p>
+              <h3 className="tipo-h3">{m.titulo}</h3>
+              <p className="tipo-p-chico my-1 text-(--al-muted)">{m.descripcion}</p>
               {m.estado && <Marca>{m.estado}</Marca>}
             </div>
           </li>
@@ -164,7 +164,7 @@ function Perfiles({ oscuro }: { oscuro: boolean }) {
             <span className={indice}>{numero(i)}</span>
             <div>
               <strong>{r.titulo}</strong>
-              <p className="mt-1 text-sm text-(--al-muted)">{r.descripcion}</p>
+              <p className="tipo-p-chico mt-1 text-(--al-muted)">{r.descripcion}</p>
             </div>
           </li>
         ))}
@@ -186,8 +186,8 @@ function Alertas({ oscuro }: { oscuro: boolean }) {
             className={`${fila} lg:grid-cols-[26px_minmax(0,1fr)_minmax(0,1.2fr)]`}
           >
             <span className={indice}>{numero(i)}</span>
-            <h3 className="font-bold">{a.titulo}</h3>
-            <p className="col-start-2 text-sm text-(--al-muted) lg:col-start-auto">
+            <h3 className="tipo-h3">{a.titulo}</h3>
+            <p className="tipo-p-chico col-start-2 text-(--al-muted) lg:col-start-auto">
               {a.descripcion}
             </p>
             <div className="col-start-2">
@@ -222,8 +222,8 @@ function Datos({ oscuro }: { oscuro: boolean }) {
               className={`${fila} lg:grid-cols-[26px_minmax(0,1fr)_minmax(0,1.2fr)]`}
             >
               <span className={indice}>{numero(i)}</span>
-              <h3 className="font-bold">{a.titulo}</h3>
-              <p className="col-start-2 text-sm text-(--al-muted) lg:col-start-auto">
+              <h3 className="tipo-h3">{a.titulo}</h3>
+              <p className="tipo-p-chico col-start-2 text-(--al-muted) lg:col-start-auto">
                 {a.descripcion}
               </p>
             </li>
@@ -242,7 +242,7 @@ function Confirmar({ oscuro }: { oscuro: boolean }) {
           {d.preguntas.map((p, i) => (
             <li key={p} className={fila}>
               <span className={indice}>{numero(i)}</span>
-              <p className="text-sm font-semibold">{p}</p>
+              <p className="tipo-p-chico font-semibold">{p}</p>
             </li>
           ))}
         </ol>
@@ -260,8 +260,8 @@ function Implementacion({ oscuro }: { oscuro: boolean }) {
             <li key={a.titulo} className={fila}>
               <span className={indice}>{numero(i)}</span>
               <div>
-                <h3 className="font-bold">{a.titulo}</h3>
-                <p className="mt-1 text-sm text-(--al-muted)">{a.descripcion}</p>
+                <h3 className="tipo-h3">{a.titulo}</h3>
+                <p className="tipo-p-chico mt-1 text-(--al-muted)">{a.descripcion}</p>
               </div>
             </li>
           ))}
@@ -281,7 +281,7 @@ function Preguntas({ oscuro }: { oscuro: boolean }) {
               {p.pregunta}
               <Icono tipo="mas" clase="size-4 shrink-0 group-open:rotate-45" />
             </summary>
-            <p className="pb-5 text-sm text-(--al-muted)">{p.respuesta}</p>
+            <p className="tipo-p-chico pb-5 text-(--al-muted)">{p.respuesta}</p>
           </details>
         ))}
       </div>
@@ -295,10 +295,10 @@ function Contacto() {
       <div className={`${ancho} grid items-end gap-7 md:grid-cols-[minmax(0,1fr)_auto]`}>
         <div>
           <p className={`${mono} text-(--al-acento)`}>{c.etiqueta}</p>
-          <h2 className="mt-4 max-w-[23ch] text-[clamp(35px,4.4vw,66px)] leading-none font-semibold tracking-[-.06em]">
+          <h2 className="tipo-h2 mt-4 max-w-[23ch]">
             {c.titulo}
           </h2>
-          <p className="mt-4 max-w-[64ch] text-(--al-muted)">{c.entrada}</p>
+          <p className="tipo-p mt-4 max-w-[64ch] text-(--al-muted)">{c.entrada}</p>
         </div>
         <a
           href={c.acciones[0].url}

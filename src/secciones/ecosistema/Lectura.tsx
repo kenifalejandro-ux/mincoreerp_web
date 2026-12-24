@@ -22,10 +22,10 @@ export function Titulo({ id, etiqueta, titulo, acento, entrada, oscuro }: { id: 
   return (
     <>
       <Etiqueta tono={oscuro ? 'oscuro' : 'normal'}>{etiqueta}</Etiqueta>
-      <h2 id={id} className="mt-3.5 max-w-[825px] text-[clamp(36px,4.2vw,62px)] leading-[1.02] font-bold tracking-[-.064em] text-balance">
+      <h2 id={id} className="tipo-h2 mt-3.5 max-w-[825px] text-balance">
         {titulo}{acento && <> <em className={`not-italic ${oscuro ? 'text-lima' : 'text-[#535f17]'}`}>{acento}</em></>}
       </h2>
-      {entrada && <p className={`mt-5 max-w-[620px] text-[clamp(14px,1.2vw,17px)] leading-[1.75] ${oscuro ? 'text-[#c5cfca]' : 'text-[#4d5c55]'}`}>{entrada}</p>}
+      {entrada && <p className={`tipo-p-chico mt-5 max-w-[620px] ${oscuro ? 'text-[#c5cfca]' : 'text-[#4d5c55]'}`}>{entrada}</p>}
     </>
   )
 }

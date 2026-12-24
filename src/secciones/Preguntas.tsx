@@ -10,7 +10,7 @@ export default function Preguntas({ preguntas, editorial = false, abrirPrimera =
       <button type="button" className={`flex w-full cursor-pointer items-center gap-3 py-4 text-left ${editorial ? 'text-[17px] font-semibold' : 'text-[15px] font-bold'}`} aria-expanded={abierta} aria-controls={`${id}-${i}`} onClick={() => setAbiertas(prev => abierta ? prev.filter(n => n !== i) : [...prev, i])}>
         {!editorial && <span className="font-mono text-[10px] text-[#54605a]">{String(i + 1).padStart(2, '0')}</span>}
         <span className="flex-1">{pregunta}</span><span className={`grid size-[30px] shrink-0 place-items-center rounded-full border ${abierta ? 'border-lima bg-lima' : 'border-[#dbdfd5]'}`}><Icono tipo={abierta ? 'menos' : 'mas'} /></span>
-      </button><p id={`${id}-${i}`} hidden={!abierta} className="pb-4 text-[15px] leading-relaxed text-[#54605a]">{respuesta}</p>
+      </button><p id={`${id}-${i}`} hidden={!abierta} className="tipo-p pb-4 text-[#54605a]">{respuesta}</p>
     </div>
   })}</div>
 }

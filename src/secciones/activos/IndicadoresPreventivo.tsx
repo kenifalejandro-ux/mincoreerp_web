@@ -107,7 +107,7 @@ export default function IndicadoresPreventivo() {
           <p className="font-mono text-xs text-lima uppercase">
             {vista ? g.control : t.rendimiento.etiqueta}
           </p>
-          <h3 className="my-4 text-3xl font-semibold tracking-tight">
+          <h3 className="tipo-h3 my-4">
             {vista ? g.titulo : t.rendimiento.titulo}
           </h3>
           <p className="text-white/75">{vista ? g.descripcion : t.descripcion}</p>
@@ -123,7 +123,7 @@ export default function IndicadoresPreventivo() {
           {vista ? <Costos /> : <Tendencia {...{ semana, set }} />}
         </div>
       </div>
-      <p className="mt-5 text-sm text-white/70">{t.nota}</p>
+      <p className="tipo-p-chico mt-5 text-white/70">{t.nota}</p>
     </Seccion>
   );
 }

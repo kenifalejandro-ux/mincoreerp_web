@@ -10,7 +10,7 @@ export default function CentroControlInicio() {
         <strong className="absolute -bottom-[7px] left-1/2 z-2 -translate-x-1/2 bg-oscuro px-[9px] py-1 font-mono text-[8px] tracking-[.13em] text-lima">{c.vivo}</strong>
       </div>
     </div>
-    <div className="self-center px-[8%] py-10"><span className="font-mono text-[9px] tracking-[.13em] text-[#54605a] uppercase">{c.etiqueta}</span><h2 className="mt-[18px] text-[clamp(22px,2.4vw,36px)] leading-tight font-medium tracking-[-.04em]">{c.titulo}</h2></div>
+    <div className="self-center px-[8%] py-10"><span className="font-mono text-[9px] tracking-[.13em] text-[#54605a] uppercase">{c.etiqueta}</span><h2 className="tipo-h2 mt-[18px]">{c.titulo}</h2></div>
     <div className="flex flex-col items-center justify-center border-t border-[#dbdfd5] p-5 text-center min-[801px]:border-t-0 min-[801px]:border-l"><strong className="text-[clamp(38px,4vw,60px)] font-medium tracking-[-.06em]">{c.numero}</strong><span className="mt-1.5 text-[11px] text-[#54605a]">{c.indicador}</span></div>
   </div>
 }

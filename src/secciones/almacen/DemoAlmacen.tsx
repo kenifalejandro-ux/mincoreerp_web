@@ -19,7 +19,7 @@ export default function DemoAlmacen({ oscuro }: { oscuro: boolean }) {
             {d.puntos.map(([titulo, detalle]) => (
               <li key={titulo} className="py-3">
                 <strong className="block text-sm">{titulo}</strong>
-                <p className="mt-1 text-sm text-(--al-muted)">{detalle}</p>
+                <p className="tipo-p-chico mt-1 text-(--al-muted)">{detalle}</p>
               </li>
             ))}
           </ul>
@@ -47,7 +47,7 @@ export default function DemoAlmacen({ oscuro }: { oscuro: boolean }) {
             </div>
             <div className="p-3">
               <p className={`${mono} text-white/70`}>{d.repuesto}</p>
-              <h3 className="mt-1 font-bold">{d.nombre}</h3>
+              <h3 className="tipo-h3 mt-1">{d.nombre}</h3>
               <dl className="my-3 grid grid-cols-2 gap-2">
                 {[
                   [d.stock, f.stock],
@@ -86,7 +86,7 @@ export default function DemoAlmacen({ oscuro }: { oscuro: boolean }) {
                   {f.senal}
                 </span>
               </div>
-              <h3 className="mt-3 font-bold">{d.salida}</h3>
+              <h3 className="tipo-h3 mt-3">{d.salida}</h3>
               <p className={`${mono} mt-1 text-[#52615a]`}>{d.unidad}</p>
               <dl className="my-3 divide-y divide-black/15 text-xs">
                 {d.datos.map(([k, v]) => (

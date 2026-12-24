@@ -17,12 +17,12 @@ export default function PortadaActivos({
           <p className="flex items-center gap-3 font-mono text-xs tracking-widest before:size-2 before:rotate-45 before:bg-oscuro">
             {d.hero.etiqueta}
           </p>
-          <h1 className="mt-6 text-[clamp(43px,6.1vw,97px)] leading-[.95] font-medium tracking-[-.07em]">
+          <h1 className="tipo-h1 mt-6">
             {d.hero.titulo}
             <br />
             {d.hero.acento}
           </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed">{d.hero.descripcion}</p>
+          <p className="tipo-p mt-7 max-w-xl">{d.hero.descripcion}</p>
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <a
               className="flex items-center gap-4 rounded-full bg-oscuro py-1.5 pr-1.5 pl-5 font-bold text-white"
@@ -49,7 +49,7 @@ export default function PortadaActivos({
         {d.franja.pares.map(([titulo, pie]) => (
           <div key={titulo} className="border-l border-white/20 pl-5">
             <b className="text-lima">{titulo}</b>
-            <p className="text-sm text-white/75">{pie}</p>
+            <p className="tipo-p-chico text-white/75">{pie}</p>
           </div>
         ))}
       </div>

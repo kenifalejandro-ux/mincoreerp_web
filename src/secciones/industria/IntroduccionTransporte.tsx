@@ -10,9 +10,9 @@ export default function IntroduccionTransporte() {
     <div className={`${ancho} ${columnasTransporte}`}>
       <div>
         <p className={`${kicker} text-[#54605a] before:border before:border-[#899143]`}>{intro.etiqueta}</p>
-        <h2 id="transporte-intro" className="mt-[clamp(22px,3vw,40px)] text-[clamp(40px,11vw,78px)] leading-[.95] font-semibold tracking-[-.084em] min-[721px]:text-[clamp(46px,6.1vw,99px)]">{intro.titulo[0]}<br />{intro.titulo[1]}<span className="text-[#54624b]">{intro.titulo[2]}</span></h2>
-        <p className="mt-[26px] max-w-[35ch] text-[clamp(17px,1.8vw,24px)] leading-[1.4] font-bold tracking-[-.035em]">{intro.subtitulo}</p>
-        <p className={`${cuerpo} mt-2.5 max-w-[44ch] text-[#54605a]`}>{intro.entrada}</p>
+        <h2 id="transporte-intro" className="tipo-h2 mt-[clamp(22px,3vw,40px)]">{intro.titulo[0]}<br />{intro.titulo[1]}<span className="text-[#54624b]">{intro.titulo[2]}</span></h2>
+        <p className="tipo-h3 mt-[26px] max-w-[35ch]">{intro.subtitulo}</p>
+        <p className={`tipo-p ${cuerpo} mt-2.5 max-w-[44ch] text-[#54605a]`}>{intro.entrada}</p>
         <a href="#modulos" className={`${botonIndustria} mt-[26px]`}>{intro.explorar}<Icono tipo="diagonal" clase={iconoBotonIndustria} /></a>
       </div>
       <figure className="min-w-0 overflow-hidden rounded-xl border border-[#dbdfd5] bg-oscuro text-white">
