@@ -8,7 +8,7 @@ import NavegacionIndustria from "../secciones/industria/NavegacionIndustria";
 import PreguntasIndustria from "../secciones/industria/PreguntasIndustria";
 import CierreIndustria from "../secciones/industria/CierreIndustria";
 import CabeceraBloque from "../secciones/industria/CabeceraBloque";
-import { ancho, bloque, numero, contornos, kicker } from "../secciones/industria/estilos";
+import { ancho, bloque, numero, kicker } from "../secciones/industria/estilos";
 const columnas = "grid gap-y-5 md:grid-cols-2 md:gap-x-[9vw]";
 const ficha = "rounded-xl border border-[#dbdfd5] bg-white p-5 sm:p-7";
 function Plataforma() {
@@ -136,7 +136,7 @@ function Sectores() {
 }
 function Flujo() {
   return (
-    <div className={contornos}>
+    <div>
       <Seccion
         {...t.flujo}
         id="flujo"

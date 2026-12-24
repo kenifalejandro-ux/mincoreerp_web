@@ -5,7 +5,6 @@ export const kicker = 'flex items-center gap-2.5 font-mono text-[11px] leading-[
 export const cuerpo = 'tipo-p'
 export const enlace = 'group/link inline-flex items-center gap-2.5 border-b border-current pb-1 text-sm leading-[1.25] font-bold'
 export const diagonal = 'size-[15px] shrink-0 motion-safe:transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5'
-export const contornos = 'relative isolate overflow-hidden before:pointer-events-none before:absolute before:inset-y-0 before:right-0 before:left-[20%] before:-z-10 before:bg-[url(/maqueta/mineria-contours.svg)] before:bg-cover before:bg-right min-[721px]:before:left-1/2'
 export const numero = (i: number) => String(i + 1).padStart(2, '0')
 
 export const tramoTransporte = 'scroll-mt-[120px] py-[clamp(54px,6.8vw,106px)] min-[721px]:scroll-mt-[66px]'

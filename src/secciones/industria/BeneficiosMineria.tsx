@@ -1,11 +1,11 @@
 import datos from '../../contenido/MineriaNoMetalica'
 import Icono from '../../global/Icono'
-import { ancho, bloque, contornos, kicker, numero, titulo } from './estilos'
+import { ancho, bloque, kicker, numero, titulo } from './estilos'
 import { aparicion } from './useAparicion'
 
 export default function BeneficiosMineria() {
   const { beneficios } = datos
-  return <section aria-labelledby="mineria-beneficios" className={`${bloque} ${contornos} bg-oscuro text-[#f7f8ef] before:opacity-40`}>
+  return <section aria-labelledby="mineria-beneficios" className={`${bloque} bg-oscuro text-[#f7f8ef]`}>
     <div className={ancho}>
       <p className={`${kicker} text-[#c6d0c3]`}>{beneficios.etiqueta}</p>
       <h2 id="mineria-beneficios" className={`tipo-h2 ${titulo} text-balance`}>{beneficios.titulo} <em className="text-lima not-italic">{beneficios.acento}</em><br /> {beneficios.final}</h2>

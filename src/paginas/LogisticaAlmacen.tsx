@@ -291,14 +291,14 @@ function Preguntas({ oscuro }: { oscuro: boolean }) {
 function Contacto() {
   const c = t.cierre;
   return (
-    <section id="contacto" className="scroll-mt-36 bg-(--al-contacto) py-[clamp(52px,7vw,96px)]">
+    <section id="contacto" className="scroll-mt-36 bg-lima text-oscuro py-[clamp(52px,7vw,96px)]">
       <div className={`${ancho} grid items-end gap-7 md:grid-cols-[minmax(0,1fr)_auto]`}>
         <div>
-          <p className={`${mono} text-(--al-acento)`}>{c.etiqueta}</p>
+          <p className={`${mono} text-[#263119]`}>{c.etiqueta}</p>
           <h2 className="tipo-h2 mt-4 max-w-[23ch]">
             {c.titulo}
           </h2>
-          <p className="tipo-p mt-4 max-w-[64ch] text-(--al-muted)">{c.entrada}</p>
+          <p className="tipo-p mt-4 max-w-[64ch] text-[#35432c]">{c.entrada}</p>
         </div>
         <a
           href={c.acciones[0].url}
@@ -322,7 +322,7 @@ export default function LogisticaAlmacen() {
   return (
     <div
       data-tema={oscuro ? "oscuro" : "claro"}
-      className="text-(--al-texto) [--al-acento:#526442] [--al-contacto:#e8ede2] [--al-linea:#d6ddd4] [--al-muted:#526159] [--al-nota:#e9eee3] [--al-panel:#fff] [--al-papel:#fbfcf9] [--al-stone:#f1f4ed] [--al-texto:#152220] data-[tema=oscuro]:[--al-acento:#cad699] data-[tema=oscuro]:[--al-contacto:#26372c] data-[tema=oscuro]:[--al-linea:#344749] data-[tema=oscuro]:[--al-muted:#b1beb6] data-[tema=oscuro]:[--al-nota:#1e3032] data-[tema=oscuro]:[--al-panel:#122124] data-[tema=oscuro]:[--al-papel:#101b1d] data-[tema=oscuro]:[--al-stone:#172426] data-[tema=oscuro]:[--al-texto:#edf2ec]"
+      className="text-(--al-texto) [--al-acento:#526442] [--al-linea:#d6ddd4] [--al-muted:#526159] [--al-nota:#e9eee3] [--al-panel:#fff] [--al-papel:#fbfcf9] [--al-stone:#f1f4ed] [--al-texto:#152220] data-[tema=oscuro]:[--al-acento:#cad699] data-[tema=oscuro]:[--al-linea:#344749] data-[tema=oscuro]:[--al-muted:#b1beb6] data-[tema=oscuro]:[--al-nota:#1e3032] data-[tema=oscuro]:[--al-panel:#122124] data-[tema=oscuro]:[--al-papel:#101b1d] data-[tema=oscuro]:[--al-stone:#172426] data-[tema=oscuro]:[--al-texto:#edf2ec]"
     >
       <Portada />
       <NavegacionAlmacen oscuro={oscuro} cambiar={() => setOscuro((v) => !v)} />
