@@ -1,0 +1,81 @@
+name: CD
+
+# Publica la web en SiteGround al entrar un cambio a main (o a mano).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Un despliegue a la vez; no se corta uno a medias.
+concurrency:
+  group: cd-produccion
+  cancel-in-progress: false
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Si el Environment "production" tiene revisores obligatorios, el job espera la aprobación.
+    environment:
+      name: production
+      url: https://www.mincoreerp.com.pe
+    env:
+      # Carpeta del sitio en el servidor. Se puede cambiar con la variable SSH_REMOTE_DIR.
+      DESTINO: ${{ vars.SSH_REMOTE_DIR || 'www/mincoreerp.com.pe/public_html' }}
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_PORT: ${{ secrets.SSH_PORT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tipos (tsc)
+        run: npx tsc --noEmit
+      - name: Build + prerender
+        run: npm run build
+
+      - name: Preparar SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_PASSPHRASE: ${{ secrets.SSH_PASSPHRASE }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" > ~/.ssh/known_hosts
+          # La clave de SiteGround lleva contraseña: se carga en ssh-agent.
+          eval "$(ssh-agent -s)"
+          echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK" >> "$GITHUB_ENV"
+          echo "SSH_AGENT_PID=$SSH_AGENT_PID" >> "$GITHUB_ENV"
+          printf '#!/bin/sh\nprintf "%%s\\n" "$SSH_PASSPHRASE"\n' > ~/.ssh/askpass
+          chmod 700 ~/.ssh/askpass
+          SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force ssh-add ~/.ssh/deploy_key < /dev/null
+
+      - name: Comprobar el destino
+        # Solo sigue si esa carpeta ya es la web de Mincore (subida manual #27). Protege otros sitios de la cuenta.
+        run: ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o BatchMode=yes "$SSH_USER@$SSH_HOST" "grep -q 'www.mincoreerp.com.pe' '$DESTINO/.htaccess'"
+
+      - name: Subir dist/ (rsync)
+        # Sin --delete: no borra nada del servidor. config.php y .well-known no se tocan.
+        run: |
+          rsync -az \
+            --exclude '.well-known/' \
+            --exclude 'api/config.php' \
+            -e "ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT -o BatchMode=yes" \
+            dist/ "$SSH_USER@$SSH_HOST:$DESTINO/"
+
+      - name: Verificar que el sitio responde
+        run: |
+          for ruta in / /servicios/soporte-erp/ /sitemap.xml /robots.txt; do
+            curl -fsS --retry 3 --retry-delay 5 -o /dev/null "https://www.mincoreerp.com.pe$ruta"
+            echo "200 $ruta"
+          done
+
+      - name: Borrar la clave
+        if: always()
+        run: |
+          ssh-add -D || true
+          rm -f ~/.ssh/deploy_key ~/.ssh/askpass
