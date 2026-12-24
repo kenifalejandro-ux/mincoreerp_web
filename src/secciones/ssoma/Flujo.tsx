@@ -49,8 +49,8 @@ export default function Flujo() {
             <div className={`flex flex-wrap items-center gap-x-3 gap-y-2 ${mono} text-[10px] leading-normal tracking-[.06em] text-[#535f17] uppercase`}>{p.etiqueta}
               <span className={`inline-flex w-fit max-w-full rounded-[3px] border px-[7px] py-[3px] text-[9px] leading-[1.4] tracking-[.02em] normal-case ${p.pendiente ? 'border-[#d9c7a1] bg-[#f7f2e7] text-[#85642b]' : 'border-[#cbd4c6] text-[#596a57]'}`}>{p.estado}</span>
             </div>
-            <h3 className="mt-2.5 text-[clamp(21px,2vw,28px)] leading-[1.12] font-bold tracking-[-.045em]">{p.titulo}</h3>
-            <p className="mt-[11px] text-[13px] leading-[1.65] text-[#4d5c55]">{p.texto}</p>
+            <h3 className="tipo-h3 mt-2.5">{p.titulo}</h3>
+            <p className="tipo-p-chico mt-[11px] text-[#4d5c55]">{p.texto}</p>
             <ul className="mt-3 grid gap-[7px]">{p.puntos.map((x) => <li key={x} className="relative pl-3.5 text-xs leading-[1.55] text-[#4d5c55] before:absolute before:top-[.63em] before:left-0 before:size-[5px] before:rotate-45 before:bg-[#9daa57] before:content-['']">{x}</li>)}</ul>
           </div>
           <Pantalla p={p.pantalla} />

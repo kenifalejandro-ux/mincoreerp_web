@@ -14,10 +14,10 @@ export default function Registro({ columnas, problemas }: { columnas: string[]; 
     {problemas.map((p, i) => (
       <article key={p.problema} className={`items-start border-t border-[#d6dad2] py-5 first:border-t-0 ${cols}`}>
         <span className={`${mono} text-[11px] leading-normal text-[#535f17] max-[620px]:row-span-2`}>{String(i + 1).padStart(2, '0')}</span>
-        <div><small className={`block ${mono} text-[10px] leading-normal tracking-[.06em] text-[#4d5c55] uppercase`}>{p.tema}</small><h3 className="mt-[5px] text-[clamp(17px,1.55vw,21px)] leading-tight font-extrabold tracking-[-.03em]">{p.problema}</h3>{p.nota && <span className={`mt-2 block ${mono} text-[10px] leading-normal text-[#68736d]`}>{p.nota}</span>}</div>
+        <div><small className={`block ${mono} text-[10px] leading-normal tracking-[.06em] text-[#4d5c55] uppercase`}>{p.tema}</small><h3 className="tipo-h3 mt-[5px]">{p.problema}</h3>{p.nota && <span className={`mt-2 block ${mono} text-[10px] leading-normal text-[#68736d]`}>{p.nota}</span>}</div>
         <div className="border-l-2 border-[#9daa57] pl-3.5 max-[620px]:col-start-2 max-[620px]:mt-2.5">
           <span className={`block ${mono} text-[10px] leading-normal tracking-[.06em] text-[#4d5c55] uppercase`}>{p.clave}</span>
-          <p className="mt-[5px] text-sm leading-[1.6] text-[#4d5c55]">{p.aporte}{p.negrita && <> <strong className="text-oscuro">{p.negrita}</strong></>}{p.cola}</p>
+          <p className="tipo-p-chico mt-[5px] text-[#4d5c55]">{p.aporte}{p.negrita && <> <strong className="text-oscuro">{p.negrita}</strong></>}{p.cola}</p>
         </div>
       </article>
     ))}

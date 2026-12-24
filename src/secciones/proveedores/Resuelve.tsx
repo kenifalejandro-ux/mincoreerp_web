@@ -33,7 +33,7 @@ export function Categorias() {
       <div className={`mx-auto max-w-[1320px] ${rejilla} max-[899px]:grid max-[899px]:gap-6`}>
         <div className="min-w-0 min-[900px]:sticky min-[900px]:top-[152px]">
           <Titulo id="categorias-titulo" etiqueta={c.etiqueta} titulo={c.titulo} oscuro />
-          <p className="mt-5 max-w-[410px] text-base leading-[1.7] text-[#c5cfca]">{c.entrada}</p>
+          <p className="tipo-p mt-5 max-w-[410px] text-[#c5cfca]">{c.entrada}</p>
         </div>
         <Riel oscuro />
         <div className="grid min-w-0 gap-px border border-[#52625e] bg-[#52625e] min-[621px]:grid-cols-2">
@@ -43,8 +43,8 @@ export function Categorias() {
                 <span>{it.tema}</span>
                 <svg viewBox="0 0 100 70" aria-hidden="true" className="h-[42px] w-[52px] flex-none fill-none stroke-[#aab5aa] stroke-[1.45] [stroke-linecap:round] [stroke-linejoin:round] [&_.accent]:stroke-lima [&_.accent]:stroke-2">{iconos[i]}</svg>
               </div>
-              <h3 className="mt-[13px] text-[clamp(19px,1.75vw,25px)] leading-[1.15] font-extrabold tracking-[-.04em]">{it.titulo}</h3>
-              <p className="my-3 text-sm leading-[1.65] text-[#c5cfca]">{it.texto}</p>
+              <h3 className="tipo-h3 mt-[13px]">{it.titulo}</h3>
+              <p className="tipo-p-chico my-3 text-[#c5cfca]">{it.texto}</p>
               <span className={`${mono} text-xs leading-normal text-[#a9b8b1]`}>{it.detalle}</span>
             </article>
           ))}

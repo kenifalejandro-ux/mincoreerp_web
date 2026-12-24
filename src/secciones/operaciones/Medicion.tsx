@@ -17,8 +17,8 @@ export default function Medicion() {
         <div className="grid items-start gap-[clamp(26px,7vw,110px)] min-[701px]:grid-cols-[.85fr_1.15fr]">
           <div>
             <Etiqueta tono="oscuro">{m.etiqueta}</Etiqueta>
-            <h2 id="medicion-titulo" className="mt-4 max-w-[850px] text-[clamp(37px,11vw,55px)] leading-[.98] font-semibold tracking-[-.07em] min-[701px]:text-[clamp(38px,5.4vw,70px)]">{m.titulo} <em className="text-lima not-italic">{m.acento}</em></h2>
-            <p className="mt-[19px] max-w-[465px] text-[clamp(14px,1.45vw,17px)] leading-[1.68] text-[#c2d0c7]">{m.entrada}</p>
+            <h2 id="medicion-titulo" className="tipo-h2 mt-4 max-w-[850px]">{m.titulo} <em className="text-lima not-italic">{m.acento}</em></h2>
+            <p className="tipo-p-chico mt-[19px] max-w-[465px] text-[#c2d0c7]">{m.entrada}</p>
           </div>
           <ListaRegla items={m.indicadores} oscuro etiqueta="Indicadores operativos" />
         </div>
@@ -52,7 +52,7 @@ export default function Medicion() {
             </div>
           </div>
         </details>
-        <p className="mt-[22px] flex items-start gap-2.5 text-[13px] leading-[1.6] text-[#d3ddd5]">
+        <p className="tipo-p-chico mt-[22px] flex items-start gap-2.5 text-[#d3ddd5]">
           <Icono tipo="check" clase="size-[21px] shrink-0 rounded-full bg-lima p-[3px] text-oscuro" />
           <span><strong className="text-[#d3ddd5]">{m.nota.negrita}</strong> {m.nota.texto}</span>
         </p>

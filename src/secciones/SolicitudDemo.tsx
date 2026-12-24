@@ -82,9 +82,9 @@ export default function SolicitudDemo({
           <Icono tipo="derecha" clase="size-5" />
         </span>
       </button>
-      <p className="col-span-full text-center text-xs text-oscuro/70">{t.nota}</p>
+      <p className="tipo-p-chico col-span-full text-center text-oscuro/70">{t.nota}</p>
       {validado && t.feedback && (
-        <p className="col-span-full text-center text-sm font-semibold" role="status">
+        <p className="tipo-p-chico col-span-full text-center font-semibold" role="status">
           {t.feedback}
         </p>
       )}

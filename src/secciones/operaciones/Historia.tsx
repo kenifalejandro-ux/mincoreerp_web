@@ -37,7 +37,7 @@ function Detalles({ detalles }: { detalles: Paso['detalles'] }) {
       {detalles.map((d) => (
         <details key={d.titulo} className="group border-[#dce2d8] not-first:border-t">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-[13px] py-[11px] text-xs font-extrabold text-oscuro after:font-mono after:text-[15px] after:leading-none after:text-[#4f5e11] after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">{d.titulo}</summary>
-          {d.parrafos.map((p) => <p key={p} className="px-[13px] pb-[11px] text-[13px] leading-[1.62] text-[#46534a]">{p}</p>)}
+          {d.parrafos.map((p) => <p key={p} className="tipo-p-chico px-[13px] pb-[11px] text-[#46534a]">{p}</p>)}
         </details>
       ))}
     </div>
@@ -57,11 +57,11 @@ function Capitulo({ paso, pasado, escritorio, refCapitulo }: { paso: Paso; pasad
         <h3 id={`${paso.id}-titulo`} className="mt-[17px] max-w-[530px] text-[clamp(36px,10vw,49px)] leading-[.99] font-semibold tracking-[-.075em] min-[701px]:mt-[23px] min-[701px]:text-[clamp(34px,4.35vw,58px)]">
           {paso.titulo} <em className="text-[#7e8b16] not-italic">{paso.acento}</em>
         </h3>
-        <p className="mt-[22px] max-w-[470px] text-[13px] leading-[1.7] text-[#545f57] min-[701px]:text-[15px]">{paso.entrada}</p>
+        <p className="tipo-p-chico mt-[22px] max-w-[470px] text-[#545f57]">{paso.entrada}</p>
         <Claves claves={paso.claves} />
         <Detalles detalles={paso.detalles} />
         {paso.nota && (
-          <p className="mt-[22px] flex items-start gap-2.5 text-[13px] leading-[1.6] text-[#49554e]">
+          <p className="tipo-p-chico mt-[22px] flex items-start gap-2.5 text-[#49554e]">
             <IconoOps tipo="tv" className="mt-px size-[21px] shrink-0 rounded-full bg-lima p-[3px] text-oscuro" />
             <span><strong className="text-oscuro">{paso.nota.negrita}</strong> {paso.nota.texto}</span>
           </p>

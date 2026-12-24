@@ -56,8 +56,8 @@ export default function Portada() {
       <div className="mx-auto grid w-[min(100%,1460px)] items-center gap-[clamp(35px,6vw,100px)] min-[981px]:grid-cols-2 min-[1280px]:grid-cols-[minmax(400px,.92fr)_minmax(520px,1.08fr)]">
         <div className="relative z-2 max-w-[700px]">
           <Etiqueta tono="oscuro">{hero.etiqueta}</Etiqueta>
-          <h1 id="hero-titulo" className="mt-[27px] text-[clamp(52px,15vw,76px)] leading-[.88] font-medium tracking-[-.085em] min-[701px]:text-[clamp(58px,7.3vw,104px)]"><em className="text-lima not-italic">{hero.titulo}</em></h1>
-          <p className="mt-[23px] max-w-[550px] text-[15px] leading-[1.7] text-white/70 min-[701px]:mt-[30px] min-[701px]:text-[clamp(16px,1.35vw,19px)]">{hero.descripcion}</p>
+          <h1 id="hero-titulo" className="tipo-h1 mt-[27px]"><em className="text-lima not-italic">{hero.titulo}</em></h1>
+          <p className="tipo-p mt-[23px] max-w-[550px] text-white/70 min-[701px]:mt-[30px]">{hero.descripcion}</p>
           <div className="mt-[34px] flex flex-col items-start gap-5 min-[701px]:flex-row min-[701px]:items-center min-[701px]:gap-7">
             <BotonDemo texto={portada.acciones.principal} url={`${rutas.Operaciones}#contacto`} />
             <Link to={`${rutas.Operaciones}#capas`} className="inline-flex items-center gap-[9px] text-[13px] font-bold">{portada.acciones.secundaria}<Icono tipo="diagonal" clase="size-[15px] text-lima" /></Link>

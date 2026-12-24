@@ -34,14 +34,14 @@ export function Empresas() {
     <section id="empresas" aria-labelledby="empresas-titulo" className="scroll-mt-24 bg-[#132022] px-margen py-[clamp(64px,7vw,108px)] text-white">
       <div className="mx-auto max-w-[1320px]">
         <Etiqueta tono="oscuro">{e.etiqueta}</Etiqueta>
-        <h2 id="empresas-titulo" className="mt-3.5 max-w-[825px] text-[clamp(36px,4.2vw,62px)] leading-[1.02] font-bold tracking-[-.064em] text-balance">{e.titulo} <em className="text-lima not-italic">{e.acento}</em></h2>
-        <p className="mt-5 max-w-[610px] text-base leading-[1.7] text-[#c5cfca]">{e.entrada}</p>
+        <h2 id="empresas-titulo" className="tipo-h2 mt-3.5 max-w-[825px] text-balance">{e.titulo} <em className="text-lima not-italic">{e.acento}</em></h2>
+        <p className="tipo-p mt-5 max-w-[610px] text-[#c5cfca]">{e.entrada}</p>
         <div className="mt-[clamp(28px,4vw,58px)] grid border-y border-white/20 min-[621px]:grid-cols-3">
           {e.items.map((it, i) => (
             <article key={it.tema} className="py-[23px] max-[620px]:border-t max-[620px]:border-white/20 max-[620px]:first:border-t-0 min-[621px]:border-l min-[621px]:border-white/20 min-[621px]:pl-[clamp(16px,3vw,42px)] min-[621px]:first:border-l-0 min-[621px]:first:pl-0 min-[621px]:pr-[clamp(16px,3vw,42px)] min-[621px]:last:pr-0">
               <div className={`flex items-start justify-between gap-2.5 ${mono} text-xs leading-normal text-lima`}><span>{it.tema}</span><svg viewBox="0 0 100 70" aria-hidden="true" className="h-14 w-[clamp(56px,6.4vw,92px)] flex-none fill-none stroke-[#aab5aa] stroke-[1.45] [stroke-linecap:round] [stroke-linejoin:round] [&_.accent]:stroke-lima [&_.accent]:stroke-2">{iconos[i]}</svg></div>
-              <h3 className="mt-[13px] text-[clamp(20px,2vw,27px)] leading-[1.15] font-extrabold tracking-[-.04em]">{it.titulo}</h3>
-              <p className="my-3 text-sm leading-[1.65] text-[#c5cfca]">{it.texto}</p>
+              <h3 className="tipo-h3 mt-[13px]">{it.titulo}</h3>
+              <p className="tipo-p-chico my-3 text-[#c5cfca]">{it.texto}</p>
               <span className={`${mono} text-xs leading-normal text-[#a9b8b1]`}>{it.detalle}</span>
             </article>
           ))}

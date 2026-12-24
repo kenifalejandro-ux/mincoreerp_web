@@ -22,10 +22,10 @@ export default function FranjaCampoEcosistema({
               <p className="font-mono text-[9px] leading-normal tracking-[.11em] text-[#75816f]">
                 {etiqueta}
               </p>
-              <h2 className="mt-[5px] leading-tight font-bold tracking-[-.035em] text-[#162321]">
+              <h2 className="tipo-h2 mt-[5px] text-[#162321]">
                 {titulo}
               </h2>
-              <p className="mt-1.5 text-xs leading-[1.55] text-[#59675f]">{descripcion}</p>
+              <p className="tipo-p-chico mt-1.5 text-[#59675f]">{descripcion}</p>
             </div>
           </div>
         ))}

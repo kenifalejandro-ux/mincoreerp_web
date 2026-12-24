@@ -10,10 +10,10 @@ export default function IntroduccionMineria() {
     <div className={ancho}>
       <p className={`${kicker} text-[#54605a]`}>{intro.etiqueta}</p>
       <div className="mt-6 grid items-end gap-[26px] min-[721px]:grid-cols-2 min-[721px]:gap-x-[calc(max(12px,4.6vw)+2*clamp(9px,1.8vw,24px))]">
-        <h2 id="mineria-intro" className="text-[clamp(40px,11vw,78px)] leading-[.95] font-semibold tracking-[-.084em] min-[721px]:text-[clamp(46px,6.1vw,99px)]">{intro.titulo[0]} <em className="block text-[#54624b] not-italic">{intro.titulo[1]}</em> {intro.titulo[2]}</h2>
+        <h2 id="mineria-intro" className="tipo-h2">{intro.titulo[0]} <em className="block text-[#54624b] not-italic">{intro.titulo[1]}</em> {intro.titulo[2]}</h2>
         <div className="max-w-[420px] py-1">
-          <h3 className="text-[clamp(17px,1.75vw,24px)] leading-[1.2] font-bold tracking-[-.035em]">{intro.subtitulo}</h3>
-          <p className={`${cuerpo} mt-3 text-[#54605a]`}>{intro.entrada}</p>
+          <h3 className="tipo-h3">{intro.subtitulo}</h3>
+          <p className={`tipo-p ${cuerpo} mt-3 text-[#54605a]`}>{intro.entrada}</p>
           <a href="#modulos" className={`${enlace} mt-[22px]`}>{intro.explorar}<Icono tipo="diagonal" clase={diagonal} /></a>
         </div>
       </div>

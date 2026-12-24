@@ -9,8 +9,8 @@ export default function ModuloInicio() {
     <BarraCentral superficie="neutral" portada />
     <div className="relative z-2">
       <div className="grid items-end gap-6 min-[901px]:grid-cols-2 min-[901px]:gap-12">
-        <div><Etiqueta>{t.modulos.etiqueta}</Etiqueta><h2 className="mt-[26px] text-[clamp(43px,6vw,84px)] leading-[.98] font-medium tracking-[-.065em]">{t.carrusel.titulo[0]}<br />{t.carrusel.titulo[1]} <span className="text-[#8c958e]">{t.carrusel.titulo[2]}</span></h2></div>
-        <p className="max-w-[36ch] text-base text-[#545756]">{t.modulos.entrada}</p>
+        <div><Etiqueta>{t.modulos.etiqueta}</Etiqueta><h2 className="tipo-h2 mt-[26px]">{t.carrusel.titulo[0]}<br />{t.carrusel.titulo[1]} <span className="text-[#8c958e]">{t.carrusel.titulo[2]}</span></h2></div>
+        <p className="tipo-p max-w-[36ch] text-[#545756]">{t.modulos.entrada}</p>
       </div>
       <CarruselModulos /><PanoramaInicio />
     </div>

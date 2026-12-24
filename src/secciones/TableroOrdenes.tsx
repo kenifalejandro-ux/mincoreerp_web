@@ -90,7 +90,7 @@ function DetalleOrden({ orden: o }: { orden: Orden }) {
       <p className="font-mono text-xs text-lima uppercase">
         {o.id} / {o.tipo} / {d.ejemplo}
       </p>
-      <h3 id="detalle-titulo" className="my-3 text-3xl font-semibold tracking-tight">
+      <h3 id="detalle-titulo" className="tipo-h3 my-3">
         {o.titulo}
       </h3>
       <b style={{ color: colores[estados.indexOf(o.estado)] }}>{o.estado}</b>
@@ -170,7 +170,7 @@ export default function TableroOrdenes() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="font-mono text-xs text-lima">{d.marca}</p>
-            <h3 className="mt-2 text-2xl font-bold">{d.titulo}</h3>
+            <h3 className="tipo-h3 mt-2">{d.titulo}</h3>
           </div>
           <span className="rounded-full border border-white/20 px-3 py-1 text-xs">{d.datos}</span>
         </div>
@@ -204,7 +204,7 @@ export default function TableroOrdenes() {
             {t.limpiar}
           </button>
         </div>
-        <p role="status" className="my-5 text-sm text-white/70">
+        <p role="status" className="tipo-p-chico my-5 text-white/70">
           {visibles.length} {visibles.length === 1 ? d.singular : d.plural}
         </p>
         <table className="w-full text-left text-sm max-md:block max-md:[&_tbody]:block max-md:[&_td]:flex max-md:[&_td]:justify-between max-md:[&_td]:before:text-white/60 max-md:[&_td]:before:content-[attr(data-label)] max-md:[&_tr]:block [&_td]:py-2 [&_th]:py-4">

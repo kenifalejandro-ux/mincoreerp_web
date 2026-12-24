@@ -89,8 +89,8 @@ export default function Experiencia() {
     <section id="experiencia" aria-labelledby="experiencia-titulo" className="scroll-mt-24 bg-[#fafaf6] px-margen py-[clamp(64px,7vw,108px)]">
       <div className="mx-auto max-w-[1320px]">
         <div className="mb-[clamp(36px,4.25vw,62px)] grid items-start gap-6 min-[900px]:grid-cols-2 min-[900px]:gap-[clamp(50px,6.5vw,100px)]">
-          <div><Etiqueta>{d.etiqueta}</Etiqueta><h2 id="experiencia-titulo" className="mt-3.5 max-w-[825px] text-[clamp(36px,4.2vw,62px)] leading-[1.02] font-bold tracking-[-.064em] text-balance">{d.titulo} <em className="text-[#535f17] not-italic">{d.acento}</em></h2></div>
-          <p className="max-w-[575px] text-[clamp(14px,1.2vw,17px)] leading-[1.75] text-[#4d5c55] min-[900px]:pt-[22px]">{d.entrada}</p>
+          <div><Etiqueta>{d.etiqueta}</Etiqueta><h2 id="experiencia-titulo" className="tipo-h2 mt-3.5 max-w-[825px] text-balance">{d.titulo} <em className="text-[#535f17] not-italic">{d.acento}</em></h2></div>
+          <p className="tipo-p-chico max-w-[575px] text-[#4d5c55] min-[900px]:pt-[22px]">{d.entrada}</p>
         </div>
         <div className="grid items-start gap-6 min-[900px]:grid-cols-[minmax(0,.85fr)_clamp(50px,6.5vw,100px)_minmax(0,1.15fr)] min-[900px]:gap-0">
           <aside className="min-w-0 min-[900px]:sticky min-[900px]:top-[152px]">
@@ -104,13 +104,13 @@ export default function Experiencia() {
               </div>
               <figcaption className={`absolute inset-x-[17px] bottom-4 z-2 flex justify-between gap-3 ${mono} text-[8px] tracking-[.1em] text-white`}><span>{f.abajo[0]}</span><span>{f.abajo[1]}</span></figcaption>
             </figure>
-            <div className="mt-[13px] grid gap-[5px] border-t border-[#cbd4c9] pt-3.5 min-[621px]:grid-cols-[1fr_1.4fr] min-[621px]:gap-3.5"><span className={`${mono} text-[10px] leading-[1.6] tracking-[.09em] text-[#536252]`}>{d.nota[0]}</span><p className="text-xs leading-[1.65] text-[#4d5c55]">{d.nota[1]}</p></div>
+            <div className="mt-[13px] grid gap-[5px] border-t border-[#cbd4c9] pt-3.5 min-[621px]:grid-cols-[1fr_1.4fr] min-[621px]:gap-3.5"><span className={`${mono} text-[10px] leading-[1.6] tracking-[.09em] text-[#536252]`}>{d.nota[0]}</span><p className="tipo-p-chico text-[#4d5c55]">{d.nota[1]}</p></div>
           </aside>
           <Riel />
           <div className="min-w-0 border-t border-[#bdc9bb]">
             {d.filas.map((x, i) => (
               <article key={x.indice} className="grid items-center gap-[clamp(18px,2.8vw,36px)] border-b border-[#d3dbd0] py-5 last:border-b-0 min-[621px]:grid-cols-[minmax(0,1fr)_minmax(205px,1fr)] min-[900px]:grid-cols-1 min-[1120px]:grid-cols-[minmax(0,1fr)_minmax(205px,.9fr)]">
-                <div className="min-w-0"><span className={`${mono} text-[9px] tracking-[.11em] text-[#4d5c55]`}>{x.indice}</span><h3 className="mt-[11px] text-[clamp(18px,1.75vw,24px)] leading-[1.2] font-extrabold tracking-[-.045em] text-[#1c2a23]">{x.titulo}</h3><p className="mt-2.5 text-sm leading-[1.6] text-[#4d5c55]">{x.texto}</p><small className={`mt-3 block ${mono} text-[9px] tracking-[.08em] text-[#4d5c55]`}>{x.pie}</small></div>
+                <div className="min-w-0"><span className={`${mono} text-[9px] tracking-[.11em] text-[#4d5c55]`}>{x.indice}</span><h3 className="tipo-h3 mt-[11px] text-[#1c2a23]">{x.titulo}</h3><p className="tipo-p-chico mt-2.5 text-[#4d5c55]">{x.texto}</p><small className={`mt-3 block ${mono} text-[9px] tracking-[.08em] text-[#4d5c55]`}>{x.pie}</small></div>
                 {pantallas[i]}
               </article>
             ))}

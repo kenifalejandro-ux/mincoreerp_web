@@ -43,7 +43,7 @@ export default function PreguntasIndustria({
             {datos.titulo}
           </h2>
           {datos.entrada && (
-            <p className={`${cuerpo} mt-5 max-w-[44ch] text-[#54605a]`}>{datos.entrada}</p>
+            <p className={`tipo-p ${cuerpo} mt-5 max-w-[44ch] text-[#54605a]`}>{datos.entrada}</p>
           )}
         </div>
         <div className="border-t border-[#dbdfd5]">
@@ -64,7 +64,7 @@ export default function PreguntasIndustria({
                   <Icono tipo="menos" clase="hidden size-4 group-open:block" />
                 </span>
               </summary>
-              <p className="pr-3 pb-5 pl-[30px] text-sm leading-[1.65] text-[#54605a] min-[421px]:pr-[42px] min-[421px]:pl-9">
+              <p className="tipo-p-chico pr-3 pb-5 pl-[30px] text-[#54605a] min-[421px]:pr-[42px] min-[421px]:pl-9">
                 {respuesta}
               </p>
             </details>

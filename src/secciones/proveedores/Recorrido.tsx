@@ -21,7 +21,7 @@ function Paso({ p }: { p: (typeof r.pasos)[number] }) {
     <section id={p.id} aria-labelledby={`${p.id}-titulo`} className="scroll-mt-40 border-t border-[#d6dad2] py-[clamp(24px,3.5vw,48px)] first:pt-7 last:border-b">
       <p className={`${mono} text-[11px] leading-normal tracking-[.07em] text-[#535f17] uppercase`}>{p.etiqueta}</p>
       <h3 id={`${p.id}-titulo`} className="mt-3 max-w-[570px] text-[clamp(28px,3.15vw,48px)] leading-[1.08] font-extrabold tracking-[-.06em]">{p.titulo}</h3>
-      <p className="mt-[18px] text-[15px] leading-[1.7] text-[#4d5c55]">{p.entrada}</p>
+      <p className="tipo-p mt-[18px] text-[#4d5c55]">{p.entrada}</p>
       <Puntos items={p.puntos} />
       {p.preguntas && (
         <>
@@ -29,7 +29,7 @@ function Paso({ p }: { p: (typeof r.pasos)[number] }) {
           <Puntos items={p.preguntas.map((q) => ['', q])} />
         </>
       )}
-      {p.estado && <p className="mt-3.5 border-l-2 border-[#9daa57] pl-3 text-sm text-[#4d5c55]">{p.estado[0]}<strong className="text-oscuro">{p.estado[1]}</strong>{p.estado[2]}</p>}
+      {p.estado && <p className="tipo-p-chico mt-3.5 border-l-2 border-[#9daa57] pl-3 text-[#4d5c55]">{p.estado[0]}<strong className="text-oscuro">{p.estado[1]}</strong>{p.estado[2]}</p>}
       <details className="group mt-[22px] rounded-md border border-[#d6dad2] bg-white">
         <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-extrabold text-oscuro marker:text-oscuro">{r.verEjemplo}</summary>
         <div className="mx-3 mb-3 rounded-[10px] border border-[#d7dcd1] bg-[#e5e9df] p-[clamp(8px,1.8vw,26px)]">{paneles[p.id]}</div>

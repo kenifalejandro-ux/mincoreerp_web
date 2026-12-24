@@ -10,7 +10,7 @@ export function EncabezadoAlmacen({ datos: d }: { datos: Cabecera }) {
   return (
     <>
       <p className={`${mono} text-(--al-acento)`}>{d.etiqueta}</p>
-      <h2 className="mt-4 text-[clamp(35px,4.4vw,64px)] leading-[.99] font-semibold tracking-[-.066em]">
+      <h2 className="tipo-h2 mt-4">
         {d.titulo[0]}
         {d.titulo[1] && (
           <>
@@ -21,7 +21,7 @@ export function EncabezadoAlmacen({ datos: d }: { datos: Cabecera }) {
         )}
       </h2>
       {d.entrada && (
-        <p className="mt-5 max-w-[55ch] text-[16px] leading-relaxed text-(--al-muted)">
+        <p className="tipo-p mt-5 max-w-[55ch] text-(--al-muted)">
           {d.entrada}
         </p>
       )}

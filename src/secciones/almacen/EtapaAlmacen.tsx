@@ -18,7 +18,7 @@ function Grupos({ grupos }: { grupos: Grupo[] }) {
                 <div>
                   <b className="text-sm">{f.titulo}</b>
                   {f.descripcion && (
-                    <p className="mt-1 text-sm text-(--al-muted)">{f.descripcion}</p>
+                    <p className="tipo-p-chico mt-1 text-(--al-muted)">{f.descripcion}</p>
                   )}
                 </div>
               </li>
@@ -51,8 +51,8 @@ function Panel({
     >
       <header className="mb-6 flex flex-wrap items-start justify-between gap-3 border-b border-[var(--al-linea)] pb-5">
         <div>
-          <h3 className="text-2xl font-bold tracking-tight">{datos.titulo}</h3>
-          <p className="mt-2 max-w-[75ch] text-sm text-(--al-muted)">{datos.entrada}</p>
+          <h3 className="tipo-h3">{datos.titulo}</h3>
+          <p className="tipo-p-chico mt-2 max-w-[75ch] text-(--al-muted)">{datos.entrada}</p>
         </div>
         <span className={`${mono} rounded bg-(--al-nota) px-2 py-1 text-(--al-acento)`}>
           {t.etapa.estado}
@@ -79,11 +79,11 @@ function Importacion() {
           >
             <span className={`${mono} text-(--al-acento)`}>{numero(i)}</span>
             <strong className="mt-2 block">{titulo}</strong>
-            {desc && <p className="text-sm text-(--al-muted)">{desc}</p>}
+            {desc && <p className="tipo-p-chico text-(--al-muted)">{desc}</p>}
           </li>
         ))}
       </ol>
-      <p className="mt-4 text-sm text-(--al-muted)">{c.nota}</p>
+      <p className="tipo-p-chico mt-4 text-(--al-muted)">{c.nota}</p>
     </>
   );
 }
@@ -120,7 +120,7 @@ function Operaciones() {
           ))}
         </tbody>
       </table>
-      <p className="mt-3 mb-7 text-sm text-(--al-muted)">{c.nota}</p>
+      <p className="tipo-p-chico mt-3 mb-7 text-(--al-muted)">{c.nota}</p>
     </>
   );
 }
@@ -148,7 +148,7 @@ export default function EtapaAlmacen({
               ))}
             </div>
           </div>
-          <p className="max-w-[58ch] text-(--al-muted)">{t.etapa.entrada}</p>
+          <p className="tipo-p max-w-[58ch] text-(--al-muted)">{t.etapa.entrada}</p>
         </div>
         <div
           role="tablist"
