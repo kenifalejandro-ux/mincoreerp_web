@@ -175,7 +175,7 @@ export const preguntas = {
 export const cierre = {
   etiqueta: 'MINCORE ERP / ECOSISTEMA DE PROVEEDORES', titulo: 'Un solo ecosistema para todos tus proveedores.',
   texto: 'Organiza la información, controla requisitos y documentación, y construye un proceso claro para registrar, homologar y evaluar a quienes abastecen a tu empresa. Más visibilidad para tus áreas. Más control para tu operación. Mejores decisiones en cada relación comercial.',
-  boton: 'Solicita una demo', correo: 'mailto:kenif.alejandro@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20-%20Ecosistema%20de%20Proveedores',
+  boton: 'Solicita una demo', correo: 'mailto:consultas@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20-%20Ecosistema%20de%20Proveedores',
 }
 
 export const tableros = {

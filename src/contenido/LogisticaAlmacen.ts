@@ -93,7 +93,7 @@ export default {
     acciones: [
       {
         texto: "Solicitar una demo",
-        url: "mailto:kenif.alejandro@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20-%20Logistica%20y%20Almacen",
+        url: "mailto:consultas@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20-%20Logistica%20y%20Almacen",
       },
     ],
   },

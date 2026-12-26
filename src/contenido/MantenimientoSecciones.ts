@@ -171,5 +171,5 @@ export const preguntas = {
 export const cierre = {
   etiqueta: 'MINCORE ERP / GESTIÓN DE MANTENIMIENTO', titulo: 'Solicita una demostración.',
   texto: 'Conversemos sobre tus unidades, checklists, órdenes de trabajo y planes preventivos para revisar cómo se organiza el mantenimiento en tu empresa.',
-  boton: 'Solicitar una demo', correo: 'mailto:kenif.alejandro@mincoreerp.com.pe?subject=Demostraci%C3%B3n%20MincoreERP%20Gesti%C3%B3n%20de%20mantenimiento',
+  boton: 'Solicitar una demo', correo: 'mailto:consultas@mincoreerp.com.pe?subject=Demostraci%C3%B3n%20MincoreERP%20Gesti%C3%B3n%20de%20mantenimiento',
 }

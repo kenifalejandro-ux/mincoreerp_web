@@ -25,5 +25,5 @@ export default {
     { pregunta: '¿En qué horario atienden?', respuesta: 'Lunes a viernes, de 9:00 a. m. a 5:00 p. m.' },
   ] },
   contacto: { etiqueta: 'Conversemos', titulo: 'Empecemos por tu operación.', entrada: 'Cuéntanos cómo trabajas hoy y te decimos por dónde empezar.' },
-  cierre: { etiqueta: 'Servicios · Soporte empresarial', titulo: 'Empieza tu paso del papel al ERP.', entrada: 'Cuéntanos cómo trabajas hoy y te decimos por dónde empezar.', acciones: [{ texto: 'Solicitar implementación', url: 'mailto:soporte@mincoreerp.com.pe?subject=Soporte%20empresarial' }] },
+  cierre: { etiqueta: 'Servicios · Soporte empresarial', titulo: 'Empieza tu paso del papel al ERP.', entrada: 'Cuéntanos cómo trabajas hoy y te decimos por dónde empezar.', acciones: [{ texto: 'Solicitar implementación', url: 'mailto:consultas@mincoreerp.com.pe?subject=Soporte%20empresarial' }] },
 } satisfies Servicio

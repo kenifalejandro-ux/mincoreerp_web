@@ -25,5 +25,5 @@ export default {
     { pregunta: '¿Incluye el alojamiento en el precio?', respuesta: '[Por confirmar]' },
   ] },
   contacto: { etiqueta: 'Conversemos', titulo: 'Pide una demostración.', entrada: 'Te mostramos Mincore con un caso de tu operación.' },
-  cierre: { etiqueta: 'Servicios · Alojamiento en la nube', titulo: 'Tu ERP en la nube, listo para usarlo.', entrada: 'Mira cómo funciona Mincore con un caso de tu operación.', acciones: [{ texto: 'Solicitar una demo', url: 'mailto:soporte@mincoreerp.com.pe?subject=Alojamiento%20en%20la%20nube' }] },
+  cierre: { etiqueta: 'Servicios · Alojamiento en la nube', titulo: 'Tu ERP en la nube, listo para usarlo.', entrada: 'Mira cómo funciona Mincore con un caso de tu operación.', acciones: [{ texto: 'Solicitar una demo', url: 'mailto:consultas@mincoreerp.com.pe?subject=Alojamiento%20en%20la%20nube' }] },
 } satisfies Servicio
