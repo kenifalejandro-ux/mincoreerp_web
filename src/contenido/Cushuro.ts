@@ -19,5 +19,5 @@ export default {
     { etiqueta: 'Referencial', titulo: '[Consumo por unidad]', descripcion: 'Comparativo de consumo por tipo de unidad, con meses completos de operación.', pendiente: true },
   ] },
   testimonio: { etiqueta: 'Testimonio', titulo: '[Cita de Cushuro]', referencia: 'Por confirmar con Cushuro' },
-  conversacion: { etiqueta: '¿Tu operación es parecida?', titulo: 'Conversemos.', entrada: 'Te mostramos cómo se ve el control de combustible con una flota como la tuya.', enlace: { texto: 'Solicitar demo', url: 'mailto:soporte@mincoreerp.com.pe?subject=Estudio%20de%20caso%20Cushuro' } },
+  conversacion: { etiqueta: '¿Tu operación es parecida?', titulo: 'Conversemos.', entrada: 'Te mostramos cómo se ve el control de combustible con una flota como la tuya.', enlace: { texto: 'Solicitar demo', url: 'mailto:consultas@mincoreerp.com.pe?subject=Estudio%20de%20caso%20Cushuro' } },
 }

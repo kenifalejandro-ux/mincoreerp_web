@@ -33,7 +33,7 @@ export const cabecera = {
 export const pie = {
   frase: 'Digitalizamos las operaciones de minería no metálica e integramos sus áreas en un mismo ERP, con extensiones a otros sectores.',
   soluciones: 'Soluciones', plataforma: 'Plataforma', producto: 'mincoreERP', faq: 'Preguntas frecuentes', contacto: 'Contacto',
-  correo: 'kenif.alejandro@mincoreerp.com.pe', celular: '933 838 793', ubicacion: 'Lima, Perú',
+  correo: 'consultas@mincoreerp.com.pe', celular: '933 838 793', ubicacion: 'Lima, Perú',
   derechos: '© 2026 Mincore S.A.C. Todos los derechos reservados.', privacidad: 'Política de privacidad', condiciones: 'Condiciones de uso', lugar: 'Hecho en Lima, Perú',
   facebook: 'Facebook', linkedin: 'LinkedIn',
 }

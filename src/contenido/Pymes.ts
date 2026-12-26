@@ -79,7 +79,7 @@ export default {
       "Cuéntanos qué proceso quieres ordenar. En una demo podemos revisar cómo Mincore ERP encaja con tu actividad y qué áreas conviene conectar primero.",
     demo: {
       texto: "Solicitar demo por correo",
-      url: "mailto:kenif.alejandro@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20%E2%80%94%20Peque%C3%B1as%20y%20medianas%20empresas",
+      url: "mailto:consultas@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20%E2%80%94%20Peque%C3%B1as%20y%20medianas%20empresas",
     },
     ventas: { texto: "Hablar con ventas", url: "tel:+51933838793" },
   },
@@ -134,7 +134,7 @@ export default {
       codigo: "OPS / T-014",
       ejemplo: "Unidad T-014 · Historial de viajes y combustible",
       demo: "Ver Operaciones en una demo",
-      url: "mailto:kenif.alejandro@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20%E2%80%94%20Operaciones",
+      url: "mailto:consultas@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20%E2%80%94%20Operaciones",
     },
     {
       id: "proveedores",
@@ -151,7 +151,7 @@ export default {
       codigo: "PRV / 023",
       ejemplo: "Proveedor PRV-023 · Documentación y compras",
       demo: "Ver Proveedores en una demo",
-      url: "mailto:kenif.alejandro@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20%E2%80%94%20Proveedores",
+      url: "mailto:consultas@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20%E2%80%94%20Proveedores",
     },
     {
       id: "mantenimiento",
@@ -168,7 +168,7 @@ export default {
       codigo: "MNT / OT",
       ejemplo: "Equipo EQ-08 · Checklist y orden de trabajo",
       demo: "Ver Mantenimiento en una demo",
-      url: "mailto:kenif.alejandro@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20%E2%80%94%20Mantenimiento",
+      url: "mailto:consultas@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20%E2%80%94%20Mantenimiento",
     },
     {
       id: "ssoma",
@@ -185,7 +185,7 @@ export default {
       codigo: "SSOMA / IPERC",
       ejemplo: "Inspección de equipo · Riesgos y controles de la actividad",
       demo: "Ver SSOMA en una demo",
-      url: "mailto:kenif.alejandro@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20%E2%80%94%20SSOMA",
+      url: "mailto:consultas@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20%E2%80%94%20SSOMA",
     },
   ],
   sectores: {

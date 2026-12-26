@@ -194,5 +194,5 @@ export const preguntas = {
 export const cierre = {
   etiqueta: 'MINCORE ERP / ECOSISTEMA SSOMA', titulo: 'Integra la seguridad del personal a la gestión de tu operación.',
   texto: 'Conoce cómo SSOMA amplía Mincore ERP para acompañar los controles en campo, mantener la continuidad sin señal y organizar la información de seguridad de tu empresa.',
-  boton: 'Solicitar una demo', correo: 'mailto:kenif.alejandro@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20-%20SSOMA',
+  boton: 'Solicitar una demo', correo: 'mailto:consultas@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20-%20SSOMA',
 }
