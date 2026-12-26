@@ -1,12 +1,11 @@
 <?php
-// Plantilla de config.php — copia este archivo como "config.php" en el mismo
-// directorio y rellena los valores reales. config.php NO se sube a git.
+// Plantilla de config.php: se crea solo en el servidor (api/config.php). No se sube a git.
 
 return [
-    'SMTP_HOST'        => 'smtp.gmail.com',
+    'SMTP_HOST'        => 'mail.mincoreerp.com.pe',
     'SMTP_PORT'        => 465,
-    'SMTP_USER'        => 'tu-correo@gmail.com',
-    'SMTP_PASS'        => 'tu-contraseña-de-aplicación-de-gmail',
-    'EMAIL_TO'         => 'destino@TU-DOMINIO.com',
-    'RECAPTCHA_SECRET' => 'tu-clave-secreta-de-recaptcha',
+    'SMTP_USER'        => 'web@mincoreerp.com.pe',
+    'SMTP_PASS'        => 'clave-del-buzon',
+    'EMAIL_TO'         => 'destino@mincoreerp.com.pe',
+    'RECAPTCHA_SECRET' => 'clave-secreta-de-recaptcha-v3',
 ];
