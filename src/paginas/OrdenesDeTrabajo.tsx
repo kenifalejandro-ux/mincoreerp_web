@@ -335,7 +335,7 @@ export default function OrdenesDeTrabajo() {
         {...t.cierre}
         id="contacto"
         eje
-        formulario={<SolicitudDemo textos={demo} validar />}
+        formulario={<SolicitudDemo textos={demo} />}
       />
     </div>
   );

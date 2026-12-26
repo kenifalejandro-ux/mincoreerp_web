@@ -16,8 +16,7 @@ export const demo = {
     "Todo el flujo de OT",
   ],
   enviar: "Solicitar una demostración",
-  nota: "Formulario de demostración. No se envía ni guarda la información.",
-  feedback: "Formulario de prueba validado. No se envió ningún dato.",
+  nota: "Usamos tus datos solo para responder tu solicitud.",
 };
 export const tablero = {
   titulo: "Ficha de trabajo",

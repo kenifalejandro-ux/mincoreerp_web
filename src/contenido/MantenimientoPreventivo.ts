@@ -28,9 +28,7 @@ export const demo = {
   elegir: "Selecciona una opción",
   opciones: ["Volquetes y tráileres", "Excavadoras y maquinaria", "Flota mixta", "Otro"],
   enviar: "Solicitar una demostración",
-  nota: "Formulario de maqueta: no envía información hasta conectarlo con tu CRM o correo comercial.",
-  feedback:
-    "Datos de prueba validados. Conecta este formulario con tu CRM para recibir solicitudes.",
+  nota: "Usamos tus datos solo para responder tu solicitud.",
 };
 export default {
   navegacion: {

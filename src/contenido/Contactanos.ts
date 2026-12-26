@@ -11,6 +11,6 @@ export default {
     nombre: 'Nombre', apellido: 'Apellido', correo: 'Correo', celular: 'Celular', empresa: 'Empresa', cargo: 'Cargo',
     operacion: 'Tipo de operación', operaciones: ['Minería no metálica', 'Transporte de carga', 'Constructora', 'Otra'],
     motivo: '¿Qué necesita?', motivos: ['Cotización', 'Agendar una reunión', 'Demostración del sistema', 'Otro'],
-    mensaje: 'Mensaje', enviar: 'Enviar', nota: 'Esta es una maqueta: el formulario todavía no envía mensajes. Se conecta al hacer el sitio final.',
+    mensaje: 'Mensaje', enviar: 'Enviar', nota: 'Usamos sus datos solo para responder su consulta.',
   },
 }
