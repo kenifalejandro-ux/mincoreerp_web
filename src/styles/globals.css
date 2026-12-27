@@ -57,3 +57,28 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .il-flujo, .il-pulso { animation: none; }
 }
+
+/* Barra de scroll «overlay», como en el ERP. La de la página la dibuja global/BarraScroll (que pone `barra-propia`
+   en <html> para ocultar la nativa). Las de cajas internas son estas: invisibles en reposo y lima al desplazar.
+   En Chrome solo valen las reglas ::-webkit-scrollbar si el elemento no tiene scrollbar-width ni scrollbar-color. */
+html.barra-propia { scrollbar-width: none; }
+html.barra-propia::-webkit-scrollbar { display: none; }
+@supports not selector(::-webkit-scrollbar) {
+  body * { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  body .scrolling-activo { scrollbar-color: #badc1e transparent; }
+}
+@supports selector(::-webkit-scrollbar) {
+  body *::-webkit-scrollbar { width: 5px; height: 5px; }
+  body *::-webkit-scrollbar-track,
+  body *::-webkit-scrollbar-corner { background: transparent; }
+  body *::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    background-clip: padding-box;
+    border-right: 2px solid transparent;
+    border-bottom: 2px solid transparent;
+    border-radius: 9999px;
+    min-height: 28px;
+    min-width: 28px;
+  }
+  body .scrolling-activo::-webkit-scrollbar-thumb { background-color: #badc1e; }
+}
