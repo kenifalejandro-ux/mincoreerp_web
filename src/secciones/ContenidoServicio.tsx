@@ -11,7 +11,7 @@ const titulo = 'mt-4 text-[clamp(26px,2.6vw,38px)] leading-[1.1] font-semibold t
 const texto = 'tipo-p mt-[18px] max-w-[44ch] text-[#54605a]'
 
 export default function ContenidoServicio({ textos: t, ilustracion }: { textos: Servicio; ilustracion?: ReactNode }) {
-  return <section id="contenido" className="relative isolate px-margen py-[clamp(56px,6vw,96px)]">
+  return <section className="relative isolate px-margen py-[clamp(56px,6vw,96px)]">
     <BarraCentral />
     <div className="relative z-2 mx-auto grid max-w-[1320px] items-start gap-[clamp(26px,8vw,120px)] min-[801px]:grid-cols-2">
       <div className="min-[801px]:sticky min-[801px]:top-[104px]"><h2 className="tipo-h2">{t.encabezado.titulo}</h2>
@@ -19,7 +19,7 @@ export default function ContenidoServicio({ textos: t, ilustracion }: { textos: 
       </div>
       <div className="min-w-0">
         <section id="descripcion" className="scroll-mt-24"><Etiqueta>{t.general.etiqueta}</Etiqueta><h3 className={titulo}>{t.general.titulo}</h3><p className="tipo-p mt-[26px] max-w-[35ch]">{t.general.entrada}</p>
-          <ol className="mt-7 grid gap-7 border-y border-[#dbdfd5]">{t.general.tarjetas.map((item, i) => <li key={item.titulo} className="p-[22px]"><span className="mb-[22px] block font-mono text-[11px] font-medium text-lima">0{i + 1}</span><h4 className="text-[clamp(17px,1.75vw,24px)] leading-[1.15] font-bold tracking-[-.04em]">{item.titulo}</h4><p className="tipo-p-chico mt-2.5 text-[#54605a]">{item.descripcion}</p></li>)}</ol>
+          <ol className="mt-7 grid gap-7 border-y border-[#dbdfd5]">{t.general.tarjetas.map((item, i) => <li key={item.titulo} className="p-[22px]"><span className="mb-[22px] block font-mono text-[11px] font-medium text-[#5f6f08]">0{i + 1}</span><h4 className="text-[clamp(17px,1.75vw,24px)] leading-[1.15] font-bold tracking-[-.04em]">{item.titulo}</h4><p className="tipo-p-chico mt-2.5 text-[#54605a]">{item.descripcion}</p></li>)}</ol>
           {t.nota && <p className="tipo-p-chico mt-[22px] text-[#54605a]">{t.nota}</p>}
         </section>
         {t.caracteristicas.map((item, i) => <section key={item.etiqueta} id={`c${i + 1}`} className={bloque}><Etiqueta>{item.etiqueta}</Etiqueta><h3 className={titulo}>{item.titulo}</h3>{item.entrada && <p className={texto}>{item.entrada}</p>}

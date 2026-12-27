@@ -10,7 +10,7 @@ export default function ModuloInicio() {
       {/* El eje acompaña solo al encabezado: no cruza las tarjetas ni la foto. */}
       <div className="relative grid items-end gap-6 min-[901px]:grid-cols-2 min-[901px]:gap-12">
         <BarraCentral superficie="neutral" portada />
-        <div><Etiqueta>{t.modulos.etiqueta}</Etiqueta><h2 className="tipo-h2 mt-[26px]">{t.carrusel.titulo[0]}<br />{t.carrusel.titulo[1]} <span className="text-[#8c958e]">{t.carrusel.titulo[2]}</span></h2></div>
+        <div><Etiqueta>{t.modulos.etiqueta}</Etiqueta><h2 className="tipo-h2 mt-[26px]">{t.carrusel.titulo[0]}<br />{t.carrusel.titulo[1]} <span className="text-[#7d867f]">{t.carrusel.titulo[2]}</span></h2></div>
         <p className="tipo-p max-w-[36ch] text-[#545756]">{t.modulos.entrada}</p>
       </div>
       <CarruselModulos /><PanoramaInicio />
