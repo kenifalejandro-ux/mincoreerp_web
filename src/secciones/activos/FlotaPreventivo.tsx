@@ -121,7 +121,7 @@ function Resumen({
                       {c}
                     </th>
                   ))}
-                  <th />
+                  <th><span className="sr-only">{t.detalle}</span></th>
                 </tr>
               </thead>
               <tbody>

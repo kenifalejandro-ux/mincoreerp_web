@@ -424,6 +424,7 @@ export const panel = {
   prioridad: "Prioridad de atención",
   columnas: ["Unidad", "Equipo", "Estado"],
   ver: "Ver",
+  detalle: "Detalle",
   seleccion: "Selecciona una unidad para consultar su próximo servicio.",
   vacio: "No hay unidades con este estado en la flota seleccionada.",
   lectura: "Lectura de la unidad",

@@ -8,7 +8,7 @@ export default function IntroduccionInicio() {
     <BarraCentral superficie="neutral" portada />
     <p className="font-mono text-[10px] font-medium tracking-[.13em] text-[#545756] uppercase">{t.intro.etiqueta}</p>
     <div className="mt-[26px] grid gap-8 min-[901px]:grid-cols-2 min-[901px]:gap-12">
-      <h2 className="tipo-h2">{t.introTitulo[0]}<br /><span className="text-[#8c958e]">{t.introTitulo[1]}</span></h2>
+      <h2 className="tipo-h2">{t.introTitulo[0]}<br /><span className="text-[#7d867f]">{t.introTitulo[1]}</span></h2>
       <div>
         <p className="tipo-p">{t.intro.entrada}</p>
         <p className="tipo-p-chico mt-4 text-[#545756]">{t.introDetalle}</p>
