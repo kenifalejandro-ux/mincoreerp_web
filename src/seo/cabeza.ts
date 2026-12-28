@@ -1,5 +1,5 @@
 // src/seo/cabeza.ts — arma las etiquetas del <head> de una ruta (servidor y cliente usan lo mismo).
-import { IMAGEN_SOCIAL, NOMBRE, SITE_URL } from './sitio'
+import { IMAGEN_SOCIAL, IMAGEN_SOCIAL_ALT, NOMBRE, SITE_URL } from './sitio'
 import { paginaDe, norm, todas } from './paginas'
 import rutas from '../contenido/rutas'
 
@@ -41,6 +41,9 @@ export function etiquetas(m: Meta): string {
     `<meta property="og:description" content="${esc(m.description)}" />`,
     `<meta property="og:url" content="${m.canonical}" />`,
     `<meta property="og:image" content="${m.image}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${esc(IMAGEN_SOCIAL_ALT)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     ...m.jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`),
   ].join('\n    ')
