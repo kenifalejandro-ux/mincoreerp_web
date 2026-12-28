@@ -19,7 +19,7 @@ export default function Inicio() {
     <Portada textos={t.hero} explorar={t.explorar} destino="/#producto" destinoDemo="/#contacto" foto="mina" />
     <IntroduccionInicio />
     <CentroControlInicio />
-    <TableroInicio textos={t.tablero} />
+    <TableroInicio />
     <ModuloInicio />
     <FranjaModulos />
     <CampoInicio />
