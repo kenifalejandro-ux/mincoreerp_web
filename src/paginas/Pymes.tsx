@@ -12,20 +12,19 @@ import { ancho, bloque, numero, kicker } from "../secciones/industria/estilos";
 const columnas = "grid gap-y-5 md:grid-cols-2 md:gap-x-[9vw]";
 const ficha = "rounded-xl border border-[#dbdfd5] bg-white p-5 sm:p-7";
 function Plataforma() {
+  const { etiqueta, titulo, entrada } = t.intro;
   return (
-    <Seccion
-      {...t.intro}
-      id="plataforma"
-      disposicion="dos"
-      eje
-      bajoTitulo={
+    <Seccion etiqueta={etiqueta} titulo={titulo} id="plataforma" disposicion="dos" eje>
+      <div className="min-w-0">
+        <p className="tipo-p max-w-[58ch] text-[#54605a]">{entrada}</p>
         <a className="mt-6 inline-flex items-center gap-2 text-sm font-bold" href="#modulos">
           {t.ecosistemas.enlace}
           <Icono tipo="derecha" />
         </a>
-      }
-    >
-      <MapaOperacion />
+      </div>
+      <div className="min-w-0 min-[801px]:col-span-2">
+        <MapaOperacion />
+      </div>
     </Seccion>
   );
 }
