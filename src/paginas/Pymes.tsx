@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import t from "../contenido/Pymes";
 import Icono from "../global/Icono";
 import MapaOperacion from "../secciones/escenas/MapaOperacion";
+import type { TipoIconoErp } from "../secciones/erp/IconoErp";
+import { Fila, Placa, Tarjeta, Titulo } from "../secciones/erp/piezas";
+import Ventana from "../secciones/erp/Ventana";
 import Portada from "../secciones/Portada";
 import Seccion from "../secciones/Seccion";
 import NavegacionIndustria from "../secciones/industria/NavegacionIndustria";
@@ -11,6 +14,7 @@ import CabeceraBloque from "../secciones/industria/CabeceraBloque";
 import { ancho, bloque, numero, kicker } from "../secciones/industria/estilos";
 const columnas = "grid gap-y-5 md:grid-cols-2 md:gap-x-[9vw]";
 const ficha = "rounded-xl border border-[#dbdfd5] bg-white p-5 sm:p-7";
+const iconosFlujo: TipoIconoErp[] = ["ruta", "edificio", "llave", "escudo"];
 function Plataforma() {
   const { etiqueta, titulo, entrada } = t.intro;
   return (
@@ -149,18 +153,22 @@ function Flujo() {
           </a>
         }
       >
-        <div className="rounded-xl border border-white/20 bg-[#142326] p-6">
-          <p className="font-mono text-xs text-lima uppercase">{t.flujo.ejemplo}</p>
-          {t.areas.map((a, i) => (
-            <div key={a.id} className="mt-4 flex gap-4 border-t border-white/15 pt-4">
-              <Icono tipo={a.icono} clase="size-6 shrink-0 text-lima" />
-              <div>
-                <b>{a.nombre}</b>
-                <p className="tipo-p-chico text-white/80">{t.flujo.pasos[i]}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <Ventana tema="oscuro" aviso={t.mapa.etiqueta}>
+          <Titulo derecha={<Placa>{t.flujo.unidad}</Placa>}>{t.flujo.ejemplo}</Titulo>
+          <Tarjeta clase="px-3 py-1">
+            {t.areas.map((a, i) => (
+              <Fila
+                key={a.id}
+                icono={iconosFlujo[i]}
+                tono={i ? "neutro" : "lima"}
+                titulo={<span className="text-sm">{a.nombre}</span>}
+                nota={<span className="text-xs text-[#cbd5e1]">{t.flujo.pasos[i]}</span>}
+                derecha={<span className="hidden font-mono text-[11px] text-e-lima @min-[400px]:block">{a.codigo}</span>}
+                clase="py-3.5"
+              />
+            ))}
+          </Tarjeta>
+        </Ventana>
       </Seccion>
     </div>
   );

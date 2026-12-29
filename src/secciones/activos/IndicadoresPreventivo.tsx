@@ -16,7 +16,7 @@ function Tendencia({ semana, set }: { semana: number; set: (i: number) => void }
             {g.semana} {fecha((semana - 6) * 7)} · {g.meta} 90%
           </p>
         </div>
-        <b aria-live="polite" className="text-xl text-lima">
+        <b aria-live="polite" className="text-xl text-erp">
           {serie[semana]}%
         </b>
       </div>
@@ -25,10 +25,10 @@ function Tendencia({ semana, set }: { semana: number; set: (i: number) => void }
           <g key={v}>
             <path
               d={`M46 ${y(v)}H428`}
-              stroke={v === 90 ? "#b9ca93" : "#36453b"}
+              stroke={v === 90 ? "#94a3b8" : "#334155"}
               strokeDasharray={v === 90 ? "4 4" : undefined}
             />
-            <text x="38" y={y(v) + 4} textAnchor="end" fontSize="11" fill="#adbbb1">
+            <text x="38" y={y(v) + 4} textAnchor="end" fontSize="11" fill="#94a3b8">
               {v}%
             </text>
           </g>
@@ -36,7 +36,7 @@ function Tendencia({ semana, set }: { semana: number; set: (i: number) => void }
         <polyline
           points={serie.map((v, i) => `${52 + i * 62},${y(v)}`).join(" ")}
           fill="none"
-          stroke="#ddf500"
+          stroke="#badc1e"
           strokeWidth="2.4"
         />
         {serie.map((v, i) => (
@@ -45,7 +45,7 @@ function Tendencia({ semana, set }: { semana: number; set: (i: number) => void }
             cx={52 + i * 62}
             cy={y(v)}
             r={i === semana ? 5 : 3}
-            fill={i === semana ? "white" : "#ddf500"}
+            fill={i === semana ? "white" : "#badc1e"}
           />
         ))}
       </svg>
@@ -55,7 +55,7 @@ function Tendencia({ semana, set }: { semana: number; set: (i: number) => void }
             key={i}
             aria-pressed={semana === i}
             onClick={() => set(i)}
-            className="cursor-pointer rounded border border-white/20 py-2 text-xs aria-pressed:bg-lima aria-pressed:text-oscuro"
+            className="cursor-pointer rounded-lg border border-e-linea bg-e-papel py-2 text-xs aria-pressed:border-erp aria-pressed:bg-erp aria-pressed:font-bold aria-pressed:text-erp-tinta"
           >
             {g.prefijo}
             {i + 1}
@@ -76,8 +76,8 @@ function Costos() {
             {nombre}
             <b>{v}%</b>
           </div>
-          <div className="mt-2 h-2 bg-white/15">
-            <div className="h-full bg-lima" style={{ width: v + "%" }} />
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-e-linea">
+            <div className="h-full rounded-full bg-erp" style={{ width: v + "%" }} />
           </div>
         </div>
       ))}
@@ -102,7 +102,7 @@ export default function IndicadoresPreventivo() {
           </button>
         ))}
       </div>
-      <div className="mt-5 grid items-center gap-6 rounded-xl border border-white/15 bg-[#152221] p-4 md:grid-cols-2 md:p-9">
+      <div className="mt-5 grid items-center gap-6 rounded-xl border border-[#334155] bg-[#192526] p-4 md:grid-cols-2 md:p-9">
         <div>
           <p className="font-mono text-xs text-lima uppercase">
             {vista ? g.control : t.rendimiento.etiqueta}
@@ -119,7 +119,7 @@ export default function IndicadoresPreventivo() {
             <Icono tipo="derecha" />
           </a>
         </div>
-        <div className="rounded-lg bg-oscuro p-4">
+        <div className="erp-oscuro rounded-xl border border-e-linea bg-e-fondo p-4">
           {vista ? <Costos /> : <Tendencia {...{ semana, set }} />}
         </div>
       </div>

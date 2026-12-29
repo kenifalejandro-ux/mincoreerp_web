@@ -1,7 +1,13 @@
 import datos from '../../contenido/MineriaNoMetalica'
 import BarraCentral from '../../global/BarraCentral'
 import Icono from '../../global/Icono'
-import { ancho, bloque, cuerpo, diagonal, enlace, kicker, numero, titulo } from './estilos'
+import IconoErp, { type TipoIconoErp } from '../erp/IconoErp'
+import { Estado, Rotulo, type Tono } from '../erp/piezas'
+import Ventana from '../erp/Ventana'
+import { ancho, bloque, cuerpo, diagonal, enlace, kicker, titulo } from './estilos'
+
+const iconos: TipoIconoErp[] = ['checklist', 'escudo', 'llave', 'caja']
+const tonos: Tono[] = ['alerta', 'mal', 'info', 'ok']
 
 export default function FlujoMineria() {
   const { flujo } = datos
@@ -13,19 +19,18 @@ export default function FlujoMineria() {
         <p className={`tipo-p ${cuerpo} mt-[18px] max-w-[37ch] text-[#cad5d0]`}>{flujo.entrada}</p>
         <a href="#evaluacion" className={`${enlace} mt-6 text-lima`}>{flujo.enlace}<Icono tipo="diagonal" clase={diagonal} /></a>
       </div>
-      <div className="min-w-0 rounded-xl border border-[#3b4c4c] bg-[#17272a] px-[clamp(16px,2.5vw,32px)]">
-        <div className="flex flex-wrap justify-between gap-x-3.5 gap-y-1.5 border-b border-[#3b4c4c] py-[17px] font-mono text-[10px] leading-[1.5] font-medium tracking-[.08em] text-[#bbc9c5] uppercase"><span className="text-lima">{flujo.ejemplo}</span><span>{flujo.ubicacion}</span></div>
-        <ol className="divide-y divide-[#3b4c4c]">{flujo.pasos.map((paso, i) => <li key={paso.codigo} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-[clamp(9px,1.4vw,18px)] py-5">
-          <span className="grid size-[34px] place-items-center rounded-md bg-lima/9 text-lima"><Icono tipo={paso.icono} /></span>
-          <div>
-            <p className="font-mono text-[10px] leading-[1.5] tracking-[.08em] text-[#aebfba] uppercase">{paso.categoria}</p>
-            <h3 className="tipo-h3 mt-[3px]">{paso.titulo}</h3>
-            <p className="tipo-p-chico mt-[7px] text-[#c6d1cc]">{paso.entrada}</p>
-            <span className="mt-2.5 inline-flex items-center gap-2 rounded-[5px] border border-[#3b4c4c] px-[9px] py-[5px] font-mono text-[10px] leading-[1.4] tracking-[.06em] text-[#c6d1cc] uppercase"><b className="font-medium text-lima">{paso.codigo}</b>{paso.estado}</span>
+      <Ventana tema="oscuro" aviso={flujo.ejemplo}>
+        <Rotulo>{flujo.ubicacion}</Rotulo>
+        <ol className="mt-2 grid gap-2">{flujo.pasos.map((paso, i) => <li key={paso.codigo} className="flex items-start gap-3 rounded-xl border border-e-linea bg-e-papel p-3 @min-[440px]:p-4">
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-erp text-erp-tinta"><IconoErp tipo={iconos[i]} /></span>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"><Rotulo>{paso.categoria}</Rotulo><Estado tono={tonos[i]}>{paso.estado}</Estado></div>
+            <h3 className="tipo-h3 mt-1">{paso.titulo}</h3>
+            <p className="tipo-p-chico mt-1.5 text-[#cbd5e1]">{paso.entrada}</p>
+            <p className="mt-2 font-mono text-[11px] text-e-lima">{paso.codigo}</p>
           </div>
-          <span aria-hidden="true" className="font-mono text-[10px] leading-[1.5] tracking-[.08em] text-[#aebfba]">{numero(i)}</span>
         </li>)}</ol>
-      </div>
+      </Ventana>
     </div>
     <BarraCentral solucion superficie="oscuro" />
   </section>

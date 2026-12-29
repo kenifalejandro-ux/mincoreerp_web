@@ -6,7 +6,7 @@ import { medicion as m } from '../../contenido/OperacionesSecciones'
 import Etiqueta from '../Etiqueta'
 import { ListaRegla } from './Dividida'
 
-const celda = 'border-t border-[#e7ece5] px-[15px] py-2.5 align-top text-[13px] leading-[1.46]'
+const celda = 'border-t border-e-linea px-[15px] py-2.5 align-top text-[13px] leading-[1.46]'
 
 export default function Medicion() {
   const [filtro, setFiltro] = useState('all')
@@ -29,23 +29,24 @@ export default function Medicion() {
               <strong className="text-[clamp(17px,2.2vw,24px)] tracking-[-.035em]">{m.matriz.titulo}</strong>
             </span>
           </summary>
-          <div className="bg-[#f7f8f3] px-3 pt-1 pb-2.5 text-oscuro">
+          <div className="erp-claro bg-e-fondo px-3 pt-1 pb-2.5">
             <div role="group" aria-label="Filtrar controles" className="flex flex-wrap items-center gap-[5px] px-[3px] py-2">
               {m.filtros.map(([clave, texto]) => (
                 <button key={clave} type="button" aria-pressed={filtro === clave} onClick={() => setFiltro(clave)}
-                  className="cursor-pointer rounded-full border border-[#d8ded2] px-[9px] py-1.5 text-[11px] font-extrabold hover:border-[#778621] aria-pressed:border-oscuro aria-pressed:bg-oscuro aria-pressed:text-white">{texto}</button>
+                  className="cursor-pointer rounded-full border border-e-linea bg-e-papel px-[9px] py-1.5 text-[11px] font-extrabold hover:border-e-lima aria-pressed:border-oscuro aria-pressed:bg-oscuro aria-pressed:text-white">{texto}</button>
               ))}
             </div>
             <p role="status" className="sr-only">{filas.length} controles visibles.</p>
             <div tabIndex={0} role="region" aria-label={m.matriz.aria} className="overflow-auto focus-visible:outline-offset-[-3px]">
               <table className="w-full min-w-[525px] border-collapse text-left">
-                <thead><tr>{m.matriz.columnas.map((c) => <th key={c} scope="col" className="bg-[#e8eddf] px-[15px] py-[11px] font-mono text-[10px] font-normal tracking-[.08em] text-[#465347] uppercase">{c}</th>)}</tr></thead>
+                <thead><tr>{m.matriz.columnas.map((c) => <th key={c} scope="col" className="bg-e-hondo px-[15px] py-[11px] font-mono text-[10px] font-normal tracking-[.08em] text-e-tenue uppercase">{c}</th>)}</tr></thead>
                 <tbody>
                   {filas.map(([, donde, detecta, cuando, bloquea]) => (
-                    <tr key={donde} className="even:bg-[#fbfcf9]">
+                    <tr key={donde} className="bg-e-papel even:bg-e-fondo">
                       <th scope="row" className={`${celda} font-bold`}>{donde}</th>
-                      <td className={`${celda} text-[#47544b]`}>{detecta}</td>
-                      <td className={`${celda} text-[#47544b]`}>{bloquea ? <span className="inline-block rounded-[4px] bg-[#faead0] px-[5px] py-0.5 text-[#70471b]">{cuando}</span> : cuando}</td>                    </tr>
+                      <td className={`${celda} text-e-tenue`}>{detecta}</td>
+                      <td className={`${celda} text-e-tenue`}>{bloquea ? <span className="inline-block rounded-[4px] bg-e-alerta-suave px-[5px] py-0.5 text-e-alerta">{cuando}</span> : cuando}</td>
+                    </tr>
                   ))}
                 </tbody>
               </table>

@@ -11,7 +11,7 @@ export const portada = {
     titulo: 'Centro de mantenimiento', etiqueta: 'Datos ilustrativos',
     intro: ['Vista de flota', 'Estado de las unidades', 'Consulta por área'],
     estados: [['Operativa', 'En condiciones de trabajar'], ['En mantenimiento', 'Con intervención en curso'], ['Detenida', 'Con razón registrada']],
-    ot: ['Orden de trabajo', 'Falla registrada · asignación y seguimiento', 'OT'],
+    ot: ['Orden de trabajo', 'Falla registrada · asignación y seguimiento', 'Abierta'],
     pie: ['Checklist · orden · intervención', 'Datos ilustrativos'],
   },
 }
@@ -64,15 +64,16 @@ export const recorrido = {
 }
 
 export const paneles = {
-  flota: { cabecera: ['Centro de mantenimiento', 'Datos ilustrativos'], pie: ['Centro de mantenimiento', 'Datos ilustrativos'], titulo: ['Resumen del día', 'Estado de las unidades', 'Por área'],
-    filas: [['Operativa', 'Condición de trabajo'], ['En mantenimiento', 'Intervención activa'], ['Detenida', 'Razón registrada']], estado: 'ESTADO', motivo: ['Detalle de la unidad', 'El estado se consulta junto con el motivo registrado.', 'CONSULTA'] },
-  checklist: { cabecera: ['Checklist pre-uso', 'Datos ilustrativos'], pie: ['Checklist → orden de trabajo', 'Datos ilustrativos'], titulo: ['Inspección de unidad', 'Registro de campo'],
-    lineas: [['Punto de inspección', 'Registro realizado', 'Registrado', false], ['Falla observada', 'Requiere atención', 'Observación', true]] as [string, string, string, boolean][], accion: ['Acción del sistema', 'Generación automática de OT', 'Correctiva'] },
-  orden: { cabecera: ['Orden de trabajo', 'Datos ilustrativos'], pie: ['Asignación y seguimiento', 'Datos ilustrativos'], titulo: ['Orden correctiva', 'Seguimiento de OT', 'Asignación'],
+  flota: { cabecera: ['Centro de mantenimiento', 'Datos ilustrativos'], pie: ['Resumen del día', 'Por área y por perfil'], titulo: 'Requieren tu atención',
+    cifras: [['Unidades operativas', '14 de 18', '78 % operativas', 'camion', 'ok'], ['Órdenes abiertas', '6', '2 urgentes', 'llave', 'info'], ['Preventivos vencidos', '1', 'EX-008 · MP3', 'calendario', 'mal'], ['Checklists de hoy', '15 de 18', '3 pendientes', 'checklist', 'alerta']],
+    filas: [['VOL-12', 'Operativa', 'Checklist hecho a las 06:42', 'ok'], ['EX-008', 'En mantenimiento', 'OT-024 · Fuga en línea hidráulica', 'alerta'], ['CAR-03', 'Detenida', 'Falla crítica de frenos', 'mal']] },
+  checklist: { cabecera: ['Checklist pre-uso', 'Datos ilustrativos'], pie: ['Checklist → orden de trabajo', 'Turno A'], titulo: ['EX-008', 'Excavadora · 11 preguntas'],
+    lineas: [['Luces y alarma de retroceso', 'Revisado', 'OK', 'ok'], ['Espejos', 'Falla menor · sale con autorización', 'Malo', 'alerta'], ['Sistema hidráulico', 'Falla crítica · foto lista', 'Malo', 'mal']], accion: ['La unidad no sale', 'Se generó la orden correctiva OT-024.'] },
+  orden: { cabecera: ['Órdenes de trabajo', 'Datos ilustrativos'], pie: ['Asignación y seguimiento', 'Generada por checklist'], titulo: ['OT-024 · Correctivo · EX-008', 'Fuga en línea hidráulica', 'En progreso'],
     flujo: [['Checklist registrado', 'Falla identificada en la unidad', true], ['Orden generada', 'Visible para SSOMA y jefatura', true], ['Mecánico asignado', 'Responsable de la intervención', true], ['Intervención técnica', 'Tareas, repuestos y horas registradas', false], ['Conformidad', 'Registro de atención completada', false]] as [string, string, boolean][],
-    celdas: [['Responsable', 'Mecánico asignado'], ['Registro', 'Horas de intervención']] },
-  preventivo: { cabecera: ['Programa preventivo', 'Datos ilustrativos'], pie: ['MP1 · MP2 · MP3', 'Datos ilustrativos'], titulo: ['Plan por tipo de equipo', 'Calendario MP', 'Consulta de vencimientos'],
-    leyenda: ['Programado', 'Vence pronto', 'Vencido'], columnas: ['Nivel', 'Estado de programación'], filas: [['MP1', 'Programado', ''], ['MP2', 'Vence pronto', 'soon'], ['MP3', 'Vencido', 'overdue']], nota: 'El plan preventivo incluye el kit de repuestos correspondiente a cada nivel.' },
+    celdas: [['Asignado a', 'María Salas'], ['Horas y tareas', '1,5 h · 1/2']] },
+  preventivo: { cabecera: ['Mantenimiento preventivo', 'Datos ilustrativos'], pie: ['MP1 · MP2 · MP3', 'Plan por tipo de equipo'],
+    leyenda: [['Programado', 'ok'], ['Vence pronto', 'alerta'], ['Vencido', 'mal']], columnas: ['Unidad', 'Nivel', 'Falta', 'Estado'], filas: [['VOL-12', 'MP1', '130 h', '48', 'Programado', 'ok'], ['VOL-07', 'MP2', '60 h', '76', 'Vence pronto', 'alerta'], ['EX-008', 'MP3', '−32 h', '100', 'Vencido', 'mal']], nota: 'El plan preventivo incluye el kit de repuestos correspondiente a cada nivel.' },
 }
 
 export const experiencia = {
@@ -89,11 +90,11 @@ export const experiencia = {
     { indice: '05 / CONTINUIDAD EN CAMPO', titulo: 'Una experiencia móvil prevista para trabajar sin señal.', texto: 'La evolución contempla una vista de campo en celular con fatiga, checklist, IPERC y trabajo sin conexión. Esta capacidad aún no se presenta como disponible.', pie: 'PRÓXIMAMENTE · CONCEPTO ILUSTRATIVO' },
   ],
   pantallas: {
-    checklist: { cabecera: ['MINCORE / CHECKLIST', 'UNIDAD EQ-024'], titulo: ['Inspección pre-uso', '03 / 08'], avance: 62, filas: [['Luces y señalización', 'Conforme', false], ['Neumáticos', 'Conforme', false], ['Sistema hidráulico', 'Observación', true]] as [string, string, boolean][], pie: ['Registro de falla', 'Adjuntar evidencia'] },
-    riesgo: { cabecera: ['SSOMA / IPERC', 'ANÁLISIS DE RIESGO'], titulo: ['Actividad: inspección de equipo', 'IDENTIFICACIÓN'], matriz: ['', '', 'mid', '', 'mid', 'high', 'mid', 'high', 'high'], lineas: ['Condición del terreno', 'Tránsito de equipos', 'Área de intervención'], pie: ['Evaluación referencial', 'Datos ilustrativos'] },
-    trabajo: { cabecera: ['MI TRABAJO', 'VISTA DEL MECÁNICO'], orden: ['ORDEN CORRECTIVA', 'OT-024 · Unidad EQ-024', 'ASIGNADA'], tareas: [['✓', 'Revisar sistema hidráulico', 'Hecho', 'done'], ['02', 'Verificar conexión', 'En curso', 'current'], ['03', 'Registrar repuestos', 'Pendiente', '']], pie: ['Horas de intervención', 'Registro de trabajo'] },
-    preventivo: { cabecera: ['PLAN PREVENTIVO', 'POR TIPO DE EQUIPO'], niveles: [['MP1', 'Programado', ''], ['MP2', 'Vence pronto', 'soon'], ['MP3', 'Vencido', 'overdue']], dias: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], celdas: ['', '', 'scheduled', '', 'soon', '', '', '', '', '', 'overdue', '', '', ''], pie: ['Servicio programado', 'Kit por nivel'] },
-    movil: { aria: 'Concepto ilustrativo de una futura vista móvil sin señal', cabecera: ['MINCORE / CAMPO', 'VISTA PREVISTA'], sinSenal: ['⌁', 'Sin señal', 'Modo de trabajo previsto'], acciones: [['✓', 'Checklist de unidad'], ['◇', 'IPERC'], ['↗', 'Registro de actividad']], pie: 'PRÓXIMAMENTE' },
+    checklist: { titulo: 'Checklist pre-uso', unidad: 'EQ-024 · Excavadora', seccion: 'Preguntas', critica: 'Crítica', foto: 'Tomar foto de la falla', preguntas: ['Luces y señalización', 'Sistema hidráulico'], boton: 'Revisar' },
+    riesgo: { cabecera: ['IPERC continuo', 'Datos ilustrativos'], titulo: ['Inspección de equipo', 'Evaluación del riesgo'], elegida: 8, lineas: [['Condición del terreno', '18', 'Bajo', 'ok'], ['Tránsito de equipos', '8', 'Alto', 'mal'], ['Área de intervención', '13', 'Medio', 'alerta']], pie: ['Severidad × probabilidad', '1 es lo más grave'] },
+    trabajo: { titulo: 'Mi trabajo', orden: ['EQ-024', 'OT-024 · Fuga en línea hidráulica', 'En progreso'], tareasTitulo: 'Tareas · 1 de 3', tareas: [['Revisar sistema hidráulico', true], ['Verificar conexión', false], ['Probar el circuito', false]] as [string, boolean][], tiempo: ['Tiempo de trabajo', '01:24:10'], repuestos: ['Repuestos usados', '1 × Manguera hidráulica'], boton: 'Completar orden' },
+    preventivo: { cabecera: ['Mantenimiento preventivo', 'Datos ilustrativos'], niveles: [['MP1', 'Programado', 'ok'], ['MP2', 'Vence pronto', 'alerta'], ['MP3', 'Vencido', 'mal']], dias: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], celdas: ['', '', 'ok', '', 'alerta', '', '', '', '', '', 'mal', '', '', '', '', 'ok', '', '', '', '', ''], pie: ['Calendario', 'Kit por nivel'] },
+    movil: { aria: 'Concepto ilustrativo de una futura vista móvil sin señal', fecha: 'Jueves, 17 de diciembre', saludo: 'Hola, Conductor 1', aviso: 'Sin señal: lo que llenas queda guardado en el celular.', seccion: 'Tu jornada, en este orden', pasos: [['Fatiga y somnolencia', 'Test de 8 preguntas', 'Hecho'], ['Checklist pre-uso', 'Pendiente de hoy', 'Pendiente'], ['IPERC', 'Antes de la tarea', 'Pendiente']], pie: 'Próximamente' },
   },
 }
 

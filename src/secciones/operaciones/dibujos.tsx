@@ -3,20 +3,18 @@
 // gráfico de lecturas y mapa de Perú).
 import type { SVGProps } from 'react'
 
-const lima = '#ddf500'
+const lima = '#badc1e'
 
-export type TipoIconoOps = 'unidad' | 'ruta' | 'combustible' | 'tv' | 'rejilla' | 'cola'
+export type TipoIconoOps = 'unidad' | 'ruta' | 'combustible' | 'tv'
 
 export function IconoOps({ tipo, ...props }: { tipo: TipoIconoOps } & SVGProps<SVGSVGElement>) {
   const trazo = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" {...trazo} {...props}>
-      {tipo === 'unidad' && <path d="M3 17h18l-2-7H5l-2 7Zm2-7 2-4h10l2 4M6 17v2m12-2v2M7 13h.01M17 13h.01" />}
+      {tipo === 'unidad' && <path d="M2 6h11l2 8H4L2 6Zm13 2h3.5l3.5 4v4h-2M4 14v2m5 2h6M6.5 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />}
       {tipo === 'ruta' && (<><path d="M6 17h3l3-6 3 3 4-6M15 6h5v5" /><circle cx="5" cy="17" r="2" /></>)}
       {tipo === 'combustible' && <path d="M5 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M3 21h16M8 7h6v5H8zM17 8h2l2 3v7a2 2 0 0 1-4 0v-5" />}
       {tipo === 'tv' && (<><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8m-4-4v4M7 12l3-3 3 2 4-4" /></>)}
-      {tipo === 'rejilla' && (<><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>)}
-      {tipo === 'cola' && (<><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 8h8m-8 4h8m-8 4h5" /></>)}
     </svg>
   )
 }
@@ -28,16 +26,16 @@ export function RutaConsola({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 520 208" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
       <defs>
-        <pattern id="ops-puntos" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#8da79a" opacity=".26" /></pattern>
+        <pattern id="ops-puntos" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#94a3b8" opacity=".26" /></pattern>
         <pattern id="ops-contorno" width="440" height="230" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
-          <g stroke="#9ab0a1" strokeWidth=".75" opacity=".23"><path d={contorno} /></g>
+          <g stroke="#94a3b8" strokeWidth=".75" opacity=".23"><path d={contorno} /></g>
         </pattern>
       </defs>
       <rect width="520" height="208" fill="url(#ops-puntos)" />
       <rect width="520" height="208" fill="url(#ops-contorno)" />
       <path d={ruta} stroke={lima} strokeOpacity=".15" strokeWidth="12" strokeLinejoin="round" />
       <path d={ruta} stroke={lima} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M288 82v48l-37 33h-54" stroke="#b1bfb3" strokeDasharray="3 5" strokeOpacity=".7" strokeWidth="1.5" />
+      <path d="M288 82v48l-37 33h-54" stroke="#cbd5e1" strokeDasharray="3 5" strokeOpacity=".7" strokeWidth="1.5" />
       <g fill="#0d1719" stroke={lima} strokeWidth="2"><circle cx="78" cy="142" r="6" /><circle cx="440" cy="121" r="6" /></g>
       <g fill={lima}><circle cx="288" cy="82" r="6" /><circle cx="78" cy="142" r="2" /><circle cx="440" cy="121" r="2" /></g>
       <circle cx="288" cy="82" r="13" stroke={lima} strokeOpacity=".45" />
@@ -69,26 +67,31 @@ export function DiagramaFlujo({ className }: { className?: string }) {
 
 export function GraficoLecturas({ etiqueta }: { etiqueta: string }) {
   return (
-    <svg viewBox="0 0 430 78" role="img" aria-label={etiqueta} preserveAspectRatio="none" className="mt-1 block h-[74px] w-full">
+    <svg viewBox="0 0 430 78" role="img" aria-label={etiqueta} preserveAspectRatio="none" className="mt-1 block h-[46px] w-full">
       <defs>
         <linearGradient id="ops-relleno" x2="0" y2="1"><stop stopColor={lima} stopOpacity=".46" /><stop offset="1" stopColor={lima} stopOpacity=".03" /></linearGradient>
       </defs>
-      <path d="M0 8h430M0 37h430M0 67h430" stroke="#e3e8dd" strokeDasharray="3 4" />
+      <path d="M0 8h430M0 37h430M0 67h430" stroke="#e2e8f0" strokeDasharray="3 4" />
       <path d="m0 64 105-11 105-30 108-5 112-10v70H0Z" fill="url(#ops-relleno)" />
-      <path d="m0 64 105-11 105-30 108-5 112-10" fill="none" stroke="#5c6a13" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-      <g fill={lima} stroke="#5c6a13" strokeWidth="1.3"><circle cx="105" cy="53" r="3" /><circle cx="210" cy="23" r="3" /><circle cx="318" cy="18" r="3" /></g>
+      <path d="m0 64 105-11 105-30 108-5 112-10" fill="none" stroke="#4d7c0f" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+      <g fill={lima} stroke="#4d7c0f" strokeWidth="1.3"><circle cx="105" cy="53" r="3" /><circle cx="210" cy="23" r="3" /><circle cx="318" cy="18" r="3" /></g>
     </svg>
   )
 }
 
+/** Unidades de ejemplo: cuatro en ruta y una en cada uno de los otros estados del Control TV. */
+const unidades: [number, number, string][] = [
+  [39.6, 101.2, '#38bdf8'], [57.6, 118, '#38bdf8'], [63, 148.6, '#38bdf8'], [129.6, 200.8, '#38bdf8'],
+  [79.2, 173.2, '#2dd4bf'], [104, 188, '#a78bfa'], [85.2, 149.2, '#fbbf24'], [123.6, 166, '#ef4444'],
+]
+
 export function MapaPeru({ etiqueta }: { etiqueta: string }) {
   return (
-    <svg viewBox="0 0 205 225" role="img" aria-label={etiqueta} className="h-[143px] w-full">
-      <path d="m46 15 12 10 13-2 14 31 12 3 16-14 11-24 11-5 6 17 11 15 12 7-15 15-22 9-9 17 9 14 16 5 8 24 15 16 18-2-3 17 5 13-10 16-10 15-14-9-17-12-22-15-15-14-11-20-11-18-16-14-11-21-15-13-8-19 8-14-7-12 7-10Z" fill="#213d38" stroke="#638278" strokeWidth="1.6" />
-      <path d="m39 49 22 8 10 28 27 18 7 28 15 21 24 5 18 24" fill="none" stroke="#739388" strokeDasharray="3 5" />
-      <g fill={lima}><circle cx="55" cy="58" r="4" /><circle cx="77" cy="91" r="4" /><circle cx="99" cy="123" r="4" /><circle cx="137" cy="158" r="4" /></g>
-      <g fill="#f1bb73"><circle cx="67" cy="80" r="4" /><circle cx="158" cy="183" r="4" /></g>
-      <circle cx="99" cy="123" r="11" fill="none" stroke={lima} opacity=".5" />
+    <svg viewBox="0 0 172 230" role="img" aria-label={etiqueta} className="h-[190px] w-full">
+      <path d="M25.4 49.8L22.3 57.2L27.2 56.2L32.2 57.4L37.1 63.5L43.9 58.6L46.2 50.4L53.5 40L67.9 35.3L81.1 22.7L84.8 14.9L83.2 5.8L86.3 4.7L94.3 10.4L98.2 16L103.7 19.1L110.8 31.7L119.6 33.2L126.4 30L130.7 32.1L137.9 31.1L147 36.8L139.3 48.9L142.9 49.2L148.9 55.6L138.1 55L136.4 56.8L126.6 59.1L112.9 67.2L112.1 72.9L109 77.1L110.2 83.6L103 87L103 92.1L99.7 94.2L104.8 105L111.4 112.4L108.8 117.5L116.9 118.2L121.4 124.6L132 125L141.8 117.9L141 136.1L146.5 137.4L153.2 135.4L163.6 154.7L161 158.8L160.4 167.2L160.2 177.4L155.5 183.4L157.7 187.8L154.9 191.9L160.1 202L152.5 215L149.3 221.1L143.2 224.2L131 217.2L130.1 212.3L106.3 200.3L84.7 187.2L75.5 179.8L70.6 169.8L72.5 166.5L62.3 150.6L50.5 128.6L39.1 104.7L34.2 99.2L30.5 90.3L21.1 82.5L12.6 77.7L16.4 72.3L10.7 60.9L14.4 52.5L24 44.8Z" fill="#24383b" stroke="#64748b" strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M39.6 101.2L45.6 113.2L63 148.6L79.2 173.2L129.6 200.8" fill="none" stroke="#94a3b8" strokeWidth="1.2" strokeDasharray="3 4" />
+      <circle cx="63" cy="148.6" r="11" fill="#badc1e" fillOpacity=".16" stroke="#badc1e" strokeOpacity=".7" />
+      {unidades.map(([x, y, color]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="4.5" fill={color} stroke="#0d1719" strokeWidth="1.5" />)}
     </svg>
   )
 }

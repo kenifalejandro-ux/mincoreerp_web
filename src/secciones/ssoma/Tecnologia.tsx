@@ -3,8 +3,25 @@
 import { perfiles as p, tecnologia as t } from '../../contenido/SsomaSecciones'
 import Etiqueta from '../Etiqueta'
 import Lectura from '../ecosistema/Lectura'
+import Celular from '../erp/Celular'
+import IconoErp, { type TipoIconoErp } from '../erp/IconoErp'
+import { CabeceraApp } from '../erp/movil'
+import { Estado, Fila, Tarjeta, type Tono } from '../erp/piezas'
+import Ventana from '../erp/Ventana'
 
 const mono = 'font-mono'
+
+const v = t.visual
+
+function Registros({ datos: [estado, titulo, filas], tono, icono }: { datos: (string | string[])[]; tono: Tono; icono: TipoIconoErp }) {
+  return (
+    <>
+      <Estado tono={tono}>{estado}</Estado>
+      <strong className="mt-2 mb-1.5 block text-xs leading-snug">{titulo}</strong>
+      <Tarjeta clase="px-2">{(filas as string[]).map((f) => <Fila key={f} icono={icono} tono={tono} titulo={f} clase="py-1.5" />)}</Tarjeta>
+    </>
+  )
+}
 
 export function Tecnologia() {
   return (
@@ -15,17 +32,17 @@ export function Tecnologia() {
           <p className="tipo-p-chico max-w-[575px] text-[#4d5c55] min-[900px]:pt-[22px]">{t.entrada}</p>
         </div>
         <div className="grid items-start gap-6 min-[1101px]:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)] min-[1101px]:gap-[clamp(24px,4vw,62px)]">
-          <div className="relative max-w-[620px] overflow-hidden rounded-[7px] bg-[#142426] p-5 text-white min-[1101px]:max-w-none">
-            <small className={`${mono} text-[9px] leading-normal tracking-[.06em] text-[#aebeaa]`}>{t.visual.etiqueta}</small>
-            <h3 className="tipo-h3 mt-[9px]">{t.visual.titulo[0]}<br />{t.visual.titulo[1]}</h3>
-            <div className="mt-5 grid items-center gap-[9px] min-[621px]:grid-cols-[1fr_auto_1fr]">
-              {t.visual.nodos.flatMap(([a, b], i) => [
-                ...(i ? [<div key="f" className="text-lg text-lima max-[620px]:rotate-90 max-[620px]:text-center">→</div>] : []),
-                <div key={a} className="min-w-0 border border-white/19 bg-white/[.03] px-[9px] py-3"><strong className="block text-[11px]">{a}</strong><span className="mt-[5px] block text-[10px] leading-[1.45] text-[#bdc8be]">{b}</span></div>,
-              ])}
+          <figure className="m-0 max-w-[620px] rounded-2xl bg-[#142021] bg-[radial-gradient(circle,#334155_1px,transparent_1px)] bg-size-[16px_16px] p-5 text-white min-[1101px]:max-w-none">
+            <small className={`${mono} text-[10px] leading-normal tracking-[.06em] text-[#94a3b8]`}>{v.etiqueta}</small>
+            <h3 className="tipo-h3 mt-[9px]">{v.titulo[0]}<br />{v.titulo[1]}</h3>
+            <div className="mt-6 grid items-center gap-3 min-[480px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+              <Celular sinSenal clase="max-w-[210px]"><CabeceraApp /><div className="p-2.5"><Registros datos={v.celular} tono="alerta" icono="sinSenal" /></div></Celular>
+              <IconoErp tipo="flecha" clase="mx-auto size-6 text-erp max-[479px]:rotate-90" />
+              <Ventana cuerpo="p-2.5"><Registros datos={v.oficina} tono="ok" icono="check" /></Ventana>
             </div>
-            <div className={`mt-4 border-t border-white/15 pt-2.5 ${mono} text-[9px] leading-normal text-[#bec8bd]`}>{t.visual.pie}</div>
-          </div>
+            <div className="mt-5 grid gap-3 min-[480px]:grid-cols-2">{v.nodos.map(([a, b]) => <div key={a}><strong className="block text-[13px]">{a}</strong><span className="mt-1 block text-xs leading-normal text-[#cbd5e1]">{b}</span></div>)}</div>
+            <figcaption className="mt-4 border-t border-[#334155] pt-2.5 text-[11px] text-[#94a3b8]">{v.pie}</figcaption>
+          </figure>
           <div className="border-t border-oscuro">
             {t.filas.map(([a, s, x], i) => (
               <article key={a} className="grid grid-cols-[27px_minmax(0,1fr)_auto] items-start gap-x-3.5 gap-y-2.5 border-b border-[#d6dad2] py-[15px]">

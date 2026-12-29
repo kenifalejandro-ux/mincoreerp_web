@@ -1,72 +1,47 @@
 // src/secciones/operaciones/Tableros.tsx
-// Las cuatro tarjetas «pantalla del ERP» de la historia operativa.
-import type { CSSProperties, ReactNode } from 'react'
-import Icono from '../../global/Icono'
+// Las cuatro pantallas del ERP de la historia operativa: unidades, viajes, combustible y Control TV.
+import type { ReactNode } from 'react'
 import { tableros as d } from '../../contenido/OperacionesSecciones'
-import { GraficoLecturas, IconoOps, MapaPeru, type TipoIconoOps } from './dibujos'
+import IconoErp, { type TipoIconoErp } from '../erp/IconoErp'
+import { Aviso, Barra, Estado, Fila, Placa, Rotulo, Tabla, Tarjeta, type Tono } from '../erp/piezas'
+import Ventana from '../erp/Ventana'
+import { GraficoLecturas, MapaPeru } from './dibujos'
 
-const mono = 'font-mono'
-
-function Pildora({ aviso, oscuro, children }: { aviso?: boolean; oscuro?: boolean; children: ReactNode }) {
-  const color = aviso ? 'bg-[#faead0] text-[#734719]' : oscuro ? 'bg-[#26392b] text-lima' : 'bg-[#e8efdc] text-[#34431b]'
-  return <span className={`inline-block rounded-[4px] px-1.5 py-[3px] ${mono} text-[9px] leading-[1.35] ${color}`}>{children}</span>
-}
-
-function Tablero({ id, icono, ruta, demo, etiqueta, titulo, estado, oscuro, children }: {
-  id: string; icono: TipoIconoOps; ruta: string[]; demo: string; etiqueta: string; titulo: string; estado: string; oscuro?: boolean; children: ReactNode
+function Tablero({ id, demo, etiqueta, titulo, estado, tono, tema, children }: {
+  id: string; demo: string; etiqueta: string; titulo: string; estado: string; tono: Tono; tema?: 'claro' | 'oscuro'; children: ReactNode
 }) {
-  const marco = oscuro ? 'border-[#314943] bg-[#132322] text-white' : 'border-[#c8d2c7] bg-[#f7f9f4] text-oscuro'
   return (
-    <figure aria-labelledby={id} className={`m-0 w-full max-w-[520px] overflow-hidden rounded-2xl border shadow-[0_19px_44px_rgb(13_23_25/.10)] ${marco}`}>
-      <div className={`flex items-center justify-between gap-[5px] bg-oscuro px-[13px] py-2.5 ${mono} text-[10px] text-[#e8eee6] max-[480px]:px-2 ${oscuro ? 'border-b border-[#334944]' : ''}`}>
-        <span className="flex items-center gap-1.5"><IconoOps tipo={icono} className="size-3.5 text-lima" />{ruta[0]} <i className="not-italic text-[#a2b0a6]">/</i> {ruta[1]}</span>
-        <span className="whitespace-nowrap text-[#bfcdc1]">{demo}</span>
-      </div>
-      <div className="p-[13px] max-[480px]:px-2">
-        <div className="mb-[13px] flex items-center justify-between gap-2">
-          <div>
-            <span className={`${mono} text-[9px] tracking-[.07em] ${oscuro ? 'text-[#b4c5bc]' : 'text-[#566259]'}`}>{etiqueta}</span>
-            <figcaption id={id} className="mt-[3px] text-[clamp(17px,2.1vw,25px)] leading-[1.1] font-extrabold tracking-[-.06em]">{titulo}</figcaption>
-          </div>
-          <Pildora oscuro={oscuro}>{estado}</Pildora>
+    <figure aria-labelledby={id} className="m-0 w-full max-w-[540px]">
+      <Ventana aviso={demo} tema={tema}>
+        <div className="mb-3 flex items-end justify-between gap-2">
+          <div className="min-w-0"><Rotulo>{etiqueta}</Rotulo><figcaption id={id} className="mt-0.5 text-lg leading-tight font-bold tracking-[-.02em]">{titulo}</figcaption></div>
+          <Estado tono={tono}>{estado}</Estado>
         </div>
         {children}
-      </div>
+      </Ventana>
     </figure>
   )
 }
 
-const caja = 'rounded-md border border-[#dce3d8] bg-white'
-const aviso = 'mt-[9px] flex items-center gap-1.5 rounded-md border border-[#dce3d8] bg-[#eef2e8] px-2 py-1.5 text-[10px] leading-[1.3] text-[#47544b]'
-
 export function TableroUnidades() {
   const t = d.unidades
   return (
-    <Tablero id="tablero-unidades" icono="unidad" {...t}>
-      <div className="grid grid-cols-3 gap-1.5 max-[480px]:gap-1">
-        {t.campos.map(([k, v]) => (
-          <div key={k} className={`${caja} p-[7px] max-[480px]:p-1`}>
-            <span className={`mb-[3px] block ${mono} text-[9px] leading-[1.3] text-[#556257]`}>{k}</span>
-            <strong className="block text-[11px] leading-[1.3]">{v}</strong>
-          </div>
+    <Tablero id="tablero-unidades" tono="ok" {...t}>
+      <Tarjeta clase="grid grid-cols-2 gap-x-3 gap-y-2.5 p-3">
+        {t.campos.map(([icono, k, v]) => (
+          <div key={k} className="flex min-w-0 items-start gap-2"><IconoErp tipo={icono as TipoIconoErp} clase="mt-0.5 size-3.5 text-e-lima" /><div className="min-w-0"><span className="block text-[10px] leading-snug text-e-tenue">{k}</span><strong className="block text-xs leading-snug">{v}</strong></div></div>
         ))}
-      </div>
-      <div className={`mt-2 rounded-[7px] border border-[#dce3d8] bg-white p-2`}>
-        <div className="flex items-start justify-between gap-1">
-          <div>
-            <span className={`${mono} text-[9px] tracking-[.07em] text-[#566259]`}>{t.grafico.etiqueta}</span>
-            <strong className="block text-xl tracking-[-.06em]">{t.grafico.valor} <small className={`${mono} text-[10px] font-normal tracking-normal text-[#4e5a51]`}>{t.grafico.unidad}</small></strong>
-          </div>
-          <span className={`whitespace-nowrap ${mono} text-[8px] text-[#4e5a51]`}><i className="inline-block size-[7px] rounded-full bg-[#73801d]" /> {t.grafico.clave}</span>
+      </Tarjeta>
+      <Tarjeta clase="mt-2 p-3">
+        <div className="flex items-start justify-between gap-2">
+          <div><Rotulo>{t.grafico.etiqueta}</Rotulo><strong className="block text-xl leading-tight tabular-nums">{t.grafico.valor} <small className="text-[11px] font-medium text-e-tenue">{t.grafico.unidad}</small></strong></div>
+          <span className="flex items-center gap-1.5 text-[10px] whitespace-nowrap text-e-tenue"><i className="size-2 rounded-full bg-erp" />{t.grafico.clave}</span>
         </div>
         <GraficoLecturas etiqueta="Lecturas de odómetro en ascenso del 14 al 17 de noviembre" />
-        <div className={`flex justify-between ${mono} text-[8px] text-[#59645b]`}>{t.grafico.fechas.map((f) => <span key={f}>{f}</span>)}</div>
-      </div>
-      <div className="flex items-center gap-2 pt-2">
-        <IconoOps tipo="cola" className="size-[15px] text-[#616f16]" />
-        <div className="min-w-0 flex-1"><strong className="block text-[11px] leading-[1.32]">{t.historial.titulo}</strong><small className="block text-[10px] leading-[1.32] text-[#546055]">{t.historial.detalle}</small></div>
-        <span className={`${mono} text-[9px] whitespace-nowrap text-[#4e5a51]`}>{t.historial.fecha}</span>
-      </div>
+        <div className="mt-1 flex justify-between text-[10px] text-e-tenue">{t.grafico.fechas.map((f) => <span key={f}>{f}</span>)}</div>
+      </Tarjeta>
+      <Rotulo clase="mt-3 mb-1">{t.historial.titulo}</Rotulo>
+      <Tarjeta clase="px-3">{t.historial.filas.map(([siglas, nombre, nota, estado], i) => <Fila key={nombre} marca={siglas} titulo={nombre} nota={nota} clase="py-2" derecha={<Estado tono={i ? 'neutro' : 'ok'}>{estado}</Estado>} />)}</Tarjeta>
     </Tablero>
   )
 }
@@ -74,26 +49,24 @@ export function TableroUnidades() {
 export function TableroViajes() {
   const t = d.viajes
   return (
-    <Tablero id="tablero-viajes" icono="ruta" {...t}>
-      <div role="group" aria-label="Recorrido del viaje" className="grid grid-cols-3 rounded-[7px] border border-[#dce3d8] bg-white px-[7px] py-[9px]">
-        {t.paradas.map(([lugar, hora], i) => (
-          <div key={lugar} className={`relative grid justify-items-center gap-[3px] text-center ${i < 2 ? `after:absolute after:top-[5px] after:left-1/2 after:w-full after:border-t after:border-[#7c8a2f] ${i === 1 ? 'after:border-dashed' : ''}` : ''}`}>
-            <i className={`z-1 size-[11px] rounded-full border border-[#667425] ${i === 2 ? 'bg-white' : 'bg-lima'}`} />
-            <strong className="text-[11px]">{lugar}</strong>
-            <small className={`${mono} text-[8px] leading-[1.3] text-[#4e5a51]`}>{hora}</small>
+    <Tablero id="tablero-viajes" tono="info" {...t}>
+      <Tarjeta>
+        <div className="flex items-center gap-2.5"><span className="grid size-8 shrink-0 place-items-center rounded-lg bg-erp text-erp-tinta"><IconoErp tipo="volquete" /></span><strong className="min-w-0 flex-1 text-[13px]">{t.tarjeta.conductor}</strong><Placa>{t.tarjeta.unidad}</Placa></div>
+        <div role="group" aria-label="Recorrido del viaje" className="mt-3">
+          <div className="flex justify-between text-[11px] font-semibold">{t.paradas.map((p) => <span key={p}>{p}</span>)}</div>
+          <div className="relative mt-3 mb-2.5">
+            <Barra valor={t.avance} clase="h-2" />
+            <i className="absolute top-1/2 left-1/2 size-2.5 -translate-1/2 rounded-full border-2 border-e-papel bg-[#64748b]" />
+            <span style={{ left: `${t.avance}%` }} className="absolute top-1/2 grid size-6 -translate-1/2 place-items-center rounded-lg border border-erp bg-oscuro text-erp"><IconoErp tipo="volquete" clase="size-3.5" /></span>
           </div>
-        ))}
-      </div>
-      <div className="mt-1">
-        {t.eventos.map((e) => (
-          <div key={e.hora + e.titulo} className="flex items-center gap-2 border-b border-[#dce3d8] py-2">
-            <span className={`${mono} text-[9px] whitespace-nowrap text-[#4e5a51]`}>{e.hora}</span>
-            <div className="min-w-0 flex-1"><strong className="block text-[11px] leading-[1.32]">{e.titulo}</strong><small className="block text-[10px] leading-[1.32] text-[#546055]">{e.detalle}</small></div>
-            {e.pildora ? <Pildora aviso>{e.pildora}</Pildora> : <span className={`${mono} text-[9px] whitespace-nowrap text-[#4e5a51]`}>{e.marca}</span>}
-          </div>
-        ))}
-      </div>
-      <div className={aviso}><Icono tipo="check" clase="size-[13px]" />{t.aviso}</div>
+          <div className="flex justify-between text-[10px] text-e-tenue"><span>{t.tarjeta.salio}</span><span>{t.tarjeta.llega}</span></div>
+        </div>
+      </Tarjeta>
+      <Rotulo clase="mt-3 mb-1">{t.movimientos}</Rotulo>
+      <Tarjeta clase="mb-2 px-3">
+        {t.eventos.map((e) => <Fila key={e.hora} icono={e.icono as TipoIconoErp} tono={e.icono === 'alerta' ? 'alerta' : 'lima'} titulo={e.titulo} nota={e.detalle} clase="py-2" derecha={<span className="text-[11px] text-e-tenue tabular-nums">{e.hora}</span>} />)}
+      </Tarjeta>
+      <Aviso tono="neutro" icono="nube">{t.aviso}</Aviso>
     </Tablero>
   )
 }
@@ -101,56 +74,37 @@ export function TableroViajes() {
 export function TableroCombustible() {
   const t = d.combustible
   return (
-    <Tablero id="tablero-combustible" icono="combustible" {...t}>
-      <div className="grid grid-cols-2 gap-1.5">
+    <Tablero id="tablero-combustible" tono="info" {...t}>
+      <div className="grid grid-cols-2 gap-2">
         {t.saldos.map((s, i) => (
-          <div key={s.texto} className={`${caja} p-[7px]`}>
-            <span className={`mb-[3px] block ${mono} text-[9px] leading-[1.3] text-[#556257]`}>{s.texto}</span>
-            <strong className="block text-[21px] leading-[1.05] tracking-[-.06em]">{s.valor} <small className={`${mono} text-[10px] font-normal tracking-normal text-[#4e5a51]`}>L</small></strong>
-            <div aria-hidden="true" className="mt-1.5 h-1 overflow-hidden rounded-sm bg-[#e5ebdf]"><i className={`block h-full ${i ? 'bg-[#56655c]' : 'bg-[#72801a]'}`} style={{ width: `${s.llenado}%` } as CSSProperties} /></div>
-          </div>
+          <Tarjeta key={s.texto}>
+            <span className="block text-[11px] leading-snug text-e-tenue">{s.texto}</span>
+            <strong className="mt-0.5 mb-2 block text-[22px] leading-tight tabular-nums">{s.valor} <small className="text-[11px] font-medium text-e-tenue">L</small></strong>
+            <Barra valor={s.llenado} tono={i ? 'neutro' : 'lima'} />
+          </Tarjeta>
         ))}
       </div>
-      <div className={`mt-[7px] flex items-center justify-between gap-1.5 rounded-md bg-[#faead0] px-[7px] py-1.5 ${mono} text-[9px] text-[#70471b]`}>
-        <span>{t.diferencia.texto}</span><strong className="text-[11px]">{t.diferencia.valor}</strong>
-      </div>
-      <table aria-label={t.tabla.aria} className="mt-[7px] w-full border-collapse text-left">
-        <thead><tr>{t.tabla.columnas.map((c) => <th key={c} scope="col" className={`px-[3px] py-[5px] ${mono} text-[9px] font-normal text-[#526055]`}>{c}</th>)}</tr></thead>
-        <tbody>
-          {t.tabla.filas.map(([mov, cant, ctrl, alerta]) => (
-            <tr key={mov}>
-              <td className="border-t border-[#dce3d8] px-[3px] py-[5px] text-[10px] font-extrabold">{mov}</td>
-              <td className="border-t border-[#dce3d8] px-[3px] py-[5px] text-[10px]">{cant}</td>
-              <td className="border-t border-[#dce3d8] px-[3px] py-[5px] text-[10px]"><Pildora aviso={alerta}>{ctrl}</Pildora></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="my-2"><Aviso><span className="flex justify-between gap-2"><span>{t.diferencia.texto}</span><strong>{t.diferencia.valor}</strong></span></Aviso></div>
+      <Tabla etiqueta={t.tabla.aria} columnas={t.tabla.columnas} filas={t.tabla.filas.map(([mov, cant, ctrl, alerta]) => [<b key="m">{mov}</b>, cant, <Estado key="c" tono={alerta ? 'alerta' : 'ok'}>{ctrl}</Estado>])} />
     </Tablero>
   )
 }
 
 export function TableroControlTv() {
   const t = d.tv
-  const panel = 'rounded-md border border-[#334944] bg-[#101e1e]'
   return (
-    <Tablero id="tablero-tv" icono="tv" oscuro {...t}>
-      <div className="grid grid-cols-[1.2fr_.8fr] gap-[7px]">
-        <div className={`grid min-w-0 justify-items-center px-1 pt-1 pb-1.5 ${panel} bg-[radial-gradient(circle,#2a403a_1px,transparent_1px)] bg-size-[12px_12px]`}>
-          <MapaPeru etiqueta="Mapa esquemático de Perú con marcas de ejemplo" />
-          <span className={`${mono} text-center text-[8px] text-[#b3c5bb]`}>{t.mapa}</span>
+    <Tablero id="tablero-tv" tono="neutro" tema="oscuro" {...t}>
+      <div className="grid grid-cols-2 gap-2 @min-[420px]:grid-cols-[1.2fr_.8fr]">
+        <div className="grid min-w-0 justify-items-center rounded-xl border border-e-linea bg-e-hondo bg-[radial-gradient(circle,#33415599_1px,transparent_1px)] bg-size-[12px_12px] px-1 pt-2 pb-2">
+          <MapaPeru etiqueta="Mapa de Perú con unidades de ejemplo" /><span className="mt-1 text-center text-[10px] text-e-tenue">{t.mapa}</span>
         </div>
-        <div className={`grid content-center px-[7px] max-[480px]:px-1 ${panel}`}>
-          {t.estados.map(([texto, n, color], i) => (
-            <div key={texto} className={`grid grid-cols-[6px_1fr_auto] items-center gap-[5px] py-1.5 text-[10px] text-[#d7e3db] ${i ? 'border-t border-[#334944]' : ''}`}>
-              <i className="size-1.5 rounded-full" style={{ background: color }} /><span>{texto}</span><strong className={`${mono} text-[10px] font-normal text-white`}>{n}</strong>
-            </div>
+        <Tarjeta clase="grid content-center px-2.5">
+          {t.estados.map(([texto, n, color]) => (
+            <div key={texto} className="grid grid-cols-[8px_1fr_auto] items-center gap-2 border-e-linea py-2 text-[11px] not-last:border-b"><i className="size-2 rounded-full" style={{ background: color }} /><span>{texto}</span><strong className="text-sm tabular-nums">{n}</strong></div>
           ))}
-        </div>
+        </Tarjeta>
       </div>
-      <div className="mt-[9px] flex flex-wrap items-center gap-1.5 rounded-md border border-[#334944] bg-[#1c302b] px-2 py-1.5 text-[10px] leading-[1.3] text-[#d7e3db]">
-        <strong className="text-white">{t.foco.unidad}</strong> <span>{t.foco.detalle}</span><small className={`ml-auto ${mono} text-[9px] text-[#efbf78]`}>{t.foco.alerta}</small>
-      </div>
+      <Tarjeta clase="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2 text-[11px]"><Placa>{t.foco.unidad}</Placa><span className="text-e-tenue">{t.foco.detalle}</span><span className="ml-auto"><Estado tono="alerta">{t.foco.alerta}</Estado></span></Tarjeta>
     </Tablero>
   )
 }

@@ -16,6 +16,40 @@
   }
 }
 
+/* Paleta de las pantallas del ERP que se dibujan en la web (#61). Es la del ERP real: cambiar aquí cambia todas.
+   La lima del ERP es #BADC1E; la de la marca (#DDF500) queda para el resto de la web. */
+@theme inline {
+  --color-erp: #BADC1E;
+  --color-erp-tinta: #0A1014;
+  --color-e-fondo: var(--e-fondo);
+  --color-e-papel: var(--e-papel);
+  --color-e-hondo: var(--e-hondo);
+  --color-e-linea: var(--e-linea);
+  --color-e-texto: var(--e-texto);
+  --color-e-tenue: var(--e-tenue);
+  --color-e-lima: var(--e-lima);
+  --color-e-ok: var(--e-ok);
+  --color-e-ok-suave: var(--e-ok-suave);
+  --color-e-alerta: var(--e-alerta);
+  --color-e-alerta-suave: var(--e-alerta-suave);
+  --color-e-mal: var(--e-mal);
+  --color-e-mal-suave: var(--e-mal-suave);
+  --color-e-info: var(--e-info);
+  --color-e-info-suave: var(--e-info-suave);
+}
+.erp-claro {
+  --e-fondo: #f8fafc; --e-papel: #ffffff; --e-hondo: #f1f5f9; --e-linea: #e2e8f0; --e-texto: #0f172a; --e-tenue: #475569; --e-lima: #4d7c0f;
+  --e-ok: #047857; --e-ok-suave: #d1fae5; --e-alerta: #92400e; --e-alerta-suave: #fef3c7;
+  --e-mal: #b91c1c; --e-mal-suave: #fee2e2; --e-info: #1d4ed8; --e-info-suave: #dbeafe;
+  color: var(--e-texto);
+}
+.erp-oscuro {
+  --e-fondo: #0D1719; --e-papel: #192526; --e-hondo: #142021; --e-linea: #334155; --e-texto: #e2e8f0; --e-tenue: #94a3b8; --e-lima: #BADC1E;
+  --e-ok: #6ee7b7; --e-ok-suave: #10b98126; --e-alerta: #fcd34d; --e-alerta-suave: #f59e0b26;
+  --e-mal: #fca5a5; --e-mal-suave: #ef444426; --e-info: #93c5fd; --e-info-suave: #3b82f633;
+  color: var(--e-texto);
+}
+
 /* Fondo del documento igual al pie: evita la franja blanca al estirar o al ocultarse la barra del celular. */
 html {
   background-color: var(--color-oscuro);

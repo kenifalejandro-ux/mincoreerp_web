@@ -201,7 +201,8 @@ export default {
     entrada:
       "Imagina un turno en el que una unidad sale a ruta, carga combustible y luego pasa por una inspección. Cada equipo registra su parte; los responsables pueden consultar el historial desde la misma plataforma.",
     demo: "Revisar mi operación en una demo",
-    ejemplo: "Ejemplo / Unidad T-014",
+    ejemplo: "Un turno de la unidad",
+    unidad: "T-014",
     pasos: [
       "Registra el viaje y el abastecimiento de la unidad.",
       "Consulta el proveedor, la compra de combustible y su factura.",
