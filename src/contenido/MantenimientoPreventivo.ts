@@ -5,7 +5,7 @@ export const simulador = {
   atraso: "h de atraso",
   ahora: "Toca el servicio en esta lectura",
   titulo: "Volquete T-014 · MP2",
-  etiqueta: "SIMULADOR",
+  etiqueta: "Simulador",
   regla: "Último servicio + intervalo",
   intervalo: "4,200 + 250 h",
   proximo: "Próximo MP",
@@ -131,8 +131,10 @@ export default {
   condicion:
     "Condición de uso: la programación requiere el módulo de Órdenes de Trabajo. Sin él, el calendario sigue visible y el servicio se registra cuando se realiza, pero no puede programarse desde el preventivo. Un equipo no puede tener dos servicios programados abiertos al mismo tiempo.",
   orden: {
-    titulo: ["ORDEN DE TRABAJO PREVENTIVA", "MP2 · T-014"],
-    tipo: "PREVENTIVO",
+    titulo: ["Orden de trabajo preventiva", "MP2 · T-014"],
+    tipo: "Preventivo",
+    ejemplo: "Vista ilustrativa",
+    boton: "Programar MP",
     datos: [
       ["Fecha", "Por programar"],
       ["Responsable", "Mecánico asignado"],
@@ -154,7 +156,7 @@ export default {
     aviso:
       "Sin Almacén, los kits que hayas configurado se conservan, pero no se genera la alerta de disponibilidad. La alerta no reemplaza la revisión del responsable de mantenimiento.",
     titulo: "Kit sugerido · MP2",
-    stock: "STOCK REFERENCIAL",
+    stock: "Stock referencial",
     partes: [
       { nombre: "Filtro de aceite", estado: "Disponible", porcentaje: 82 },
       { nombre: "Filtro de combustible", estado: "Disponible", porcentaje: 48 },
@@ -386,7 +388,7 @@ export const estaciones = [
     nombre: "EX-008",
     estado: "Servicio vencido",
     detalle: "Excavadora · MP3",
-    color: "#ff9288",
+    color: "#f87171",
     nivel: 2,
     punto: 65,
     altura: 45,
@@ -395,7 +397,7 @@ export const estaciones = [
     nombre: "T-014",
     estado: "Próximo servicio",
     detalle: "Volquete · MP2",
-    color: "#ddf500",
+    color: "#fbbf24",
     nivel: 6,
     punto: 93,
     altura: 67,
@@ -404,7 +406,7 @@ export const estaciones = [
     nombre: "EX-015",
     estado: "Al día",
     detalle: "Excavadora · MP1",
-    color: "#c3f08a",
+    color: "#badc1e",
     nivel: 2,
     punto: 8,
     altura: 56,

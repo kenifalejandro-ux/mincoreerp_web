@@ -317,7 +317,13 @@ export default {
       ],
     ],
     carga: "Asignar mecánico",
-    ejemplo: "Ejemplo / OT-1048",
+    orden: "OT #1048 · EX-008 · Fuga en línea hidráulica",
+    buscar: "Buscar mecánico...",
+    columnas: ["Mecánico", "Trabajando en", "Carga"],
+    libre: "Sin órdenes abiertas",
+    cancelar: "Cancelar",
+    asignar: "Asignar a",
+    ejemplo: "Datos de ejemplo",
     personas: [
       ["MS", "María Salas"],
       ["JR", "José Ramos"],
@@ -335,6 +341,13 @@ export default {
       "Con Almacén, eliges repuestos del catálogo y ves su stock y precio. Sin Almacén, puedes registrar los repuestos como texto libre.",
     detalle:
       "Cada línea conserva el precio del día del cierre. Si cancelas la orden, las líneas se anulan y el stock no cambia.",
+    titulo2: "Repuestos de las órdenes",
+    columnas: ["Orden", "Repuesto", "Cantidad", "Estado"],
+    lineas: [
+      ["#1042", "Manguera hidráulica", "1", "Descontado", ""],
+      ["#1046", "Filtro de aceite", "2", "Pendiente", ""],
+      ["#1045", "Rodillo de faja", "4", "Sin stock", "si"],
+    ],
     completar: "Al completar la orden",
     almacen: "Con Almacén",
     casos: [
@@ -451,7 +464,7 @@ export default {
   },
 };
 export const detalle = {
-  marca: "MINCORE ERP / MANTENIMIENTO",
+  marca: "Mincore ERP · Mantenimiento",
   titulo: "Órdenes de trabajo",
   datos: "Datos de ejemplo",
   grafico: "Órdenes por estado",

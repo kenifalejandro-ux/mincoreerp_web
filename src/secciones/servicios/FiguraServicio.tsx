@@ -6,7 +6,7 @@ const mono = 'font-mono text-[10px] leading-normal tracking-[.06em] uppercase'
 
 export default function FiguraServicio({ leyenda, children }: { leyenda: string; children: ReactNode }) {
   return (
-    <figure className="m-0 min-w-0 overflow-hidden rounded-xl border border-[#dbdfd5] bg-oscuro text-blanco">
+    <figure className="m-0 min-w-0 overflow-hidden rounded-xl border border-[#e2e8f0] bg-oscuro text-blanco">
       <div className={`flex flex-wrap items-center justify-between gap-x-3 gap-y-[5px] px-[clamp(14px,1.5vw,22px)] py-3.5 ${mono}`}>
         <span><i className="mr-[5px] inline-block size-[7px] rounded-full bg-lima align-middle" />Mincore ERP</span><span>Servicios</span>
       </div>

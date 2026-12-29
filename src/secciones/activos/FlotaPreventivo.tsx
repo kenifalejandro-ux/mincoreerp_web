@@ -1,8 +1,12 @@
 import { useState } from "react";
 import { flota, panel as t, planes } from "../../contenido/MantenimientoPreventivo";
-import { numero } from "../industria/estilos";
+import IconoErp, { type TipoIconoErp } from "../erp/IconoErp";
+import { Estado, type Tono } from "../erp/piezas";
+import { coloresServicio as colores } from "../erp/tonos";
+import { logoMincore } from "../erp/Ventana";
+const tonos: Tono[] = ["ok", "alerta", "mal", "neutro"];
+const iconos: TipoIconoErp[] = ["panel", "calendario", "llave", "reloj"];
 const tipos = Object.keys(planes) as (keyof typeof planes)[];
-const colores = ["#a5c222", "#ffc56e", "#ff9288", "#9eaeb0"];
 const unidades = flota
   .map((u) => {
     const plan = planes[u.kind],
@@ -30,8 +34,8 @@ function cumplimiento(lista: Unidad[]) {
   return Math.floor((100 * validas.filter((u) => u.estado !== 2).length) / validas.length);
 }
 export const tasa = cumplimiento(unidades);
-const panel = "min-w-0 rounded-xl border border-[#394440] bg-[#1a201e] p-4";
-const nota = "mt-3 text-xs leading-relaxed text-[#b4c0bc]";
+const panel = "min-w-0 rounded-xl border border-e-linea bg-e-papel p-4";
+const nota = "mt-3 text-xs leading-relaxed text-e-tenue";
 const rejilla = "mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3";
 function Lectura({ u }: { u?: Unidad }) {
   return (
@@ -39,7 +43,7 @@ function Lectura({ u }: { u?: Unidad }) {
       <h4 className="font-semibold">{t.lectura}</h4>
       {u ? (
         <>
-          <span style={{ color: colores[u.estado] }}>{t.estados[u.estado]}</span>
+          <Estado tono={tonos[u.estado]}>{t.estados[u.estado]}</Estado>
           <p className="my-4">
             <strong className="mr-3 text-xl">{u.id}</strong>
             {u.kind} · {u.last === null ? t.sinCiclo : u.level}
@@ -66,10 +70,10 @@ function Lectura({ u }: { u?: Unidad }) {
                 {Array.from({ length: 24 }, (_, i) => (
                   <span
                     key={i}
-                    className="h-5 flex-1"
+                    className="h-5 flex-1 rounded-[2px]"
                     style={{
                       background:
-                        (i + 1) / 24 <= 1 - u.falta! / u.interval ? colores[u.estado] : "#364646",
+                        (i + 1) / 24 <= 1 - u.falta! / u.interval ? colores[u.estado] : "#334155",
                     }}
                   />
                 ))}
@@ -109,12 +113,12 @@ function Resumen({
     .join(",");
   return (
     <div className="grid gap-4 min-[1100px]:grid-cols-[1.5fr_1fr]">
-      <div className="min-w-0 rounded-xl border border-[#394440] bg-[#1a201e]">
+      <div className="min-w-0 rounded-xl border border-e-linea bg-e-papel">
         <h5 className="p-4 font-bold">{t.prioridad}</h5>
         {lista.length > 0 && (
           <div className="max-h-[290px] overflow-auto">
             <table className="w-full text-left text-xs sm:text-[13px] [&_td]:p-2 [&_th]:p-2">
-              <thead className="sticky top-0 bg-[#2a302d]">
+              <thead className="sticky top-0 bg-e-hondo">
                 <tr>
                   {t.columnas.map((c, i) => (
                     <th key={c} className={i === 1 ? "hidden sm:table-cell" : ""}>
@@ -128,14 +132,14 @@ function Resumen({
                 {lista.map((x) => (
                   <tr
                     key={x.id}
-                    className={`border-b border-white/10 ${x === u ? "bg-[#283328]" : ""}`}
+                    className={`border-b border-white/10 ${x === u ? "bg-erp/15" : ""}`}
                   >
                     <th className="font-mono font-normal">{x.id}</th>
                     <td className="hidden sm:table-cell">{x.kind}</td>
-                    <td style={{ color: colores[x.estado] }}>{t.estados[x.estado]}</td>
+                    <td><Estado tono={tonos[x.estado]}>{t.estados[x.estado]}</Estado></td>
                     <td>
                       <button
-                        className="rounded border border-white/30 px-2 py-1 aria-pressed:text-lima"
+                        className="rounded border border-white/30 px-2 py-1 aria-pressed:border-erp aria-pressed:text-erp"
                         aria-pressed={u === x}
                         onClick={() => cambiar(x.id)}
                       >
@@ -157,7 +161,7 @@ function Resumen({
             className="size-16 shrink-0 rounded-full p-2"
             style={{ background: `conic-gradient(${anillo})` }}
           >
-            <i className="block size-full rounded-full bg-[#131917]" />
+            <i className="block size-full rounded-full bg-e-fondo" />
           </span>
           {t.nota}
         </div>
@@ -248,9 +252,10 @@ export default function FlotaPreventivo() {
   return (
     <div
       id="fleet-dashboard"
-      className="mt-10 grid overflow-hidden rounded-2xl border border-[#394440] bg-[#131917] text-sm lg:grid-cols-[245px_minmax(0,1fr)] [&_button]:cursor-pointer"
+      className="erp-oscuro mt-10 grid overflow-hidden rounded-2xl border border-e-linea bg-e-fondo text-sm lg:grid-cols-[245px_minmax(0,1fr)] [&_button]:cursor-pointer"
     >
-      <aside className="bg-[#1a201e] p-4">
+      <aside className="border-e-linea bg-e-papel p-4 max-lg:border-b lg:border-r">
+        <img src={logoMincore} alt="" loading="lazy" className="mb-3 size-8 object-contain" />
         <h3 className="tipo-h3">{t.titulo}</h3>
         <p className={nota}>{t.demo}</p>
         <div className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-1">
@@ -258,13 +263,13 @@ export default function FlotaPreventivo() {
             <button
               key={v}
               aria-pressed={vista === i}
-              className="rounded p-2 text-left aria-pressed:bg-oscuro aria-pressed:text-lima"
+              className="flex items-center gap-2.5 rounded-lg p-2.5 text-left text-e-tenue aria-pressed:bg-erp aria-pressed:font-bold aria-pressed:text-erp-tinta"
               onClick={() => {
                 setVista(i);
                 if (i === 2) setEstado(-1);
               }}
             >
-              <span className="mr-2 font-mono text-xs text-lima">{numero(i)}</span>
+              <IconoErp tipo={iconos[i]} />
               {v}
             </button>
           ))}
@@ -279,7 +284,7 @@ export default function FlotaPreventivo() {
           <label>
             {t.tipo}
             <select
-              className="ml-2 border border-white/30 bg-[#1c2b2d] p-2"
+              className="ml-2 rounded-lg border border-e-linea bg-e-papel p-2"
               value={tipo}
               onChange={(e) => {
                 setTipo(e.target.value);
@@ -296,7 +301,7 @@ export default function FlotaPreventivo() {
           {t.estados.map((e, i) => (
             <button
               key={e}
-              className={`${panel} text-left aria-pressed:border-lima`}
+              className={`${panel} text-left aria-pressed:border-erp`}
               aria-pressed={estado === i}
               onClick={() => {
                 setEstado(i === estado ? -1 : i);

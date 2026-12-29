@@ -3,51 +3,29 @@
 import { ecosistema as e } from '../../contenido/ProveedoresSecciones'
 import Etiqueta from '../Etiqueta'
 import { Riel } from '../ecosistema/Lectura'
+import { Estado, Fila, Rotulo, Tarjeta, Titulo } from '../erp/piezas'
+import Ventana, { type OpcionMenu } from '../erp/Ventana'
 
 const mono = 'font-mono'
 const titulo = 'border-b border-oscuro pb-2.5 font-mono text-[11px] leading-normal font-normal tracking-[.08em] text-[#4d5c55] uppercase'
 const item = 'grid grid-cols-[23px_minmax(0,1fr)] gap-2.5 border-b border-[#d6dad2] py-3.5'
 
+const ciclo = ['Registro', 'Documentación', 'Homologación', 'Selección', 'Compra o contrato', 'Recepción', 'Evaluación y renovación']
+
 function Panel() {
   const p = e.panel
-  const rotulo = `${mono} text-xs leading-normal tracking-[.065em] uppercase`
   return (
     <details className="group col-span-full rounded-md border border-[#d6dad2] bg-white">
       <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-extrabold">{p.resumen}</summary>
-      <div className="relative mx-3 mb-3 overflow-hidden rounded-[10px] border border-white/15 bg-[linear-gradient(145deg,#1b2b2d_0%,#101d1f_68%,#132426_100%)] p-[17px] text-[#f5f7f1] max-[620px]:p-3">
-        <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-3">
-          <div className="flex items-center gap-3"><span className="grid size-[34px] place-items-center rounded-[7px] bg-lima font-mono text-base font-bold text-oscuro">{p.marca}</span><div className="grid gap-[3px]"><small className={`${rotulo} text-[#aab8ad]`}>{p.cabecera[0]}</small><strong className="text-[13px] font-bold">{p.cabecera[1]}</strong></div></div>
-          <span className={`${rotulo} text-lima`}>{p.bandera}</span>
+      <Ventana aviso={p.bandera} menu={p.menu as OpcionMenu[]} clase="mx-3 mb-3">
+        <Titulo nota={p.intro[0]} derecha={<Estado tono="ok">{p.intro[1]}</Estado>}>{p.cabecera}</Titulo>
+        <div className="grid gap-2 @min-[420px]:grid-cols-3">{p.kpis.map(([k, t, s, pronto]) => <Tarjeta key={k}><Rotulo>{k}</Rotulo><strong className={`mt-1 block text-sm ${pronto ? 'text-e-info' : ''}`}>{t}</strong><span className="mt-0.5 block text-[10px] leading-snug text-e-tenue">{s}</span></Tarjeta>)}</div>
+        <div className="mt-2 grid gap-2 @min-[560px]:grid-cols-2">
+          <Tarjeta><div className="mb-1 flex items-center justify-between gap-2"><strong className="text-xs">{p.categorias[0]}</strong><span className="text-[10px] text-e-tenue">{p.categorias[1]}</span></div>{(p.categorias[2] as string[]).map((c, i) => <Fila key={c} marca={i + 1} titulo={c} clase="py-1.5" />)}</Tarjeta>
+          <Tarjeta><div className="mb-1 flex items-center justify-between gap-2"><strong className="text-xs">{p.ciclo[0]}</strong><span className="text-[10px] text-e-tenue">{p.ciclo[1]}</span></div>{ciclo.map((c, i) => <Fila key={c} marca={i + 1} tono={i ? 'neutro' : 'lima'} titulo={c} clase="py-1" />)}<p className="mt-1.5 text-[10px] leading-snug text-e-info">{p.ciclo[2]}</p></Tarjeta>
         </div>
-        <div className="relative mt-[15px] mb-3 flex flex-wrap items-end justify-between gap-3 max-[620px]:flex-col max-[620px]:items-start">
-          <div className="grid gap-[5px]"><small className={`${rotulo} text-lima`}>{p.intro[0]}</small><strong className="text-[17px] tracking-[-.04em]">{p.intro[1]}</strong></div>
-          <span className={`${mono} text-xs text-[#b9c8b8]`}>{p.intro[2]}</span>
-        </div>
-        <div className="relative grid gap-[7px] min-[621px]:grid-cols-3">
-          {p.kpis.map(([k, t, s, sig]) => (
-            <div key={k} className={`grid min-h-[83px] content-start gap-1.5 rounded-md border p-2.5 ${sig ? 'border-lima/30 bg-lima/[.04]' : 'border-white/13 bg-white/[.03]'}`}>
-              <small className={`${rotulo} text-[#b8c5b8]`}>{k}</small><strong className={`text-sm ${sig ? 'text-lima' : 'text-[#f4f7f0]'}`}>{t}</strong><span className={`${mono} text-xs text-[#9ba99e]`}>{s}</span>
-            </div>
-          ))}
-        </div>
-        <div className="relative mt-[11px] grid gap-2.5 min-[621px]:grid-cols-[1fr_1.05fr]">
-          <div className="min-w-0 rounded-md border border-white/10 bg-white/[.025] p-2.5">
-            <div className="mb-2 flex items-center justify-between gap-3"><strong className="text-sm">{p.categorias[0]}</strong><span className={`${rotulo} text-[#91a096]`}>{p.categorias[1]}</span></div>
-            {(p.categorias[2] as string[]).map((c, i) => <div key={c} className="grid grid-cols-[20px_1fr] items-start gap-1.5 border-t border-white/8 py-1.5 text-sm leading-[1.35] text-[#cad3ca] [overflow-wrap:anywhere]"><i className={`${mono} text-xs text-lima not-italic`}>{String(i + 1).padStart(2, '0')}</i><span>{c}</span></div>)}
-          </div>
-          <div className="min-w-0 rounded-md border border-white/10 bg-white/[.025] p-2.5">
-            <div className="mb-2 flex items-center justify-between gap-3"><strong className="text-sm">{p.ciclo[0]}</strong><span className={`${rotulo} text-[#91a096]`}>{p.ciclo[1]}</span></div>
-            <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-[5px] gap-y-1.5">
-              {['Registro', 'Documentación', 'Homologación', 'Selección', 'Compra / contrato', 'Recepción', 'Evaluación', 'Renovación'].map((c, i) => [
-                <span key={c} className={`rounded-sm border px-[5px] py-[7px] text-center text-sm [overflow-wrap:anywhere] ${i ? 'border-white/12 text-[#cbd5cb]' : 'border-lima/50 bg-lima/5 text-lima'} ${i % 3 === 2 ? 'col-span-1' : ''}`}>{c}</span>,
-                i % 2 === 0 && i < 7 ? <b key={`f${i}`} className={`${mono} text-center text-[9px] text-[#9ead9d]`}>→</b> : null,
-              ])}
-            </div>
-            <p className="tipo-p-chico mt-[9px] text-[#c6d17f]">{p.ciclo[2]}</p>
-          </div>
-        </div>
-        <div className={`relative mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/12 pt-[9px] ${rotulo} text-[#aab8ad]`}><span>{p.pie[0]}</span><strong className="font-medium text-lima">{p.pie[1]}</strong></div>
-      </div>
+        <div className="mt-3 flex flex-wrap justify-between gap-x-3 gap-y-1 border-t border-e-linea pt-2.5 text-[10px] text-e-tenue"><span>{p.pie[0]}</span><strong className="text-e-lima">{p.pie[1]}</strong></div>
+      </Ventana>
     </details>
   )
 }

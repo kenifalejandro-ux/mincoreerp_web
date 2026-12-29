@@ -8,7 +8,7 @@ export const portada = {
   acciones: { principal: 'Explorar el ecosistema', secundaria: 'Solicitar una demo' },
   nota: 'CAMPO · SIN SEÑAL · GESTIÓN EN LA EMPRESA',
   imagen: { src: '/maqueta/84f4b855c4-warehouse-field.webp', alt: 'Trabajador de operación minera con casco y chaleco de seguridad revisando información en una tablet junto a un equipo pesado.', pie: ['SEGURIDAD DEL TRABAJO EN CAMPO', 'IMAGEN ILUSTRATIVA'] },
-  panel: { titulo: 'Del campo a la gestión', marca: 'MINCORE ERP / SSOMA', pasos: [['Registrar desde el celular', 'Campo', true], ['Guardar sin conexión', 'Offline', true], ['Sincronizar al volver la señal', 'Continuidad', false]] as [string, string, boolean][], pie: 'REGISTROS VINCULADOS A PERSONA · FECHA · LUGAR' },
+  panel: { titulo: 'Del campo a la gestión', marca: 'SSOMA', pasos: [['checklist', 'Registrar desde el celular', 'Campo'], ['sinSenal', 'Guardar sin conexión', 'Offline'], ['nube', 'Sincronizar al volver la señal', 'Continuidad']], pie: 'Cada registro guarda persona, fecha y lugar' },
 }
 
 export const enlacesSubnav = [
@@ -45,10 +45,10 @@ export const conectado = {
   nota: ['Alcance transparente:', 'la continuidad sin señal y el almacenamiento documental ya existen. El Centro SSOMA y algunos perfiles todavía forman parte de la construcción del ecosistema.'],
   escena: {
     aria: 'Representación conceptual del registro móvil y la gestión desde oficina', etiqueta: ['EXPERIENCIA CONECTADA', 'DATOS ILUSTRATIVOS'],
-    oficina: { marca: ['MINCORE ERP', 'DOCUMENTOS'], pequeno: 'ENTORNO DE EMPRESA', titulo: 'Información de seguridad', texto: 'Documentos y formatos vinculados a la operación',
-      filas: [['IP', 'Formato IPERC de la mina', 'Primera versión disponible', '01'], ['CK', 'Checklist del vehículo', 'Disponible desde Mantenimiento', '02'], ['DOC', 'Políticas y documentos', 'Archivo maestro de la empresa', '03']] as [string, string, string, string][], pie: ['DATOS SEPARADOS POR EMPRESA', 'MINCORE ERP'] },
-    celular: { titulo: 'SSOMA', marca: 'REGISTRO DE CAMPO', tarea: ['ANTES DE INICIAR', 'Controles de seguridad', 'Unidad asignada · Jornada actual'], filas: [['✓', 'Checklist del vehículo', 'En Mantenimiento'], ['↗', 'IPERC continuo', 'Primera versión']], sinConexion: ['Sin conexión', 'Registro guardado en el dispositivo'] },
-    puente: ['AL RECUPERAR SEÑAL', 'Sincronización'], pie: 'VISTA CONCEPTUAL · EL CENTRO SSOMA Y SU PANEL DE SEGUIMIENTO ESTÁN POR CONSTRUIR',
+    oficina: { aviso: 'Documentos', titulo: 'Información de seguridad', texto: 'Documentos y formatos de la empresa',
+      filas: [['escudo', 'Formato IPERC de la mina', 'Formato propio de la mina', 'Primera versión', 'info'], ['checklist', 'Checklist del vehículo', 'Desde Mantenimiento', 'Disponible', 'ok'], ['documento', 'Políticas y documentos', 'Archivo maestro', 'Disponible', 'ok']], pie: 'Datos separados por empresa' },
+    celular: { rotulo: 'Tu jornada, en este orden', pasos: [['Checklist pre-uso', 'VOL-12', 'Hecho'], ['IPERC continuo', 'Antes de la tarea', 'Sigue']], sinConexion: 'Sin señal: guardado en tu teléfono.', boton: 'Continuar' },
+    puente: ['Al recuperar señal', 'Se sincroniza con la oficina'], pie: 'Vista conceptual: el Centro SSOMA y su panel de seguimiento están por construir.',
   },
 }
 
@@ -81,7 +81,7 @@ export const previene = {
 
 export type PasoFlujo = {
   etiqueta: string; estado: string; pendiente?: boolean; titulo: string; texto: string; puntos: string[]
-  pantalla: { aria: string; titulo: string; marca: string; pie: string[]; lineas?: [string, string, string, boolean][]; riesgo?: string[]; aprobacion?: string[][] }
+  pantalla: { aria: string; marca: string }
 }
 
 export const flujo = {
@@ -89,17 +89,25 @@ export const flujo = {
   entrada: 'Desde el celular en campo hasta la revisión del líder, el flujo ordena los pasos de seguridad. Los estados muestran qué está disponible y qué sigue en construcción.',
   pasos: [
     { etiqueta: '01 / FATIGA Y SOMNOLENCIA', estado: 'Por construir', pendiente: true, titulo: 'Primero, registrar las condiciones del conductor.', texto: 'El conductor llena el formulario y el líder lo firma. Al terminar, el flujo pasa al checklist del vehículo.', puntos: ['Registro previo a la salida.', 'Firma del líder.', 'Después continúa el checklist.'],
-      pantalla: { aria: 'Vista ilustrativa del formulario de fatiga y somnolencia', titulo: 'Fatiga y somnolencia', marca: 'VISTA ILUSTRATIVA', pie: ['SECUENCIA PREVIA', 'CONTROL DE SALIDA'], lineas: [['Formulario previo a la salida', 'Registro a cargo del conductor', 'Por construir', true], ['Revisión y firma', 'Responsable: líder de mina', 'Firma del líder', false], ['Siguiente paso', 'Checklist del vehículo', 'Continuar', false]] } },
+      pantalla: { aria: 'Vista ilustrativa del formulario de fatiga y somnolencia', marca: 'Vista ilustrativa' } },
     { etiqueta: '02 / CHECKLIST DEL VEHÍCULO', estado: 'Ya existe', titulo: 'Revisar la unidad y dejar constancia.', texto: 'El líder firma el checklist y lo devuelve al conductor. Cada falla llevará una fotografía cuando se construya esa ampliación.', puntos: ['Checklist del vehículo disponible en Mantenimiento.', 'Firma del líder y retorno al conductor.', 'Foto asociada a cada falla: por construir.'],
-      pantalla: { aria: 'Vista ilustrativa del checklist del vehículo', titulo: 'Checklist del vehículo', marca: 'VISTA ILUSTRATIVA', pie: ['CHECKLIST', 'EN MANTENIMIENTO'], lineas: [['Inspección de la unidad', 'Revisión antes de iniciar', 'Registro', false], ['Firma del líder', 'Validación del checklist', 'Ya existe', false], ['Fotografía por falla', 'Ampliación prevista', 'Por construir', true]], riesgo: ['Frenos / llantas · ejemplos de falla no negociable', 'Crítica'] } },
+      pantalla: { aria: 'Vista ilustrativa del checklist del vehículo', marca: 'Vista ilustrativa' } },
     { etiqueta: '03 / IPERC CONTINUO', estado: 'Primera versión existente', titulo: 'Identificar la tarea y sus riesgos antes de empezar.', texto: 'El conductor completa el IPERC con su tarea, su PETS o PETAR y los riesgos críticos. El líder aprueba el IPERC de su equipo y el ingeniero SSOMA da su visto bueno, sin bloquear el trabajo.', puntos: ['El IPERC continuo ya existe en una primera versión y está por rediseñar.', 'La integración de firma móvil al IPERC está pendiente.', 'El sistema exige variación entre un registro y el anterior.'],
-      pantalla: { aria: 'Vista ilustrativa del IPERC continuo', titulo: 'IPERC continuo', marca: 'PRIMERA VERSIÓN · VISTA CONCEPTUAL', pie: ['FIRMA MÓVIL', 'INTEGRACIÓN PENDIENTE'], lineas: [['Tarea y procedimiento', 'Tarea · PETS / PETAR', 'Completar', false], ['Peligros y riesgos críticos', 'Identificación y controles de la tarea', 'Revisar', false]], aprobacion: [['APROBACIÓN DEL EQUIPO', 'Líder de mina'], ['VISTO BUENO', 'Ingeniero SSOMA']] } },
+      pantalla: { aria: 'Vista ilustrativa del IPERC continuo', marca: 'Primera versión, vista conceptual' } },
     { etiqueta: '04 / RESUMEN DESCARGABLE', estado: 'Por construir', pendiente: true, titulo: 'Cada perfil consulta el resumen que le corresponde.', texto: 'La persona que llena ve su propio resumen; el ingeniero SSOMA consulta el de todos y cada líder consulta el de su equipo.', puntos: ['Trabajador: sus propios registros.', 'Líder: registros de su equipo.', 'Ingeniero SSOMA: resumen de todos.'],
-      pantalla: { aria: 'Vista ilustrativa de resúmenes por perfil', titulo: 'Resumen de controles', marca: 'POR CONSTRUIR', pie: ['ALCANCE SEGÚN PERFIL', 'RESUMEN DESCARGABLE'], lineas: [['Mis registros', 'Vista de la persona que completa', 'Pendiente', true], ['Mi equipo', 'Vista del líder asignado', 'Pendiente', true], ['Resumen general', 'Vista del ingeniero SSOMA', 'Pendiente', true]] } },
+      pantalla: { aria: 'Vista ilustrativa de resúmenes por perfil', marca: 'Por construir' } },
     { etiqueta: '05 / TRABAJO SIN SEÑAL', estado: 'Ya funciona', titulo: 'Registrar en campo y sincronizar después.', texto: 'La información se guarda en el celular del trabajador mientras no hay conexión y se envía cuando vuelve la señal.', puntos: ['El registro puede continuar sin conexión.', 'La información queda guardada en el dispositivo.', 'Al recuperar señal, se sincroniza.'],
-      pantalla: { aria: 'Diagrama ilustrativo de trabajo sin señal y sincronización', titulo: 'Trabajo sin señal', marca: 'CAPACIDAD EXISTENTE', pie: ['OFFLINE', 'SINCRONIZACIÓN POSTERIOR'] } },
+      pantalla: { aria: 'Diagrama ilustrativo de trabajo sin señal y sincronización', marca: 'Capacidad existente' } },
   ] as PasoFlujo[],
-  dispositivos: [['Dispositivo móvil', 'Registro guardado localmente'], ['Al volver la señal', 'Envío y sincronización']],
+}
+
+/** Pantallas del ERP que acompañan a cada paso del día (datos ficticios). */
+export const pantallasDia = {
+  fatiga: { titulo: 'Fatiga y somnolencia', nota: 'Antes de conducir, responde con sinceridad', avance: 'Pregunta 1 de 8', pregunta: '¿Has descansado 7 horas consecutivas antes de tu jornada laboral?', opciones: ['Sí', 'No'], firma: ['Firma del líder', 'Al terminar el test', 'Pendiente'], boton: 'Siguiente' },
+  checklist: { titulo: 'Checklist pre-uso', nota: 'VOL-12 · Volquete', preguntas: ['Luces y alarma de retroceso', 'Frenos'], critica: 'Crítica', foto: 'Foto de la falla: por construir', aviso: 'La unidad no sale: falla crítica.', firma: ['Firma del líder', 'Valida el checklist', 'Pendiente'], boton: 'Revisar' },
+  iperc: { titulo: 'IPERC continuo', nota: 'Acarreo de mineral · VOL-12', matriz: 'Evaluación de riesgo', peligros: [['8', 'Tránsito de equipos', 'Alto', 'mal'], ['18', 'Terreno irregular', 'Bajo', 'ok']], firmas: [['Aprobación', 'Líder de mina'], ['Visto bueno', 'Ingeniero SSOMA']], boton: 'Enviar IPERC' },
+  resumen: { aviso: 'Por construir', titulo: 'Resumen de controles', columnas: ['Resumen', 'Quién lo ve', 'Estado'], filas: [['Mis registros', 'Quien los completa', 'Pendiente'], ['Mi equipo', 'Líder asignado', 'Pendiente'], ['Resumen general', 'Ingeniero SSOMA', 'Pendiente']], boton: 'Descargar resumen en PDF' },
+  sinSenal: { aviso: 'Sin señal: lo que llenas queda guardado en el celular.', rotulo: 'Guardado en tu teléfono', filas: [['checklist', 'Checklist pre-uso', 'VOL-12 · 06:42'], ['escudo', 'IPERC continuo', 'Acarreo de mineral · 06:50']], estado: 'Por enviar', vuelta: ['Al volver la señal', 'Se envía y se sincroniza solo'] },
 }
 
 export const pestanas = {
@@ -140,7 +148,7 @@ export const indicadores = {
 export const tecnologia = {
   etiqueta: '07 / Tecnología', titulo: 'La conectividad puede variar.', acento: 'El registro continúa.',
   entrada: 'SSOMA está pensado para el trabajo en campo y la gestión desde la empresa: registro offline, sincronización posterior, documentos separados por cliente y formatos propios de la mina.',
-  visual: { etiqueta: 'MINCORE ERP / TRABAJO DE CAMPO', titulo: ['Registrar primero.', 'Sincronizar después.'], nodos: [['Celular del trabajador', 'Completa y guarda el registro aun sin señal.'], ['Conexión disponible', 'La información se envía y sincroniza.']], pie: 'CAPACIDAD OFFLINE EXISTENTE · DIAGRAMA ILUSTRATIVO' },
+  visual: { etiqueta: 'MINCORE ERP / TRABAJO DE CAMPO', celular: ['Sin señal', 'Guardado en tu teléfono', ['Checklist pre-uso', 'IPERC continuo']], oficina: ['Con señal', 'Recibido en la empresa', ['Checklist pre-uso', 'IPERC continuo']], titulo: ['Registrar primero.', 'Sincronizar después.'], nodos: [['Celular del trabajador', 'Completa y guarda el registro aun sin señal.'], ['Conexión disponible', 'La información se envía y sincroniza.']], pie: 'Capacidad offline existente. Diagrama ilustrativo.' },
   filas: [
     ['Trabajo sin señal', 'Ya funciona', 'El celular guarda los datos localmente y los sincroniza cuando vuelve la conexión.'],
     ['Firma', 'Integración pendiente', 'El motor de firma con huella o llave del celular ya existe; falta conectarlo al IPERC.'],

@@ -76,11 +76,9 @@ export const documental = {
   etiqueta: '04 / Gestión documental', titulo: 'Más que guardar archivos:', acento: 'controlar la información.',
   entrada: ['Centralizar documentos permite clasificarlos, relacionarlos con el proveedor y el requisito correspondiente, controlar su vigencia, consultar su estado y conservar el historial de actualizaciones. Esta capacidad figura como ', 'Próximamente', '.'],
   visual: {
-    aria: 'Representación conceptual de la gestión documental de proveedores', cabecera: ['MINCORE ERP / PROVEEDORES', 'PRÓXIMAMENTE'],
-    ficha: { etiqueta: 'DOCUMENTACIÓN DEL PROVEEDOR', titulo: 'Ficha documental', cadena: 'Proveedor ↔ requisito ↔ documento' },
-    lineas: ['Documentación legal y tributaria', 'Licencias y certificaciones', 'Contratos y acuerdos', 'Seguros y seguridad', 'Calidad y documentación técnica'],
-    seguimiento: { etiqueta: 'SEGUIMIENTO PREVISTO', estados: ['Faltantes', 'Vencidos', 'Por vencer'] },
-    pie: ['GESTIÓN DOCUMENTAL', 'CONCEPTO ILUSTRATIVO'],
+    aria: 'Representación conceptual de la gestión documental de proveedores', aviso: 'Concepto ilustrativo', titulo: 'Documentos', proximo: 'Próximamente', pestanas: ['Resumen', 'Compras', 'Documentos', 'Contratos'],
+    lineas: [['Documentación legal y tributaria', 'Vigente', 'ok'], ['Licencias y certificaciones', 'Por vencer', 'alerta'], ['Contratos y acuerdos', 'Vigente', 'ok'], ['Seguros y seguridad', 'Vencido', 'mal'], ['Calidad y ficha técnica', 'Faltante', 'neutro']],
+    seguimiento: [['Faltantes', '1', 'neutro'], ['Vencidos', '1', 'mal'], ['Por vencer', '1', 'alerta']],
     nota: ['DOCUMENTOS / PROVEEDOR / REQUISITO', 'Los documentos exigibles dependen de la categoría y del trabajo. No se pide lo mismo a todos los proveedores.'],
   },
   filas: [
@@ -89,9 +87,9 @@ export const documental = {
     { indice: '03 / REQUISITOS APLICABLES', titulo: 'Exigir lo que corresponde a cada categoría y servicio.', texto: 'Los documentos exigibles dependen de la categoría y del trabajo. Un proveedor de oficina no necesariamente necesita los mismos documentos que un contratista que ingresará a las instalaciones.', pie: 'REQUISITOS DEFINIDOS POR LA EMPRESA' },
   ],
   pantallas: {
-    tipos: { cabecera: ['DOCUMENTOS ASOCIADOS', 'CATÁLOGO DE TIPOS'], filas: ['Legal y tributaria', 'Licencias y certificaciones', 'Contratos y acuerdos', 'Seguros y seguridad', 'Calidad y ficha técnica'], pie: ['TIPOS DE DOCUMENTO', 'SEGÚN APLIQUE'] },
-    estados: { cabecera: ['CONTROL DOCUMENTAL', 'PRÓXIMAMENTE'], filas: [['Documento faltante', 'Señal para revisión', ''], ['Próximo a vencer', 'Atención anticipada', 'soon'], ['Documento vencido', 'Revisión requerida', 'expired']], pie: ['HISTORIAL DE ACTUALIZACIONES', 'PREVISTO'] },
-    requisitos: { cabecera: ['REQUISITOS POR TIPO', 'VISTA CONCEPTUAL'], tarjetas: [['TIPO DE PROVEEDOR', 'Producto o servicio ofrecido', 'Requisitos aplicables según categoría y trabajo'], ['REVISIÓN', 'Documento ↔ proveedor ↔ requisito', 'Consulta y actualización del historial']], pie: ['NO TODOS LOS PROVEEDORES SON IGUALES', 'PRÓXIMAMENTE'] },
+    tipos: { cabecera: ['Tipos de documento', 'Catálogo'], filas: [['escudo', 'Legal y tributaria'], ['checklist', 'Licencias y certificaciones'], ['documento', 'Contratos y acuerdos'], ['casco', 'Seguros y seguridad'], ['medidor', 'Calidad y ficha técnica']], pie: ['Según categoría y trabajo', 'Próximamente'] },
+    estados: { cabecera: ['Control documental', 'Próximamente'], filas: [['Documento faltante', 'Señal para revisión', 'Faltante', 'neutro'], ['Próximo a vencer', 'Atención anticipada', 'Por vencer', 'alerta'], ['Documento vencido', 'Revisión requerida', 'Vencido', 'mal']], pie: ['Historial de actualizaciones', 'Previsto'] },
+    requisitos: { cabecera: ['Requisitos por tipo', 'Vista conceptual'], tarjetas: [['Proveedor de oficina', 'Servicio administrativo', ['Legal y tributaria', 'Condiciones comerciales']], ['Contratista en planta', 'Ingresa a las instalaciones', ['Legal y tributaria', 'Seguros', 'Seguridad', 'Licencias']]] as [string, string, string[]][], pie: ['No todos los proveedores son iguales', 'Próximamente'] },
   },
 }
 
@@ -115,12 +113,13 @@ export const ecosistema = {
   ] as [string, string][],
   area: 'ÁREA USUARIA',
   panel: {
-    resumen: 'Ver panel conceptual del ecosistema', marca: 'P', cabecera: ['MINCORE ERP / ECOSISTEMAS', 'Panel de proveedores'], bandera: 'VISTA ILUSTRATIVA',
-    intro: ['DIRECTORIO TRANSVERSAL', 'Una ficha común. Distintas áreas.', '● FUENTE COMPARTIDA'],
-    kpis: [['REGISTRO', 'Ficha única', 'Identificación · contactos · sedes', false], ['DOCUMENTACIÓN', 'Próximamente', 'Clasificación · vigencia · historial', true], ['HOMOLOGACIÓN', 'Próximamente', 'Requisitos · revisión · aprobación', true]] as [string, string, string, boolean][],
-    categorias: ['Categorías de suministro', '01—05', ['Repuestos, equipos e insumos de mantenimiento', 'Combustible, lubricantes y consumibles', 'Seguridad, protección personal y servicios', 'Materiales para producción y operación minera', 'Oficina, tecnología, transporte y servicios generales']],
-    ciclo: ['Ciclo del proveedor', '7 ETAPAS', 'Gestión documental y homologación: próximas capacidades.'],
-    pie: ['MANTENIMIENTO · OPERACIONES · ABASTECIMIENTO · ADMINISTRACIÓN', 'MINCORE ERP'],
+    resumen: 'Ver panel conceptual del ecosistema', cabecera: 'Centro de gestión', bandera: 'Vista ilustrativa',
+    intro: ['Una ficha común para distintas áreas.', 'Fuente compartida'],
+    menu: [['panel', 'Centro de gestión'], ['personas', 'Directorio'], ['caja', 'Comercial'], ['documento', 'Documentos'], ['reloj', 'Historial']],
+    kpis: [['Registro', 'Ficha única', 'Identificación, contactos y sedes', false], ['Documentos', 'Próximamente', 'Clasificación, vigencia e historial', true], ['Homologación', 'Próximamente', 'Requisitos, revisión y aprobación', true]] as [string, string, string, boolean][],
+    categorias: ['Categorías de suministro', '5 categorías', ['Repuestos, equipos e insumos de mantenimiento', 'Combustible, lubricantes y consumibles', 'Seguridad, protección personal y servicios', 'Materiales para producción y operación minera', 'Oficina, tecnología, transporte y servicios generales']],
+    ciclo: ['Ciclo del proveedor', '7 etapas', 'Gestión documental y homologación: próximas capacidades.'],
+    pie: ['Mantenimiento, operaciones, abastecimiento y administración', 'Mincore ERP'],
   },
 }
 
@@ -178,29 +177,35 @@ export const cierre = {
   boton: 'Solicita una demo', correo: 'mailto:consultas@mincoreerp.com.pe?subject=Demo%20Mincore%20ERP%20-%20Ecosistema%20de%20Proveedores',
 }
 
+/** Proveedor ficticio de las pantallas de ejemplo. */
+export const proveedorEjemplo = { siglas: 'SE', nombre: 'Suministros Ejemplo S.A.C.', estado: 'Activo', datos: 'PRV-014 · RUC 20000000001 · Repuestos', ciudad: 'Trujillo, Perú · Abastece a: planta y ruta' }
+
 export const tableros = {
   ficha: {
-    cabecera: ['Ficha única del proveedor', 'ESTRUCTURA ILUSTRATIVA'], pie: ['REGISTRO → FICHA ÚNICA', 'Datos ilustrativos'],
-    titulo: ['REGISTRO CENTRALIZADO', 'Datos del proveedor', 'DIRECTORIO'],
-    celdas: [['IDENTIFICACIÓN LEGAL', 'Datos de identificación'], ['CONTACTOS', 'Personas de contacto'], ['CATEGORÍAS', 'Productos y servicios'], ['SEDES', 'Ubicaciones registradas']],
-    ancha: ['CONDICIONES COMERCIALES', 'Condiciones asociadas al proveedor'], cierre: ['Una ficha compartida por las áreas', '01 / REGISTRO'],
+    cabecera: ['Ficha del proveedor', 'Datos ilustrativos'], pie: ['Una ficha compartida por las áreas', 'Ver ficha completa'],
+    pestanas: ['Resumen', 'Datos generales', 'Contactos', 'Cuentas', 'Comercial', 'Compras', 'Historial'],
+    celdas: [['edificio', 'Identificación legal', 'RUC y razón social', 'Dirección y datos generales'], ['personas', 'Contactos', '2 personas de contacto', 'Ventas y despacho'], ['caja', 'Qué abastece', 'Repuestos y lubricantes', '14 productos con precio'], ['pin', 'Sedes', '2 lugares registrados', 'Planta y almacén'], ['documento', 'Condiciones comerciales', 'Crédito a 30 días', 'Precios en soles (S/)'], ['reloj', 'Última compra', '12 dic', 'Recibida completa']],
   },
   requisitos: {
-    cabecera: ['Requisitos del proveedor', 'PRÓXIMAMENTE · CONCEPTO ILUSTRATIVO'], pie: ['CLASIFICAR · CONTROLAR VIGENCIA · HISTORIAL', 'Próximamente'],
-    pestanas: ['DOCUMENTACIÓN', 'HOMOLOGACIÓN'],
-    filas: [['Documentación legal y tributaria', 'Identificación y requisitos aplicables', 'REQUISITO'], ['Licencias y certificaciones', 'Acreditaciones según categoría', 'REQUISITO'], ['Contratos y condiciones comerciales', 'Acuerdos asociados al proveedor', 'REQUISITO'], ['Seguros y documentación de seguridad', 'Según el servicio o trabajo', 'SEGÚN CASO'], ['Certificados de calidad y fichas técnicas', 'Cuando corresponda al producto', 'SEGÚN CASO']],
-    flujo: ['FLUJO PREVISTO', 'Revisar → Completar requisitos → Aprobar → Reevaluar', 'PRÓXIMAMENTE'],
+    cabecera: ['Requisitos del proveedor', 'Concepto ilustrativo'], pie: ['Clasificar, controlar vigencia e historial', 'Próximamente'],
+    pestanas: ['Documentos', 'Homologación'],
+    filas: [['Documentación legal y tributaria', 'Identificación y requisitos aplicables', 'Requisito', true], ['Licencias y certificaciones', 'Acreditaciones según categoría', 'Requisito', true], ['Contratos y condiciones comerciales', 'Acuerdos asociados al proveedor', 'Requisito', true], ['Seguros y seguridad', 'Según el servicio o trabajo', 'Según caso', false], ['Certificados de calidad y fichas técnicas', 'Cuando corresponda al producto', 'Según caso', false]] as [string, string, string, boolean][],
+    flujo: 'Flujo previsto', proximo: 'Próximamente', pasos: ['Revisar', 'Completar', 'Aprobar', 'Reevaluar'],
   },
   consulta: {
-    cabecera: ['Consulta transversal', 'DIRECTORIO COMPARTIDO'], pie: ['ÁREAS CONECTADAS POR INFORMACIÓN COMPARTIDA', 'MINCORE ERP'],
-    titulo: ['ÁREAS QUE CONSULTAN', 'Una fuente común de información'],
-    areas: [['M', 'Mantenimiento', 'Repuestos · equipos · insumos'], ['O', 'Operaciones', 'Consumibles · materiales · servicios'], ['A', 'Abastecimiento', 'Consulta y selección de proveedores'], ['AD', 'Administración', 'Información compartida']],
-    fuente: ['↗', 'DIRECTORIO TRANSVERSAL', 'Proveedor · categoría · sede · condiciones', 'CONSULTA COMÚN'], extra: 'Otras áreas pueden consultar proveedores adecuados a su necesidad.',
+    cabecera: ['Directorio de proveedores', 'Datos ilustrativos'], pie: ['Todas las áreas consultan el mismo directorio', '4 proveedores'],
+    areas: [['llave', 'Mantenimiento'], ['camion', 'Operaciones'], ['caja', 'Abastecimiento'], ['edificio', 'Administración']], buscar: 'Buscar por nombre, código o RUC',
+    columnas: ['Proveedor', 'Tipo', 'Precio vigente', 'Lugar', 'Estado'],
+    filas: [['SE', 'Suministros Ejemplo', 'Repuestos', 'S/ 185,00', 'Trujillo', 'Activo'], ['CE', 'Combustibles Ejemplo', 'Combustible', 'S/ 15,20', 'Lima', 'Activo'], ['UE', 'Ureas Ejemplo', 'Urea', 'S/ 3,40', 'Trujillo', 'Activo'], ['LE', 'Lubricantes Ejemplo', 'Lubricantes', 'Sin precio', 'Chimbote', 'Inactivo']],
+    extra: 'Otras áreas pueden consultar proveedores adecuados a su necesidad.',
   },
   seguimiento: {
-    cabecera: ['Seguimiento del proveedor', 'VISTA CONCEPTUAL · DATOS ILUSTRATIVOS'], pie: ['SELECCIÓN → COMPRA → RECEPCIÓN → EVALUACIÓN', 'Seguimiento'],
-    tarjetas: [['COMPRA O CONTRATACIÓN', 'Qué se solicitó', ['Proveedor seleccionado', 'Condiciones registradas']], ['RECEPCIÓN / EJECUCIÓN', 'Qué se recibió', ['Producto recibido', 'Servicio ejecutado']]] as [string, string, string[]][],
-    evaluacion: ['PARA FUTURAS DECISIONES', 'Evaluación del proveedor'], criterios: ['Cumplimiento', 'Calidad', 'Tiempos', 'Documentación', 'Desempeño', 'Precio'],
-    renovacion: ['↻', 'ACTUALIZACIÓN Y RENOVACIÓN', 'Documentos · contratos · condiciones · estado'],
+    cabecera: ['Compras y recepciones', 'Vista conceptual'], pie: ['Selección, compra, recepción y evaluación', 'Seguimiento'],
+    tarjetas: [
+      { titulo: 'Qué se solicitó', estado: 'Compra', listo: false, filas: [['Producto', 'Combustible'], ['Cantidad', '3 000 gal'], ['Precio', 'S/ 15,20 por gal']] },
+      { titulo: 'Qué se recibió', estado: 'Recibida', listo: true, filas: [['Recepción', '12 dic, 09:40'], ['Cantidad', '2 985 gal'], ['Diferencia', '−15 gal']] },
+    ],
+    evaluacion: 'Evaluación y desempeño', proximo: 'Próximamente', criterios: [['Cumplimiento', 90], ['Calidad', 85], ['Tiempos', 70], ['Documentación', 60], ['Desempeño', 82], ['Precio', 75]] as [string, number][],
+    renovacion: ['Actualización y renovación:', 'documentos, contratos, condiciones y estado.'],
   },
 }

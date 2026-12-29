@@ -6,6 +6,10 @@ import CierreLima from "../secciones/CierreLima";
 import NavegacionIndustria from "../secciones/industria/NavegacionIndustria";
 import { numero } from "../secciones/industria/estilos";
 import EscenaMantenimientoPreventivo from "../secciones/escenas/MantenimientoPreventivo";
+import IconoErp, { type TipoIconoErp } from "../secciones/erp/IconoErp";
+import { Barra, Boton, Estado, Fila, Rotulo, Tarjeta } from "../secciones/erp/piezas";
+import { coloresServicio } from "../secciones/erp/tonos";
+import Ventana from "../secciones/erp/Ventana";
 import PortadaActivos from "../secciones/activos/PortadaActivos";
 import ControlActivos from "../secciones/activos/ControlActivos";
 import MinaPreventivo from "../secciones/activos/MinaPreventivo";
@@ -14,7 +18,7 @@ import IndicadoresPreventivo from "../secciones/activos/IndicadoresPreventivo";
 import PreguntasActivos from "../secciones/activos/PreguntasActivos";
 const [plan, niveles, programa, partes] = t.bloques;
 const nota = "mt-5 border-l-3 border-lima bg-[#f6f8f4] p-4 text-sm leading-relaxed text-[#48534b]";
-const pantalla = "border border-black/15 bg-[#f5f7f3] p-5 sm:p-8";
+const iconosOrden: TipoIconoErp[] = ["calendario", "usuario", "pin", "reloj"];
 function Introduccion() {
   return (
     <>
@@ -130,7 +134,7 @@ function Calculo() {
             <p key={nombre} className="tipo-p-chico mt-4">
               <i
                 className="mr-2 inline-block size-2 rounded-full"
-                style={{ background: ["#ff9288", "#ffc56e", "#a5c222", "#9eaeb0"][i] }}
+                style={{ background: coloresServicio[[2, 1, 0, 3][i]] }}
               />
               <b className="mr-2">{nombre}</b>
               {desc}
@@ -167,28 +171,33 @@ function Programacion() {
       }
     >
       <div>
-        <article className={pantalla}>
-          <p className="font-mono text-xs text-[#59635d]">{o.titulo[0]}</p>
-          <h3 className="tipo-h3 my-4 flex flex-wrap items-center justify-between gap-3">
+        <Ventana aviso={o.ejemplo}>
+          <Rotulo>{o.titulo[0]}</Rotulo>
+          <h3 className="mt-0.5 mb-3 flex flex-wrap items-center justify-between gap-3 text-lg font-bold">
             {o.titulo[1]}
-            <span className="bg-[#e6f2c5] px-2 py-1 text-xs">{o.tipo}</span>
+            <Estado tono="info">{o.tipo}</Estado>
           </h3>
-          <div className="grid grid-cols-2 gap-3 border-t border-black/10 pt-4">
-            {o.datos.map(([k, v]) => (
-              <p key={k} className="tipo-p-chico grid gap-2 bg-white p-3">
-                {k}
-                <b>{v}</b>
-              </p>
+          <div className="grid grid-cols-2 gap-2">
+            {o.datos.map(([k, v], i) => (
+              <Tarjeta key={k} clase="flex items-start gap-2 p-3">
+                <IconoErp tipo={iconosOrden[i]} clase="mt-0.5 size-4 text-e-lima" />
+                <p className="min-w-0 text-xs text-e-tenue">
+                  {k}
+                  <b className="block text-sm text-e-texto">{v}</b>
+                </p>
+              </Tarjeta>
             ))}
           </div>
-          {o.tareas.map((x) => (
-            <p key={x} className="tipo-p-chico mt-3 flex gap-2 bg-white p-3">
-              <Icono tipo="calidad" clase="size-5 shrink-0 text-[#6d8b00]" />
-              {x}
-            </p>
-          ))}
-          <p className="tipo-p-chico mt-6 text-[#59635d]">{o.nota}</p>
-        </article>
+          <Tarjeta clase="mt-2 px-3 py-1">
+            {o.tareas.map((x) => (
+              <Fila key={x} icono="check" tono="ok" titulo={<span className="text-sm">{x}</span>} />
+            ))}
+          </Tarjeta>
+          <Boton icono="calendario" clase="mt-3 w-full py-2.5">
+            {o.boton}
+          </Boton>
+          <p className="mt-3 text-xs leading-relaxed text-e-tenue">{o.nota}</p>
+        </Ventana>
         <p className={nota}>{o.validaciones}</p>
       </div>
     </Seccion>
@@ -209,28 +218,28 @@ function Repuestos() {
         </>
       }
     >
-      <div className="rounded-xl border border-black/15 bg-white p-6">
-        <h3 className="tipo-h3 mb-5 flex flex-wrap justify-between gap-2">
-          {k.titulo}
-          <small>{k.stock}</small>
-        </h3>
-        {k.partes.map((p) => (
-          <div
-            key={p.nombre}
-            className="grid gap-3 border-t border-black/10 py-4 text-sm sm:grid-cols-[1.6fr_1fr_1fr] sm:items-center"
-          >
-            {p.nombre}
-            <div className="h-2 bg-black/10">
-              <div
-                style={{ width: p.porcentaje + "%" }}
-                className={`h-full ${p.porcentaje === 12 ? "bg-orange-400" : "bg-[#a5c222]"}`}
-              />
-            </div>
-            {p.estado}
-          </div>
-        ))}
-        <p className={nota}>{k.pie}</p>
-      </div>
+      <Ventana aviso={k.stock}>
+        <h3 className="mb-3 text-[17px] font-bold">{k.titulo}</h3>
+        <Tarjeta clase="px-3 py-1">
+          {k.partes.map((p) => (
+            <Fila
+              key={p.nombre}
+              icono="caja"
+              titulo={<span className="text-sm">{p.nombre}</span>}
+              nota={
+                <Barra
+                  valor={p.porcentaje}
+                  tono={p.porcentaje === 12 ? "alerta" : "lima"}
+                  clase="mt-1.5 h-1.5 max-w-60"
+                />
+              }
+              derecha={<Estado tono={p.porcentaje === 12 ? "alerta" : "ok"}>{p.estado}</Estado>}
+              clase="py-3.5"
+            />
+          ))}
+        </Tarjeta>
+        <p className="mt-3 text-xs leading-relaxed text-e-tenue">{k.pie}</p>
+      </Ventana>
     </Seccion>
   );
 }
@@ -249,7 +258,7 @@ function Reglas() {
             <p key={x} className="mt-4 flex justify-between border-t border-white/15 pt-4">
               {x}
               <span
-                className={`flex h-6 w-11 rounded-full p-1 ${i === 3 ? "bg-white/40" : "justify-end bg-lima"}`}
+                className={`flex h-6 w-11 rounded-full p-1 ${i === 3 ? "bg-white/40" : "justify-end bg-erp"}`}
               >
                 <i className="size-4 rounded-full bg-oscuro" />
               </span>

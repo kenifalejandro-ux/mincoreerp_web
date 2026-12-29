@@ -1,26 +1,22 @@
 // src/secciones/proveedores/Tableros.tsx
-// Los cuatro paneles ilustrativos del recorrido del proveedor (ficha, requisitos, consulta y seguimiento).
+// Las cuatro pantallas del recorrido del proveedor (ficha, requisitos, directorio y compra), como en el ERP.
 import { tableros as d } from '../../contenido/ProveedoresSecciones'
+import IconoErp, { type TipoIconoErp } from '../erp/IconoErp'
+import { Aviso, Barra, Estado, Fila, Rotulo, Tabla, Tarjeta } from '../erp/piezas'
 import Panel from '../ecosistema/Panel'
-
-const mono = 'font-mono'
-const etiqueta = `${mono} text-xs leading-normal tracking-[.06em] text-[#899489]`
-
-const celda = 'grid gap-1.5 border border-[#e5eae2] bg-[#fbfcf9] p-2.5'
+import { CabeceraProveedor, Pestanas } from './Ficha'
 
 export function PanelFicha() {
   const t = d.ficha
   return (
     <Panel cabecera={t.cabecera} pie={t.pie}>
-      <div className="mb-3 flex items-end justify-between gap-2.5">
-        <div className="grid gap-[5px]"><span className={etiqueta}>{t.titulo[0]}</span><strong className="text-[15px] tracking-[-.03em] text-[#24342a]">{t.titulo[1]}</strong></div>
-        <span className="border border-[#d8dfcc] px-1.5 py-[3px] font-mono text-[9px] text-[#82934d]">{t.titulo[2]}</span>
+      <CabeceraProveedor />
+      <Pestanas textos={t.pestanas} />
+      <div className="grid gap-2 @min-[380px]:grid-cols-2">
+        {t.celdas.map(([icono, k, v, s]) => (
+          <Tarjeta key={k} clase="flex items-start gap-2.5 p-2.5"><IconoErp tipo={icono as TipoIconoErp} clase="mt-0.5 size-4 text-e-lima" /><div className="min-w-0"><span className="block text-[10px] leading-snug text-e-tenue">{k}</span><strong className="block text-xs leading-snug">{v}</strong><span className="block text-[10px] leading-snug text-e-tenue">{s}</span></div></Tarjeta>
+        ))}
       </div>
-      <div className="grid gap-2 min-[621px]:grid-cols-2">
-        {t.celdas.map(([k, v]) => <div key={k} className={`${celda} min-h-[65px]`}><small className={etiqueta}>{k}</small><strong className="text-sm text-[#344238]">{v}</strong></div>)}
-        <div className={`${celda} min-h-[52px] min-[621px]:col-span-full`}><small className={etiqueta}>{t.ancha[0]}</small><strong className="text-sm text-[#344238]">{t.ancha[1]}</strong></div>
-      </div>
-      <div className="mt-3 flex justify-between gap-2 border-t border-[#e7ece5] pt-3 text-[9px] text-[#788478]"><span>{t.cierre[0]}</span><strong className="font-mono text-[#535f17]">{t.cierre[1]}</strong></div>
     </Panel>
   )
 }
@@ -29,20 +25,14 @@ export function PanelRequisitos() {
   const t = d.requisitos
   return (
     <Panel cabecera={t.cabecera} pie={t.pie}>
-      <div className="flex gap-[7px] border-b border-[#e6ebe4] pb-2.5">
-        {t.pestanas.map((p, i) => <span key={p} className={`px-2 py-1.5 ${mono} text-[10px] ${i ? 'text-[#879287]' : 'bg-[#eef2e4] text-[#26372b]'}`}>{p}</span>)}
-      </div>
-      {t.filas.map(([a, b, c], i) => (
-        <div key={a} className="grid grid-cols-[24px_1fr_auto] items-center gap-2 border-b border-[#edf0ea] py-2.5">
-          <i className={`${mono} text-[10px] text-[#535f17] not-italic`}>{String(i + 1).padStart(2, '0')}</i>
-          <span className="grid gap-[3px]"><strong className="text-sm text-[#344238]">{a}</strong><small className="text-xs text-[#4d5c55]">{b}</small></span>
-          <b className={`${mono} text-[10px] font-normal text-[#6c7a5e]`}>{c}</b>
-        </div>
-      ))}
-      <div className="mt-3 flex items-center justify-between gap-2.5 bg-[#f2f5e8] p-[11px]">
-        <div className="grid gap-1"><small className={`${mono} text-[10px] text-[#535f17]`}>{t.flujo[0]}</small><strong className="text-sm text-[#354332]">{t.flujo[1]}</strong></div>
-        <span className={`${mono} text-[10px] text-[#82632c]`}>{t.flujo[2]}</span>
-      </div>
+      <Pestanas textos={t.pestanas} />
+      <Tarjeta clase="px-3 py-0.5">
+        {t.filas.map(([a, b, c, siempre]) => <Fila key={a} icono="documento" titulo={a} nota={b} derecha={<Estado tono={siempre ? 'info' : 'neutro'}>{c}</Estado>} />)}
+      </Tarjeta>
+      <Tarjeta clase="mt-2 p-3">
+        <div className="flex items-center justify-between gap-2"><Rotulo>{t.flujo}</Rotulo><Estado tono="info">{t.proximo}</Estado></div>
+        <ol className="mt-2 grid grid-cols-2 gap-1.5 @min-[440px]:grid-cols-4">{t.pasos.map((p, i) => <li key={p} className="flex items-center gap-1.5 text-[11px] leading-tight font-semibold"><i className="grid size-5 shrink-0 place-items-center rounded-full bg-e-hondo text-[10px] text-e-tenue not-italic">{i + 1}</i>{p}</li>)}</ol>
+      </Tarjeta>
     </Panel>
   )
 }
@@ -51,21 +41,13 @@ export function PanelConsulta() {
   const t = d.consulta
   return (
     <Panel cabecera={t.cabecera} pie={t.pie}>
-      <div className="mb-3 grid gap-[5px]"><small className={etiqueta}>{t.titulo[0]}</small><strong className="text-[15px] tracking-[-.03em] text-[#24342a]">{t.titulo[1]}</strong></div>
-      <div className="grid gap-2 min-[381px]:grid-cols-2">
-        {t.areas.map(([s, n, x]) => (
-          <div key={n} className="grid grid-cols-[27px_minmax(0,1fr)] items-center gap-x-2 gap-y-[3px] border border-[#e4eae2] bg-[#fbfcf9] p-2.5">
-            <span className={`row-span-2 grid size-[26px] place-items-center rounded-[5px] bg-[#edf2e2] ${mono} text-[10px] text-[#647849]`}>{s}</span>
-            <strong className="text-sm text-[#334237]">{n}</strong><small className="text-xs leading-[1.3] text-[#4d5c55]">{x}</small>
-          </div>
-        ))}
-      </div>
-      <div className="mt-3 flex flex-wrap items-center gap-2.5 bg-[#142326] p-[11px] text-white">
-        <span className="grid size-[26px] place-items-center rounded-[5px] bg-lima text-[#142326]">{t.fuente[0]}</span>
-        <div className="grid min-w-0 flex-1 gap-1"><small className={`${mono} text-[10px] text-[#adbdad]`}>{t.fuente[1]}</small><strong className="text-xs [overflow-wrap:anywhere]">{t.fuente[2]}</strong></div>
-        <span className={`${mono} text-[10px] text-lima`}>{t.fuente[3]}</span>
-      </div>
-      <p className="mt-[9px] text-xs text-[#4d5c55]">{t.extra}</p>
+      <div className="mb-2 grid grid-cols-2 gap-1.5 @min-[440px]:grid-cols-4">{t.areas.map(([icono, n], i) => <span key={n} className={`flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-[11px] font-semibold ${i ? 'border-e-linea bg-e-papel text-e-tenue' : 'border-erp bg-erp text-erp-tinta'}`}><IconoErp tipo={icono as TipoIconoErp} clase="size-3.5" />{n}</span>)}</div>
+      <div className="mb-2 flex items-center gap-2 rounded-xl border border-e-linea bg-e-papel px-3 py-2 text-[11px] text-e-tenue"><IconoErp tipo="lupa" clase="size-3.5" />{t.buscar}</div>
+      <Tabla etiqueta={t.cabecera[0]} columnas={t.columnas} ocultas={[1, 3]} filas={t.filas.map(([siglas, nombre, tipo, precio, lugar, estado]) => [
+        <span key="n" className="flex items-center gap-2"><i className="grid size-7 shrink-0 place-items-center rounded-lg bg-erp text-[10px] font-extrabold text-erp-tinta not-italic">{siglas}</i><b className="font-semibold">{nombre}</b></span>,
+        tipo, precio, lugar, <Estado key="e" tono={estado === 'Activo' ? 'ok' : 'neutro'}>{estado}</Estado>,
+      ])} />
+      <p className="mt-2 text-[11px] text-e-tenue">{t.extra}</p>
     </Panel>
   )
 }
@@ -74,21 +56,17 @@ export function PanelSeguimiento() {
   const t = d.seguimiento
   return (
     <Panel cabecera={t.cabecera} pie={t.pie}>
-      <div className="grid items-center gap-2 min-[621px]:grid-cols-[1fr_20px_1fr]">
-        {t.tarjetas.flatMap(([k, v, ls], i) => [
-          ...(i ? [<i key={`f${i}`} className={`${mono} text-center text-sm text-[#89977e] not-italic max-[620px]:rotate-90`}>→</i>] : []),
-          <div key={k} className={`grid min-h-[110px] gap-[7px] border p-3 ${i ? 'border-[#d6e1bd] bg-[#f6f8ef]' : 'border-[#e0e6dc] bg-[#fbfcf9]'}`}>
-            <small className={`${mono} text-[10px] text-[#535f17]`}>{k}</small><strong className="text-sm text-[#304034]">{v}</strong>
-            {ls.map((l) => <span key={l} className="text-xs text-[#4d5c55]">{l}</span>)}
-          </div>,
-        ])}
+      <div className="grid gap-2 @min-[400px]:grid-cols-2">
+        {t.tarjetas.map(({ titulo, estado, listo, filas }) => (
+          <Tarjeta key={titulo}>
+            <div className="mb-1 flex items-center justify-between gap-2"><Rotulo>{titulo}</Rotulo><Estado tono={listo ? 'ok' : 'info'}>{estado}</Estado></div>
+            {filas.map(([k, v]) => <div key={k} className="flex justify-between gap-2 border-e-linea py-1.5 text-[11px] not-last:border-b"><span className="text-e-tenue">{k}</span><strong className="text-right">{v}</strong></div>)}
+          </Tarjeta>
+        ))}
       </div>
-      <div className="mt-[17px] mb-[9px] grid gap-[5px]"><small className={etiqueta}>{t.evaluacion[0]}</small><strong className="text-[15px] tracking-[-.03em] text-[#24342a]">{t.evaluacion[1]}</strong></div>
-      <div className="grid grid-cols-2 gap-1.5 min-[621px]:grid-cols-3">{t.criterios.map((c) => <span key={c} className="bg-[#f1f4eb] px-[7px] py-[9px] text-center text-sm text-[#56664a]">{c}</span>)}</div>
-      <div className="mt-3 flex items-center gap-2.5 border-l-2 border-lima bg-[#f6f7f1] p-[11px]">
-        <span className="text-lg text-[#718444]">{t.renovacion[0]}</span>
-        <div className="grid gap-1"><small className={`${mono} text-[10px] text-[#535f17]`}>{t.renovacion[1]}</small><strong className="text-xs text-[#354332]">{t.renovacion[2]}</strong></div>
-      </div>
+      <div className="mt-3 mb-1.5 flex items-center justify-between gap-2"><Rotulo>{t.evaluacion}</Rotulo><Estado tono="info">{t.proximo}</Estado></div>
+      <Tarjeta clase="grid gap-x-5 gap-y-2.5 p-3 @min-[400px]:grid-cols-2">{t.criterios.map(([c, v]) => <div key={c}><p className="mb-1 text-[11px] font-semibold">{c}</p><Barra valor={v} /></div>)}</Tarjeta>
+      <div className="mt-2"><Aviso tono="neutro" icono="calendario"><b className="text-e-texto">{t.renovacion[0]}</b> {t.renovacion[1]}</Aviso></div>
     </Panel>
   )
 }

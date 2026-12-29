@@ -1,8 +1,14 @@
 import { useState } from "react";
 import { contenido, fases } from "../../contenido/LogisticaAlmacen";
-import Icono from "../../global/Icono";
+import Celular from "../erp/Celular";
+import IconoErp, { type TipoIconoErp } from "../erp/IconoErp";
+import { CabeceraApp } from "../erp/movil";
+import { Aviso, Cifra, Estado, Fila, Rotulo, Tarjeta, Titulo, type Tono } from "../erp/piezas";
+import { Tablet } from "../erp/Ventana";
 import TramoAlmacen, { mono, nota } from "./TramoAlmacen";
 const d = contenido.demo;
+const tonos: Tono[] = ["alerta", "info", "ok"];
+const datosIconos: TipoIconoErp[] = ["llave", "camion", "usuario"];
 export default function DemoAlmacen({ oscuro }: { oscuro: boolean }) {
   const [paso, setPaso] = useState(0),
     [tocado, setTocado] = useState(false);
@@ -29,79 +35,46 @@ export default function DemoAlmacen({ oscuro }: { oscuro: boolean }) {
         </>
       }
     >
-      <figure className="rounded-lg border border-[#405150] bg-[#111e1f] p-3 text-white sm:p-5">
+      <figure className="rounded-2xl border border-[#334155] bg-[#142021] bg-[radial-gradient(circle,#334155_1px,transparent_1px)] bg-size-[16px_16px] p-3 text-white sm:p-5">
         <figcaption
-          className={`${mono} flex flex-wrap justify-between gap-2 border-b border-white/15 pb-3 text-[#d5dfd4]`}
+          className={`${mono} flex flex-wrap justify-between gap-2 border-b border-white/15 pb-3 text-[#cbd5e1]`}
         >
           <strong className="text-lima">{d.marca}</strong>
           {d.disclaimer}
         </figcaption>
-        <div className="my-4 grid items-center gap-3 min-[1260px]:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-          <div className="rounded-md border border-white/15 bg-[#182729]">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 p-3 text-xs">
-              <strong className="flex items-center gap-1.5">
-                <Icono tipo="caja" clase="size-4 text-lima" />
-                {d.tablero}
-              </strong>
-              <span className={mono}>{d.almacen}</span>
+        <div className="my-5 grid items-center gap-5 min-[1260px]:grid-cols-[minmax(0,1.35fr)_minmax(236px,1fr)]">
+          <Tablet tema="oscuro">
+            <Titulo nota={d.almacen} derecha={<IconoErp tipo="caja" clase="size-5 text-e-lima" />}>{d.tablero}</Titulo>
+            <Rotulo>{d.repuesto}</Rotulo>
+            <h3 className="tipo-h3 mb-2.5">{d.nombre}</h3>
+            <div className="grid grid-cols-2 gap-2">
+              <Cifra titulo={d.stock[0]} valor={String(f.stock)} nota={d.stock[2]} />
+              <Cifra titulo={d.pendientes[0]} valor={String(f.pendientes)} nota={d.pendientes[2]} />
             </div>
+            <Tarjeta clase="mt-2 px-3 py-0.5">
+              <Fila icono="documento" tono={tonos[paso]} titulo={f.documento} nota={d.documento[0]} />
+              <Fila icono="reloj" tono={paso === 2 ? "ok" : "neutro"} titulo={f.kardex} nota={d.kardex[0]} />
+            </Tarjeta>
+          </Tablet>
+          <Celular sinSenal={!paso}>
+            <CabeceraApp />
             <div className="p-3">
-              <p className={`${mono} text-white/70`}>{d.repuesto}</p>
-              <h3 className="tipo-h3 mt-1">{d.nombre}</h3>
-              <dl className="my-3 grid grid-cols-2 gap-2">
-                {[
-                  [d.stock, f.stock],
-                  [d.pendientes, f.pendientes],
-                ].map(([labels, value]) => {
-                  const [titulo, , desc] = labels as string[];
-                  return (
-                    <div key={titulo} className="rounded border border-white/15 p-2">
-                      <dt className="text-xs">{titulo}</dt>
-                      <dd className="text-2xl font-bold text-lima">{value}</dd>
-                      <dd className="text-[11px] text-white/75">{desc}</dd>
-                    </div>
-                  );
-                })}
-              </dl>
-              <dl className="divide-y divide-white/15">
-                {[
-                  [d.documento[0], f.documento],
-                  [d.kardex[0], f.kardex],
-                ].map(([k, v]) => (
-                  <div className="py-2" key={k}>
-                    <dt className={`${mono} text-white/65`}>{k}</dt>
-                    <dd className="mt-1 text-sm font-semibold">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-          <div className="mx-auto w-full max-w-[280px] rounded-[20px] border border-white/20 bg-[#263638] p-2.5 before:mx-auto before:mb-2 before:block before:h-1 before:w-9 before:rounded-full before:bg-white/25">
-            <div className="rounded-xl bg-[#f5f7ef] p-3 text-oscuro">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/15 pb-2">
-                <span className={mono}>{d.movil}</span>
-                <span
-                  className={`rounded px-1.5 py-1 font-mono text-[10px] ${paso ? "bg-[#dfead7]" : "bg-[#e9e2cb]"}`}
-                >
-                  {f.senal}
-                </span>
+              <div className="flex items-start justify-between gap-2">
+                <h3 className="text-[15px] leading-tight font-bold">{d.salida}</h3>
+                <Estado tono={paso ? "ok" : "alerta"}>{f.senal}</Estado>
               </div>
-              <h3 className="tipo-h3 mt-3">{d.salida}</h3>
-              <p className={`${mono} mt-1 text-[#52615a]`}>{d.unidad}</p>
-              <dl className="my-3 divide-y divide-black/15 text-xs">
-                {d.datos.map(([k, v]) => (
-                  <div className="flex justify-between gap-2 py-2" key={k}>
-                    <dt>{k}</dt>
-                    <dd className="text-right font-bold">{v}</dd>
-                  </div>
+              <p className="mt-1 text-[11px] text-e-tenue">{d.unidad}</p>
+              <Tarjeta clase="my-3 px-3 py-0.5">
+                {d.datos.map(([k, v], i) => (
+                  <Fila key={k} icono={datosIconos[i]} titulo={v} nota={k} />
                 ))}
-              </dl>
-              <p className="border-l-2 border-[#748344] bg-[#e8ede2] p-2 text-xs">
+              </Tarjeta>
+              <Aviso tono={tonos[paso]} icono={paso ? "nube" : "sinSenal"}>
                 <strong className="block">{f.estado}</strong>
                 {f.nota}
-              </p>
+              </Aviso>
             </div>
-          </div>
+          </Celular>
         </div>
         <div className="grid grid-cols-3 gap-1.5">
           {d.controles.map((c, i) => (
@@ -113,7 +86,7 @@ export default function DemoAlmacen({ oscuro }: { oscuro: boolean }) {
                 setPaso(i);
                 setTocado(true);
               }}
-              className="min-h-11 cursor-pointer rounded border border-white/25 p-1 text-[11px] font-bold aria-pressed:border-lima aria-pressed:bg-lima aria-pressed:text-oscuro"
+              className="min-h-11 cursor-pointer rounded-xl border border-white/25 bg-oscuro p-1 text-[11px] font-bold aria-pressed:border-lima aria-pressed:bg-lima aria-pressed:text-oscuro"
             >
               {c}
             </button>

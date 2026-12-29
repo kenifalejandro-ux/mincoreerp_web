@@ -7,10 +7,14 @@ import NavegacionIndustria from "../secciones/industria/NavegacionIndustria";
 import { numero } from "../secciones/industria/estilos";
 import TableroOrdenes from "../secciones/TableroOrdenes";
 import EscenaOrdenesDeTrabajo from "../secciones/escenas/OrdenesDeTrabajo";
+import IconoErp, { type TipoIconoErp } from "../secciones/erp/IconoErp";
+import { Boton, Estado, Fila, Rotulo, suave, Tabla, Tarjeta } from "../secciones/erp/piezas";
+import { tonoOrden } from "../secciones/erp/tonos";
+import Ventana from "../secciones/erp/Ventana";
 import PortadaActivos from "../secciones/activos/PortadaActivos";
 import ControlActivos from "../secciones/activos/ControlActivos";
 import PreguntasActivos from "../secciones/activos/PreguntasActivos";
-const papel = "rounded-xl border border-black/15 bg-white p-5 sm:p-8";
+const iconosCiclo: TipoIconoErp[] = ["documento", "llave", "check", "cerrar"];
 const nota = "mt-5 text-sm leading-relaxed text-[#54605a]";
 const cabecera =
   "mb-4 flex flex-wrap items-center justify-between gap-2 tipo-h3 [&_small]:font-mono [&_small]:text-xs [&_small]:font-normal";
@@ -128,28 +132,27 @@ function Ciclo() {
   const c = t.ciclo;
   return (
     <Seccion {...c} id="calculo" eje tono="claro" disposicion="dos">
-      <div className={papel}>
-        <h3 className={cabecera}>
-          {c.flujo}
-          <small>{c.rango}</small>
-        </h3>
-        {c.pasos.map(([k, v], i) => (
-          <div
-            key={k}
-            className={`flex gap-4 ${i === 3 ? "border-t border-dashed border-black/25 pt-5" : "pb-6"}`}
-          >
-            <span
-              className={`relative grid size-9 shrink-0 place-items-center rounded-full font-mono text-xs ${i === 3 ? "bg-black/10" : "bg-lima"}`}
+      <Ventana aviso={c.rango}>
+        <h3 className="mb-3 text-[17px] font-bold">{c.flujo}</h3>
+        <Tarjeta clase="p-4">
+          {c.pasos.map(([k, v], i) => (
+            <div
+              key={k}
+              className={`flex gap-4 ${i === 3 ? "border-t border-dashed border-[#94a3b8] pt-5" : "relative pb-6 before:absolute before:top-9 before:bottom-0 before:left-[17px] before:w-0.5 before:bg-e-linea"}`}
             >
-              {numero(i)}
-            </span>
-            <div>
-              <b>{k}</b>
-              <p className="tipo-p-chico text-[#54605a]">{v}</p>
+              <span
+                className={`relative grid size-9 shrink-0 place-items-center rounded-full ${suave[tonoOrden(k)]}`}
+              >
+                <IconoErp tipo={iconosCiclo[i]} />
+              </span>
+              <div>
+                <Estado tono={tonoOrden(k)}>{k}</Estado>
+                <p className="tipo-p-chico mt-1 text-e-tenue">{v}</p>
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </Tarjeta>
+      </Ventana>
     </Seccion>
   );
 }
@@ -160,35 +163,63 @@ function Asignacion() {
         ordenes.filter(
           (o) => o.mecanico === nombre && (o.estado === estados[0] || o.estado === estados[1]),
         ).length,
-    );
+    ),
+    elegido = cargas.indexOf(Math.min(...cargas));
+  function trabajo(nombre: string) {
+    const o = ordenes.find((x) => x.mecanico === nombre && (x.estado === estados[0] || x.estado === estados[1]));
+    return o && `${o.id} · ${o.titulo}`;
+  }
   return (
     <Seccion {...a} eje id="programacion" disposicion="dos" bajoTitulo={<Pasos pasos={a.pasos} />}>
-      <div className={papel}>
-        <h3 className={cabecera}>
-          {a.carga}
-          <small>{a.ejemplo}</small>
-        </h3>
-        {a.personas.map(([siglas, nombre], i) => (
-          <div key={nombre} className="border-t border-black/15 py-5">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="grid size-9 place-items-center rounded-full bg-oscuro text-xs text-lima">
-                {siglas}
-              </span>
-              <b>{nombre}</b>
-              <span className="ml-auto text-sm">
-                {cargas[i]} {cargas[i] === 1 ? a.singular : a.plural}
-              </span>
-            </div>
-            <div className="mt-3 h-2 bg-black/10">
-              <div
-                className="h-full bg-[#99b400]"
-                style={{ width: (100 * cargas[i]) / Math.max(1, ...cargas) + "%" }}
-              />
-            </div>
+      <Ventana aviso={a.ejemplo}>
+        <h3 className="text-[17px] font-bold">{a.carga}</h3>
+        <p className="mb-3 text-[11px] text-e-tenue">{a.orden}</p>
+        <p className="mb-2 flex items-center gap-2 rounded-xl border border-e-linea bg-e-papel px-3 py-2.5 text-xs text-e-tenue">
+          <IconoErp tipo="lupa" clase="size-3.5" />
+          {a.buscar}
+        </p>
+        <Tarjeta clase="overflow-hidden">
+          <div className="grid grid-cols-[1fr_auto] gap-3 bg-e-hondo px-3 py-2 @min-[420px]:grid-cols-[1fr_1fr_84px]">
+            {a.columnas.map((c, i) => (
+              <Rotulo key={c} clase={i === 1 ? "hidden @min-[420px]:block" : ""}>
+                {c}
+              </Rotulo>
+            ))}
           </div>
-        ))}
-        <p className={nota}>{a.nota}</p>
-      </div>
+          {a.personas.map(([siglas, nombre], i) => (
+            <div
+              key={nombre}
+              className={`grid grid-cols-[1fr_auto] items-center gap-3 border-t border-e-linea px-3 py-3 @min-[420px]:grid-cols-[1fr_1fr_84px] ${i === elegido ? "bg-erp/20" : ""}`}
+            >
+              <span className="flex items-center gap-2.5 text-sm font-bold">
+                <i
+                  aria-hidden="true"
+                  className={`grid size-4 shrink-0 place-items-center rounded ${i === elegido ? "bg-[#4d7c0f] text-white" : "border border-[#94a3b8]"}`}
+                >
+                  {i === elegido && <IconoErp tipo="check" clase="size-3" />}
+                </i>
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-oscuro text-[11px] text-erp">
+                  {siglas}
+                </span>
+                {nombre}
+              </span>
+              <span className="hidden text-xs text-e-tenue @min-[420px]:block">{trabajo(nombre) ?? a.libre}</span>
+              <span className="justify-self-start">
+                <Estado tono={cargas[i] > 1 ? "alerta" : cargas[i] ? "info" : "ok"}>
+                  {cargas[i]} {cargas[i] === 1 ? a.singular : a.plural}
+                </Estado>
+              </span>
+            </div>
+          ))}
+        </Tarjeta>
+        <div className="mt-3 flex flex-wrap justify-end gap-2">
+          <Boton tipo="borde">{a.cancelar}</Boton>
+          <Boton>
+            {a.asignar} {a.personas[elegido][1]}
+          </Boton>
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-e-tenue">{a.nota}</p>
+      </Ventana>
     </Seccion>
   );
 }
@@ -203,30 +234,39 @@ function Repuestos() {
       disposicion="dos"
       bajoTitulo={<p className={nota}>{r.detalle}</p>}
     >
-      <div className={papel}>
-        <h3 className={cabecera}>
-          {r.completar}
-          <small>{r.almacen}</small>
-        </h3>
-        {r.casos.map(([k, v], i) => (
-          <div key={k} className="flex gap-4 border-t border-black/15 py-5">
-            <Icono
-              tipo={i ? "menos" : "calidad"}
-              clase={`size-8 shrink-0 rounded-full p-2 ${i ? "bg-orange-200" : "bg-lima"}`}
+      <Ventana aviso={r.almacen}>
+        <h3 className="mb-3 text-[17px] font-bold">{r.titulo2}</h3>
+        <Tabla
+          etiqueta={r.titulo2}
+          columnas={r.columnas}
+          ocultas={[0]}
+          filas={r.lineas.map(([orden, repuesto, cantidad, estado, falta]) => [
+            <b key="o">{orden}</b>,
+            repuesto,
+            <b key="c">{cantidad}</b>,
+            <Estado key="e" tono={falta ? "alerta" : estado === "Pendiente" ? "neutro" : "ok"}>{estado}</Estado>,
+          ])}
+        />
+        <Rotulo clase="mt-4 mb-1.5">{r.completar}</Rotulo>
+        <Tarjeta clase="px-3 py-1">
+          {r.casos.map(([k, v], i) => (
+            <Fila
+              key={k}
+              icono={i ? "alerta" : "check"}
+              tono={i ? "alerta" : "ok"}
+              titulo={<span className="text-sm">{k}</span>}
+              nota={<span className="text-xs">{v}</span>}
+              clase="py-3"
             />
-            <div>
-              <b>{k}</b>
-              <p className="tipo-p text-[#54605a]">{v}</p>
-            </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </Tarjeta>
+      </Ventana>
     </Seccion>
   );
 }
 function Costos() {
   const c = t.costos,
-    colores = ["#ddf500", "#a8b990", "#d0d9d2"];
+    colores = ["#badc1e", "#60a5fa", "#94a3b8"];
   return (
     <Seccion
       {...c}
@@ -236,34 +276,34 @@ function Costos() {
       disposicion="dos"
       bajoTitulo={<p className={nota}>{c.detalle}</p>}
     >
-      <div className="rounded-xl bg-oscuro p-6 text-white">
-        <h3 className={cabecera}>
-          {c.resumen}
-          <small>{c.ejemplo}</small>
-        </h3>
-        <div className="grid items-center gap-5 lg:grid-cols-[37%_1fr]">
+      <Ventana tema="oscuro" aviso={c.ejemplo}>
+        <h3 className="mb-3 text-[17px] font-bold">{c.resumen}</h3>
+        <div className="grid items-center gap-5 @min-[440px]:grid-cols-[38%_1fr]">
           <div
-            className="mx-auto my-6 aspect-square w-full max-w-48 rounded-full p-3"
+            className="mx-auto my-2 aspect-square w-full max-w-44 rounded-full p-3.5"
             style={{
               background: `conic-gradient(${colores[0]} 0 28.235%,${colores[1]} 28.235% 69.412%,${colores[2]} 69.412%)`,
             }}
           >
-            <div className="grid size-full place-content-center rounded-full bg-oscuro text-center font-mono text-xs">
+            <div className="grid size-full place-content-center rounded-full bg-e-fondo text-center text-[10px] font-bold tracking-[.06em] text-e-tenue">
               {c.total}
-              <b className="mt-1 text-2xl">{c.importe}</b>
+              <b className="mt-1 text-2xl tracking-tight text-white">{c.importe}</b>
             </div>
           </div>
-          <div>
+          <Tarjeta clase="px-3 py-1">
             {c.partidas.map(([k, v], i) => (
-              <p key={k} className="tipo-p-chico flex items-center gap-2 border-t border-white/15 py-3">
-                <i className="size-2 shrink-0 rounded-full" style={{ background: colores[i] }} />
+              <p
+                key={k}
+                className="tipo-p-chico flex items-center gap-2 border-e-linea py-3 not-last:border-b"
+              >
+                <i className="size-2.5 shrink-0 rounded-[3px]" style={{ background: colores[i] }} />
                 {k}
                 <b className="ml-auto whitespace-nowrap">{v}</b>
               </p>
             ))}
-          </div>
+          </Tarjeta>
         </div>
-      </div>
+      </Ventana>
     </Seccion>
   );
 }

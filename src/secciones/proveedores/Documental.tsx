@@ -4,56 +4,37 @@ import { documental as d } from '../../contenido/ProveedoresSecciones'
 import Etiqueta from '../Etiqueta'
 import Pantalla from '../ecosistema/Pantalla'
 import { Riel } from '../ecosistema/Lectura'
+import type { TipoIconoErp } from '../erp/IconoErp'
+import { Estado, Fila, suave, Tarjeta, type Tono } from '../erp/piezas'
+import Ventana from '../erp/Ventana'
+import { CabeceraProveedor, Pestanas } from './Ficha'
 
 const mono = 'font-mono'
+
+const lugar = 'rounded-2xl bg-[#142021] bg-[radial-gradient(circle,#334155_1px,transparent_1px)] bg-size-[16px_16px] p-4 min-[621px]:p-5'
+
 function Visual() {
   const v = d.visual
   return (
-    <figure aria-label={v.aria} className="m-0 min-h-[390px] rounded-lg bg-[radial-gradient(circle_at_85%_15%,#3e5a4c_0,transparent_34%),linear-gradient(145deg,#172729,#0d1719)] p-4 max-[620px]:min-h-0">
-      <div className={`flex justify-between gap-2.5 ${mono} text-[8px] tracking-[.08em] text-[#becbbe]`}><span>{v.cabecera[0]}</span><span className="text-lima">{v.cabecera[1]}</span></div>
-      <div className="mt-8 mb-[15px] rounded-md border border-white/15 bg-[#f9faf6] p-[13px] text-[#26362c] shadow-[0_16px_35px_rgb(0_0_0/.27)]">
-        <div className="flex items-center gap-[9px] border-b border-[#e6ebe4] pb-3">
-          <span className={`grid h-[37px] w-8 place-items-center bg-[#eff3e4] ${mono} text-[8px] text-[#6b7e44]`}>DOC</span>
-          <div className="grid flex-1 gap-1"><small className={`${mono} text-[7px] text-[#849184]`}>{v.ficha.etiqueta}</small><strong className="text-xs">{v.ficha.titulo}</strong><span className="text-[8px] text-[#7b877c]">{v.ficha.cadena}</span></div>
-          <i className="text-[#8a986e] not-italic">↗</i>
-        </div>
-        <div className="mt-2 grid">{v.lineas.map((l) => <span key={l} className="border-b border-[#edf0ea] py-2 text-[9px] text-[#58665b]">{l}</span>)}</div>
-      </div>
-      <div className="border border-white/15 bg-white/[.04] p-[11px]">
-        <small className={`${mono} text-[8px] text-[#bdc8b9]`}>{v.seguimiento.etiqueta}</small>
-        <div className="mt-2 flex flex-wrap gap-[7px]">{v.seguimiento.estados.map((e) => <span key={e} className="rounded-[3px] border border-white/15 px-[7px] py-[5px] text-[8px] text-[#e3ebdd]">{e}</span>)}</div>
-      </div>
-      <figcaption className={`mt-[18px] flex justify-between gap-2 ${mono} text-[8px] tracking-[.08em] text-[#aeb9ae]`}><span>{v.pie[0]}</span><span className="text-lima">{v.pie[1]}</span></figcaption>
+    <figure aria-label={v.aria} className={`m-0 ${lugar}`}>
+      <Ventana aviso={v.aviso}>
+        <CabeceraProveedor />
+        <Pestanas textos={v.pestanas} activa={2} />
+        <div className="mb-2 flex items-center justify-between gap-2"><strong className="text-sm">{v.titulo}</strong><Estado tono="info">{v.proximo}</Estado></div>
+        <div className="mb-2 grid grid-cols-3 gap-1.5">{v.seguimiento.map(([k, n, tono]) => <Tarjeta key={k} clase="p-2"><span className="block text-[10px] leading-tight text-e-tenue">{k}</span><strong className={`mt-0.5 block w-fit rounded-md px-1.5 text-base ${suave[tono as Tono]}`}>{n}</strong></Tarjeta>)}</div>
+        <Tarjeta clase="px-3">{v.lineas.map(([l, estado, tono]) => <Fila key={l} icono="documento" titulo={l} derecha={<Estado tono={tono as Tono}>{estado}</Estado>} clase="py-2" />)}</Tarjeta>
+      </Ventana>
     </figure>
   )
 }
 
-const fila = 'grid grid-cols-[20px_1fr_auto] items-center gap-2 border-b border-[#edf0ea] py-2.5 text-[8px] text-[#58665b]'
-
 function Pantallas({ i }: { i: number }) {
   const p = d.pantallas
-  if (i === 0) return (
-    <Pantalla cabecera={p.tipos.cabecera} pie={p.tipos.pie}>
-      {p.tipos.filas.map((f, n) => <div key={f} className={fila}><i className={`${mono} text-[8px] text-[#849451] not-italic`}>{String(n + 1).padStart(2, '0')}</i><span>{f}</span><b className={`${mono} text-[7px] font-normal text-[#899489]`}>DOC</b></div>)}
-    </Pantalla>
-  )
-  if (i === 1) return (
-    <Pantalla cabecera={p.estados.cabecera} pie={p.estados.pie}>
-      {p.estados.filas.map(([t, s, c]) => (
-        <div key={t} className="grid grid-cols-[8px_1fr] items-center gap-x-[7px] gap-y-[3px] border-b border-[#edf0ea] py-2.5">
-          <span className={`size-[7px] rounded-full ${c === 'soon' ? 'bg-[#d5a85e]' : c === 'expired' ? 'bg-[#c77e67]' : 'bg-[#a6b77a]'}`} /><strong className="text-[9px] text-[#455448]">{t}</strong><small className="col-start-2 text-[8px] text-[#6c7a6a]">{s}</small>
-        </div>
-      ))}
-    </Pantalla>
-  )
+  if (i === 0) return <Pantalla cabecera={p.tipos.cabecera} pie={p.tipos.pie}><Tarjeta clase="px-3">{p.tipos.filas.map(([icono, f]) => <Fila key={f} icono={icono as TipoIconoErp} titulo={f} clase="py-2" />)}</Tarjeta></Pantalla>
+  if (i === 1) return <Pantalla cabecera={p.estados.cabecera} pie={p.estados.pie}><Tarjeta clase="px-3">{p.estados.filas.map(([t, s, estado, tono]) => <Fila key={t} titulo={t} nota={s} derecha={<Estado tono={tono as Tono}>{estado}</Estado>} />)}</Tarjeta></Pantalla>
   return (
     <Pantalla cabecera={p.requisitos.cabecera} pie={p.requisitos.pie}>
-      {p.requisitos.tarjetas.map(([k, t, s], n) => (
-        <div key={k}>
-          {n === 1 && <div className="p-1 text-center text-[#809151]">↓</div>}
-          <div className={`mt-3 grid gap-[5px] border p-3 ${n ? 'border-[#dfe6ca] bg-[#f2f5e8]' : 'border-[#e5eae3] bg-[#fafbf8]'}`}><small className={`${mono} text-[7px] text-[#849184]`}>{k}</small><strong className="text-[10px] text-[#364539]">{t}</strong><span className="text-[8px] text-[#6c7a6a]">{s}</span></div>
-        </div>
-      ))}
+      <div className="grid gap-2">{p.requisitos.tarjetas.map(([t, s, reqs], n) => <Tarjeta key={t}><Fila icono={n ? 'casco' : 'edificio'} titulo={t} nota={s} clase="pb-2" /><div className="flex flex-wrap gap-1">{reqs.map((r) => <Estado key={r} tono={n ? 'info' : 'neutro'}>{r}</Estado>)}</div></Tarjeta>)}</div>
     </Pantalla>
   )
 }

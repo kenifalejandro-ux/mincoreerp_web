@@ -24,12 +24,12 @@ export function Radar({ etiqueta, className }: { etiqueta: string; className?: s
     <svg viewBox="0 0 180 154" role="img" aria-label={etiqueta} className={className}>
       <defs>
         <clipPath id="mant-radar-recorte"><circle cx="90" cy="76" r="62" /></clipPath>
-        <linearGradient id="mant-radar-barrido" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ddf500" stopOpacity=".34" /><stop offset="1" stopColor="#ddf500" stopOpacity="0" /></linearGradient>
+        <linearGradient id="mant-radar-barrido" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#badc1e" stopOpacity=".34" /><stop offset="1" stopColor="#badc1e" stopOpacity="0" /></linearGradient>
       </defs>
-      <g fill="none" stroke="#d9e2d4" strokeOpacity=".45"><circle cx="90" cy="76" r="20" /><circle cx="90" cy="76" r="41" /><circle cx="90" cy="76" r="62" /><path d="M28 76h124M90 14v124M46 32l88 88M134 32 46 120" strokeOpacity=".25" /></g>
-      <g clipPath="url(#mant-radar-recorte)"><path d="M90 76 145 45A62 62 0 0 1 151 76Z" fill="url(#mant-radar-barrido)" /><path d="M90 76 145 45" stroke="#ddf500" strokeWidth="1.5" /><path d="M90 76 90 14" stroke="#ddf500" strokeOpacity=".25" /></g>
-      <g fill="#ddf500" stroke="#132426" strokeWidth="2"><circle cx="112" cy="52" r="4.5" /><circle cx="64" cy="86" r="4.5" /><circle cx="101" cy="108" r="4.5" /></g>
-      <g fill="#f4f7ed" fontFamily="DM Mono, monospace" fontSize="6"><text x="119" y="50">EQ.</text><text x="43" y="99">ÁREA</text><text x="108" y="119">RUTA</text></g>
+      <g fill="none" stroke="#cbd5e1" strokeOpacity=".45"><circle cx="90" cy="76" r="20" /><circle cx="90" cy="76" r="41" /><circle cx="90" cy="76" r="62" /><path d="M28 76h124M90 14v124M46 32l88 88M134 32 46 120" strokeOpacity=".25" /></g>
+      <g clipPath="url(#mant-radar-recorte)"><path d="M90 76 145 45A62 62 0 0 1 151 76Z" fill="url(#mant-radar-barrido)" /><path d="M90 76 145 45" stroke="#badc1e" strokeWidth="1.5" /><path d="M90 76 90 14" stroke="#badc1e" strokeOpacity=".25" /></g>
+      <g fill="#badc1e" stroke="#0d1719" strokeWidth="2"><circle cx="112" cy="52" r="4.5" /><circle cx="64" cy="86" r="4.5" /><circle cx="101" cy="108" r="4.5" /></g>
+      <g fill="#f1f5f9" fontFamily="DM Mono, monospace" fontSize="8"><text x="119" y="50">EQ.</text><text x="43" y="99">ÁREA</text><text x="108" y="119">RUTA</text></g>
     </svg>
   )
 }

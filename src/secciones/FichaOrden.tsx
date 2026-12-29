@@ -1,44 +1,42 @@
 // src/secciones/FichaOrden.tsx
 import { detalle, ordenes, tablero as t } from "../contenido/OrdenesDeTrabajo";
-import Icono from "../global/Icono";
+import IconoErp from "./erp/IconoErp";
+import { Barra, Estado, Rotulo, Tarjeta } from "./erp/piezas";
+import { tonoOrden } from "./erp/tonos";
+
 export default function FichaOrden({ orden }: { orden: (typeof ordenes)[number] }) {
   const hechas = orden.tareas.filter((tarea) => tarea.completa).length;
   return (
-    <div className="rounded-lg border border-blanco/15 bg-oscuro p-4 text-blanco">
-      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase">
-        <span className="text-blanco/70">
-          {orden.id} / {orden.tipo}
-        </span>
-        <span className="rounded bg-lima px-2 py-1 text-oscuro">{orden.estado}</span>
+    <Tarjeta clase="p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Rotulo>
+          {orden.id} · {orden.tipo}
+        </Rotulo>
+        <Estado tono={tonoOrden(orden.estado)}>{orden.estado}</Estado>
       </div>
-      <h3 className="tipo-h3 mt-3">{orden.titulo}</h3>
-      <p className="tipo-p-chico mt-1 text-blanco/78">
+      <h3 className="tipo-h3 mt-2">{orden.titulo}</h3>
+      <p className="tipo-p-chico mt-1 text-e-tenue">
         {orden.equipo} · {orden.mecanico ?? t.sinAsignar}
       </p>
-      <div className="mt-5 flex flex-wrap justify-between gap-2 text-xs">
+      <div className="mt-4 mb-1.5 flex flex-wrap justify-between gap-2 text-xs">
         <b>{t.avance}</b>
-        <span className="font-mono text-lima">
+        <span className="font-semibold text-e-lima tabular-nums">
           {hechas} {detalle.de} {orden.tareas.length} {t.hechas}
         </span>
       </div>
-      <progress
-        value={hechas}
-        max={orden.tareas.length}
-        aria-label={t.avance}
-        className="mt-1 block h-1.5 w-full accent-lima"
-      />
-      <ul className="mt-4 space-y-2 text-sm">
+      <Barra valor={(100 * hechas) / orden.tareas.length} clase="h-2" />
+      <ul className="mt-4 space-y-2.5 text-sm">
         {orden.tareas.map(({ texto, completa }) => (
-          <li key={texto} className="flex items-center gap-2">
+          <li key={texto} className="flex items-center gap-2.5">
             <span
-              className={`grid size-[18px] shrink-0 place-items-center rounded border ${completa ? "border-lima bg-lima text-oscuro" : "border-blanco/30"}`}
+              className={`grid size-5 shrink-0 place-items-center rounded-md border ${completa ? "border-erp bg-erp text-erp-tinta" : "border-e-tenue/60"}`}
             >
-              {completa && <Icono tipo="calidad" clase="size-3.5" />}
+              {completa && <IconoErp tipo="check" clase="size-3.5" />}
             </span>
             {texto}
           </li>
         ))}
       </ul>
-    </div>
+    </Tarjeta>
   );
 }

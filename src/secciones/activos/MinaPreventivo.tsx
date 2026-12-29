@@ -58,39 +58,39 @@ export default function MinaPreventivo() {
       <svg viewBox="0 0 700 445" aria-hidden>
         <defs>
           <linearGradient id="pared" x2=".21" y2="1">
-            <stop stopColor="#333b24" />
-            <stop offset=".49" stopColor="#131b13" />
-            <stop offset="1" stopColor="#080e0b" />
+            <stop stopColor="#2a3b3e" />
+            <stop offset=".49" stopColor="#142021" />
+            <stop offset="1" stopColor="#0a1214" />
           </linearGradient>
           <linearGradient id="banco" x2="1" y2=".25">
-            <stop stopColor="#181f13" />
-            <stop offset=".52" stopColor="#424b2d" />
-            <stop offset="1" stopColor="#141b12" />
+            <stop stopColor="#1a2829" />
+            <stop offset=".52" stopColor="#3b5053" />
+            <stop offset="1" stopColor="#142021" />
           </linearGradient>
           <radialGradient id="sombra">
-            <stop stopColor="#243009" />
-            <stop offset="1" stopColor="#243009" stopOpacity="0" />
+            <stop stopColor="#192526" />
+            <stop offset="1" stopColor="#192526" stopOpacity="0" />
           </radialGradient>
         </defs>
         <ellipse cx="375" cy="365" rx="325" ry="77" fill="url(#sombra)" />
-        <path d={trazo(bancos[0].borde.map(([x, y]) => [x, y, -80]))} fill="#080f0b" />
+        <path d={trazo(bancos[0].borde.map(([x, y]) => [x, y, -80]))} fill="#0a1214" />
         {bancos.map(({ borde, interior }, i) => (
           <g key={i} fillRule="evenodd">
             <path
               d={trazo(borde) + trazo(interior)}
               fill="url(#banco)"
-              stroke={!i ? "#cce257" : i % 4 ? "#39452b" : "#6e8050"}
+              stroke={!i ? "#badc1e" : i % 4 ? "#334155" : "#64748b"}
               strokeWidth={i ? 0.7 : 1.8}
             />
             <path
               d={trazo(interior) + (bancos[i + 1] ? trazo(bancos[i + 1].borde) : "")}
-              fill={i === 16 ? "#30391e" : "url(#pared)"}
+              fill={i === 16 ? "#24383b" : "url(#pared)"}
             />
             {i < 13 && (
               <path
                 d={trazo(borde.map((p, j) => p.map((v, k) => (v + interior[j][k]) / 2)))}
                 fill="none"
-                stroke="#c9d69a"
+                stroke="#cbd5e1"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeDasharray=".15 22"
@@ -108,7 +108,7 @@ export default function MinaPreventivo() {
               <path
                 d={`M${x} ${y}Q${(x + xx) / 2} ${Math.min(y, yy) - (i === 2 ? 125 : 95)} ${xx} ${yy}`}
                 fill="none"
-                stroke={activo ? "#ddf500" : "#91a23d"}
+                stroke={activo ? "#ddf500" : "#7f9a1a"}
                 strokeWidth={activo ? 2 : 1.25}
               />
               <path
@@ -134,7 +134,7 @@ export default function MinaPreventivo() {
           aria-pressed={i === indice}
           onClick={() => set(i)}
           style={{ left: puntos[i][0] / 7 + "%", top: (puntos[i][1] - e.altura) / 4.45 + "%" }}
-          className="absolute flex -translate-1/2 cursor-pointer items-center gap-1 rounded border border-[#657547] bg-oscuro p-1 font-mono text-[10px] whitespace-nowrap text-white aria-pressed:border-lima sm:p-2 sm:text-xs"
+          className="absolute flex -translate-1/2 cursor-pointer items-center gap-1 rounded-lg border border-[#334155] bg-oscuro p-1 font-mono text-[10px] whitespace-nowrap text-white aria-pressed:border-lima sm:p-2 sm:text-xs"
         >
           <i className="size-2 rounded-full" style={{ background: e.color }} />
           {e.nombre}
